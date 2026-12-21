@@ -1,0 +1,218 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { alignWords, wordAccuracy } from "@/lib/curriculum/text-diff";
+import type { Accent, LessonRow, VocabRow } from "@/lib/curriculum/types";
+import { AudioButton, playTts } from "./AudioButton";
+import { DiffView } from "./DiffView";
+import { PronunciationDrill } from "./PronunciationDrill";
+import { WritingCoach } from "./WritingCoach";
+
+function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
+  if (!v.ipa_bre || !v.ipa_ame) return <span className="text-xs italic text-slate-400">Chưa có IPA đã kiểm chứng</span>;
+  if (v.ipa_bre === v.ipa_ame) return <span className="ipa text-slate-700">{v.ipa_bre}</span>;
+  const order: Accent[] = accent === "BrE" ? ["BrE", "AmE"] : ["AmE", "BrE"];
+  return (
+    <span className="space-x-2">
+      {order.map((a) => (
+        <span key={a} className="ipa text-slate-700">
+          <span className="chip mr-1 bg-slate-100 text-slate-600">{a}</span>
+          {a === "BrE" ? v.ipa_bre : v.ipa_ame}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLessonId }: { lesson: LessonRow; vocab: VocabRow[]; accent: Accent; alreadyCompleted: boolean; nextLessonId: string | null }) {
+  const c = lesson.content;
+  const [showVi, setShowVi] = useState(false);
+  const [answers, setAnswers] = useState<(number | null)[]>(() => (c.comprehension ?? []).map(() => null));
+  const [checked, setChecked] = useState(false);
+  const [dictation, setDictation] = useState<string[]>(() => (c.dictation ?? []).map(() => ""));
+  const [dictationChecked, setDictationChecked] = useState<boolean[]>(() => (c.dictation ?? []).map(() => false));
+  const [speakingScores, setSpeakingScores] = useState<Record<number, number>>({});
+  const [writingScore, setWritingScore] = useState<number | null>(null);
+  const [completion, setCompletion] = useState<{ score: number } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    void fetch("/api/progress", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "start", lessonId: lesson.id }) });
+  }, [lesson.id]);
+
+  async function complete() {
+    setSaving(true);
+    setError(null);
+    const speakingValues = Object.values(speakingScores);
+    const res = await fetch("/api/progress", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        action: "complete",
+        lessonId: lesson.id,
+        comprehension_answers: checked ? answers : undefined,
+        dictation: dictationChecked.some(Boolean) ? dictation : undefined,
+        writing_score: writingScore ?? undefined,
+        speaking_score: speakingValues.length ? speakingValues.reduce((a, b) => a + b, 0) / speakingValues.length : undefined,
+      }),
+    });
+    const json = await res.json();
+    setSaving(false);
+    if (!res.ok) setError(json.message ?? "Không lưu được tiến độ.");
+    else setCompletion({ score: json.score });
+  }
+
+  return (
+    <div className="space-y-4">
+      {c.input && (
+        <section className="card space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-semibold">Input</h3>
+            <div className="flex gap-1">
+              <AudioButton text={c.input.text.replace(/‿/g, " ").replace(/\n/g, " ")} accent={accent} label="Nghe" />
+              <AudioButton text={c.input.text.replace(/‿/g, " ").replace(/\n/g, " ")} accent={accent} speed={0.75} label="0.75×" />
+            </div>
+          </div>
+          <p className="whitespace-pre-wrap leading-7">{c.input.text}</p>
+          {c.input.context && <p className="text-sm text-slate-500">💡 {c.input.context}</p>}
+          {c.input.translation_vi && (
+            <button className="text-sm text-brand-600 underline" onClick={() => setShowVi((s) => !s)}>{showVi ? "Ẩn bản dịch" : "Xem bản dịch (sau khi đã thử hiểu)"}</button>
+          )}
+          {showVi && <p className="text-sm text-slate-600">{c.input.translation_vi}</p>}
+        </section>
+      )}
+
+      {vocab.length > 0 && (
+        <section className="card space-y-3">
+          <h3 className="font-semibold">Từ vựng</h3>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {vocab.map((v) => (
+              <li key={v.id} className="rounded-xl border border-slate-200 p-3 text-sm">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-semibold">{v.headword} <span className="text-xs font-normal text-slate-500">{v.pos}</span>{v.domain && <span className="chip ml-1 bg-rose-50 text-rose-700">{v.domain}</span>}</p>
+                    <IpaLine v={v} accent={accent} />
+                  </div>
+                  <div className="flex gap-1">
+                    <AudioButton text={v.headword} accent="AmE" />
+                    <AudioButton text={v.headword} accent="BrE" />
+                  </div>
+                </div>
+                <p className="mt-1 text-slate-600">{v.meaning_vi}</p>
+                <p className="mt-1 italic">“{v.example_en}” <button className="text-xs not-italic text-brand-600" onClick={() => playTts(v.example_en, accent)}>🔊</button></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {c.minimal_pairs && (
+        <section className="card space-y-2">
+          <h3 className="font-semibold">Cặp âm dễ nhầm</h3>
+          {c.minimal_pairs.map((p, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 p-2 text-sm">
+              <span><strong>{p.a}</strong> <span className="ipa">{p.ipa_a}</span> <AudioButton text={p.a} accent={accent} label="" /></span>
+              <span>vs</span>
+              <span><strong>{p.b}</strong> <span className="ipa">{p.ipa_b}</span> <AudioButton text={p.b} accent={accent} label="" /></span>
+              <span className="w-full text-slate-600">{p.tip_vi}</span>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {c.grammar_points && (
+        <section className="card space-y-2">
+          <h3 className="font-semibold">Ngữ pháp trọng tâm</h3>
+          {c.grammar_points.map((g, i) => (
+            <div key={i} className="text-sm">
+              <p className="font-medium">{g.rule}</p>
+              <p className="text-slate-600">{g.explanation_vi}</p>
+              <ul className="ml-4 list-disc text-slate-700">{g.examples.map((e, j) => <li key={j}>{e}</li>)}</ul>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {c.accent_notes && (
+        <section className="rounded-2xl border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
+          <p className="font-medium">Khác biệt Anh–Anh / Anh–Mỹ</p>
+          <ul className="ml-4 list-disc">{c.accent_notes.map((n, i) => <li key={i}>{n}</li>)}</ul>
+        </section>
+      )}
+
+      {c.comprehension && (
+        <section className="card space-y-3">
+          <h3 className="font-semibold">Kiểm tra hiểu nhanh</h3>
+          {c.comprehension.map((q, i) => (
+            <div key={i} className="space-y-1 text-sm">
+              <p className="font-medium">{i + 1}. {q.question}</p>
+              <div className="flex flex-wrap gap-2">
+                {q.options.map((o, j) => {
+                  const selected = answers[i] === j;
+                  const style = checked ? (j === q.answer_index ? "border-green-500 bg-green-50" : selected ? "border-red-400 bg-red-50" : "border-slate-200") : selected ? "border-brand-500 bg-brand-50" : "border-slate-200";
+                  return (
+                    <button key={j} disabled={checked} onClick={() => setAnswers((a) => a.map((x, k) => (k === i ? j : x)))} className={`rounded-lg border px-3 py-1 ${style}`}>{o}</button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          {!checked && <button className="btn-ghost" disabled={answers.some((a) => a === null)} onClick={() => setChecked(true)}>Kiểm tra</button>}
+        </section>
+      )}
+
+      {c.dictation && (
+        <section className="card space-y-3">
+          <h3 className="font-semibold">Nghe chép chính tả</h3>
+          {c.dictation.map((sentence, i) => (
+            <div key={i} className="space-y-1">
+              <div className="flex items-center gap-2">
+                <AudioButton text={sentence} accent={accent} label={`Câu ${i + 1}`} />
+                <AudioButton text={sentence} accent={accent} speed={0.75} label="chậm" />
+              </div>
+              <input className="input" value={dictation[i]} disabled={dictationChecked[i]} onChange={(e) => setDictation((d) => d.map((x, k) => (k === i ? e.target.value : x)))} placeholder="Gõ lại câu bạn nghe được…" />
+              {dictationChecked[i] ? (
+                <div className="text-sm">
+                  <DiffView diff={alignWords(sentence, dictation[i])} />
+                  <p className="text-slate-500">Chính xác {Math.round(wordAccuracy(sentence, dictation[i]) * 100)}% · Đáp án: {sentence}</p>
+                </div>
+              ) : (
+                <button className="text-sm text-brand-600 underline" disabled={!dictation[i].trim()} onClick={() => setDictationChecked((d) => d.map((x, k) => (k === i ? true : x)))}>Kiểm tra</button>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {c.speaking_prompts && (
+        <section className="card space-y-3">
+          <h3 className="font-semibold">Luyện nói & shadowing</h3>
+          {c.speaking_prompts.map((p, i) => (
+            <PronunciationDrill key={i} target={p} lessonId={lesson.id} accent={accent} compact onScore={(s) => setSpeakingScores((x) => ({ ...x, [i]: s }))} />
+          ))}
+        </section>
+      )}
+
+      {c.writing_task && <WritingCoach lessonId={lesson.id} task={c.writing_task} onScore={setWritingScore} />}
+
+      <section className="card flex flex-wrap items-center justify-between gap-3">
+        {completion ? (
+          <>
+            <p className="text-sm">Đã lưu! Điểm bài: <strong>{Math.round(completion.score * 100)}%</strong>{completion.score < 0.7 && " — dưới 70%, bạn nên làm lại phần sai trước khi sang bài mới."}</p>
+            <div className="flex gap-2">
+              <Link href="/review?quick=1" className="btn-ghost">Ôn tập nhanh</Link>
+              {nextLessonId ? <Link href={`/lesson/${nextLessonId}`} className="btn-primary">Bài tiếp theo</Link> : <Link href="/roadmap" className="btn-primary">Về lộ trình</Link>}
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-slate-600">{alreadyCompleted ? "Bạn đã hoàn thành bài này — làm lại để cải thiện điểm." : "Làm ít nhất một bài tập ở trên rồi bấm hoàn thành."}</p>
+            <button className="btn-primary" disabled={saving} onClick={complete}>{saving ? "Đang lưu…" : "Hoàn thành bài"}</button>
+          </>
+        )}
+        {error && <p className="w-full text-sm text-red-600">{error}</p>}
+      </section>
+    </div>
+  );
+}

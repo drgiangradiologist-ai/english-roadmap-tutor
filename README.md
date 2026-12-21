@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# English Roadmap Tutor
 
-## Getting Started
+Web app học tiếng Anh theo lộ trình CEFR **A1–A2 → B1 → B2 → C1–C2**, với AI Tutor bị ràng buộc bởi dữ liệu giáo trình chuẩn hoá, chấm lỗi trọng tâm, Error Vault và ôn tập ngắt quãng (SRS).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Supabase (Postgres + Auth + Storage, RLS) · Zod · Anthropic Claude API (structured outputs) · Vitest.
+
+---
+
+## 1. Chạy thử
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local          # điền Supabase URL/keys, ANTHROPIC_API_KEY
+# Tạo schema + seed trên Supabase (một trong hai cách):
+supabase db push && psql "$DATABASE_URL" -f supabase/seed.sql
+#   hoặc dán lần lượt supabase/migrations/0001_init.sql rồi supabase/seed.sql vào SQL Editor
+npm run dev                          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Bật **Email (magic link)** trong Supabase Auth và thêm `http://localhost:3000/auth/callback` vào Redirect URLs.
+- Không có `ANTHROPIC_API_KEY` (hoặc `AI_PROVIDER=mock`) → tutor chạy chế độ demo theo quy tắc, vẫn đi qua đúng schema và ghi DB.
+- `TTS_PROVIDER=browser` (mặc định) dùng Web Speech API của trình duyệt, miễn phí, không lưu gì. Đặt `google` + `GOOGLE_TTS_API_KEY` + `SUPABASE_SERVICE_ROLE_KEY` để dùng TTS đám mây có cache.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` / `build` / `start` | Phát triển / build / chạy production |
+| `npm test` | 17 unit test: SRS, xếp lớp, mở khoá lộ trình, guardrail AI, seed, TTS hash |
+| `npm run typecheck` · `npm run lint` | Kiểm tra kiểu · ESLint |
+| `npm run seed:generate` | Validate `src/content/seed-data.ts` bằng Zod rồi sinh `supabase/seed.sql` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Cấu trúc thư mục
 
-## Learn More
+```
+supabase/
+  migrations/0001_init.sql   # enum, 10 bảng, index, RLS, trigger, RPC record_error, bucket 'tts'
+  seed.sql                   # SINH TỰ ĐỘNG từ src/content/seed-data.ts (không sửa tay)
+scripts/generate-seed.ts     # validate + sinh seed.sql
+src/
+  proxy.ts                   # refresh session Supabase, chặn trang/API khi chưa đăng nhập
+  content/
+    seed-data.ts             # 4 unit (A1–A2, B1, B2, C1–C2) × 3 bài, 35 từ vựng có IPA BrE/AmE
+    validate.ts              # kiểm tra IPA, trọng số, đáp án, khoá ngoại của seed
+  lib/
+    env.ts                   # cấu hình server-only (Zod) — import từ client sẽ fail build
+    api.ts                   # authedJson(): xác thực + validate body cho mọi API route
+    data.ts                  # loader phía server (profile, curriculum)
+    supabase/{server,browser}.ts
+    curriculum/
+      types.ts               # kiểu + LessonContentSchema (Zod) cho lessons.content
+      levels.ts              # thứ tự chặng, tỷ trọng kỹ năng, chính sách ngôn ngữ tutor
+      text-diff.ts           # căn chỉnh từ (dictation, phát âm) — tất định, không dùng AI
+    placement/{questions,scoring}.ts   # ngân hàng câu hỏi (đáp án chỉ ở server) + chấm xếp lớp
+    progress/unlock.ts       # cây lộ trình, luật mở khoá, mức làm chủ kỹ năng
+    srs/sm2.ts               # thuật toán SM-2
+    guardrails/rate-limit.ts # giới hạn theo user/phút/ngày dựa trên session_logs
+    tts/hash.ts              # khoá cache sha256(text|voice|speed)
+    ai/
+      prompts.ts             # system prompt (server-only, tĩnh để cache)
+      schemas.ts             # Zod schema cho mọi output AI + enforce* (tối đa 3 lỗi…)
+      client.ts              # callStructured(): rate limit → parse → retry strict 1 lần → fallback an toàn → log
+      context.ts             # tóm tắt trạng thái: level, unit, lesson, top-5 lỗi lặp, IPA đã kiểm chứng
+      vault.ts               # lưu lỗi vào Error Vault + tạo thẻ SRS
+      mock.ts                # tutor demo theo quy tắc khi không có API key
+  app/
+    page.tsx · login/ · auth/callback/
+    (app)/onboarding         # mục tiêu, thời lượng, giọng, chuyên ngành + bài xếp lớp 4 phần
+    (app)/roadmap            # cây 4 chặng, trạng thái khoá, mức làm chủ, "Học tiếp", "Ôn tập nhanh"
+    (app)/lesson/[lessonId]  # 2 pane: học liệu (IPA, audio, đọc, dictation, nói, viết) + AI Tutor
+    (app)/speaking           # STT trình duyệt, so khớp từ, shadowing 0.6–1.0×, đóng vai
+    (app)/writing            # Writing Coach: điểm tiêu chí, 2 bản viết lại, lưu lỗi
+    (app)/review             # deck SRS đến hạn + Error Vault lọc theo loại lỗi
+    api/{tutor,writing,pronunciation,placement,progress,tts,srs/review}/route.ts
+  components/                # TutorPane, LessonMaterial, PronunciationDrill, WritingCoach, AudioButton…
+tests/engine.test.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 3. Kiến trúc: 3 lớp tách bạch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Curriculum Engine** (`units`, `lessons`, `vocab_items`, `audio_cache`): dữ liệu chuẩn hoá, chỉ đọc với learner (RLS), chỉ ghi bằng service role/migration. Nội dung soạn trong `seed-data.ts`, được Zod kiểm tra trước khi sinh SQL.
+2. **Assessment & SRS Engine** (`learner_profiles`, `user_progress`, `srs_cards`, `error_vault`): toàn bộ điểm số, mở khoá và lịch ôn do **code tất định** quyết định (`scoring.ts`, `unlock.ts`, `sm2.ts`, `text-diff.ts`), không do LLM. Điểm hoàn thành bài được **chấm lại ở server** từ bằng chứng (đáp án đọc hiểu, bản chép chính tả).
+3. **AI Tutor Layer** (`lib/ai/*`): chỉ dạy theo ngữ cảnh phiên, trả JSON có cấu trúc; server validate rồi mới ghi `error_vault`/`srs_cards`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Luật mở khoá:** chặng ≤ chặng xếp lớp được mở (chặng thấp hơn để ôn); chặng sau mở khi ≥80% bài chặng trước đạt ≥70%; trong unit, bài N+1 mở khi bài N hoàn thành. Kiểm tra cả ở server (mở URL bài bị khoá sẽ bị chuyển về lộ trình).
 
-## Deploy on Vercel
+**Tỷ trọng kỹ năng** (`levels.ts`): A1–A2 Nghe 30/Nói 25/Đọc 25/Viết 20 · B1 25/30/25/20 · B2 Đọc 30/Nghe 25/Viết 25/Nói 20 · C1–C2 đề xuất 20/25/25/30 (spec để mở). Mức làm chủ kỹ năng là trung bình có trọng số theo chặng.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Ngôn ngữ tutor:** A1–A2 giải thích tiếng Việt ngắn · B1 song ngữ · B2+ ưu tiên tiếng Anh.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 4. Risk guardrails đã cài
+
+| Rủi ro | Cách chặn |
+|---|---|
+| Ảo giác IPA/quy tắc | IPA chỉ lấy từ DB (`ipa_bre`, `ipa_ame`, `ipa_source`); prompt cấm đoán IPA, phải nói "chưa có dữ liệu". Khác biệt BrE/AmE hiển thị song song + `accent_notes` + trường `accent_note`. Cấm trích nguồn. Seed có kiểm tra định dạng IPA. |
+| Quá tải, nản | `enforceTutorLimits()` cắt cứng ≤3 lỗi (khử trùng lặp, bỏ sửa vô nghĩa), đúng 1 `next_task`. Writing Coach từ chối chấm khi bài < 60% số từ yêu cầu (không viết thay). Bản dịch input ẩn tới khi người học bấm. |
+| Chi phí, độ trễ | Model nhẹ (`AI_MODEL_LIGHT`, mặc định Claude Haiku 5.5) cho chấm xếp lớp, phát âm, tutor A1–B1; model chính (Claude Opus 5.5) cho Writing Coach và tutor B2+, effort `low`/`medium`. Ngữ cảnh = tóm tắt trạng thái + 6 lượt gần nhất. System prompt tĩnh có `cache_control`. Bỏ qua gọi AI khi phát âm khớp 100%. Rate limit theo user (phút/ngày), timeout 25s, 1 lần retry SDK. TTS cache theo hash. |
+| Lỗi parse JSON | Structured outputs + Zod `safeParse` lần 2 ở server → retry 1 lần với chỉ dẫn strict → fallback text an toàn (bài của người học được giữ nguyên). Mỗi lần gọi ghi `session_logs` với status `ok/retried/fallback/rate_limited`. |
+| Từ chối/nghẽn upstream | `stop_reason: refusal` → fallback; với Opus 5.5 bật `fallbacks: "default"` phía server (beta `server-side-fallback-2026-07-01`). 429/timeout/5xx → không gọi dồn, trả fallback. |
+| Bảo mật & riêng tư | Supabase Auth magic link; RLS `user_id = auth.uid()` trên mọi bảng người dùng; curriculum chỉ đọc; `session_logs` chỉ append. API key, system prompt, đáp án xếp lớp chỉ ở server (`server-only`). STT chạy trong trình duyệt nên **không upload/lưu audio thô**; cột `users.audio_consent` dành sẵn nếu sau này cần lưu. Nội dung người học được bọc `<<< >>>` và prompt coi là dữ liệu (chống prompt injection). Redirect sau đăng nhập chỉ cho phép đường dẫn nội bộ. |
+
+## 5. Mở rộng nội dung
+
+Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate` → chạy lại `supabase/seed.sql` (idempotent, `on conflict do update`). Từ vựng chuyên ngành gắn `domain: "medical" | "work" | "academic"` chỉ hiện khi người học bật bộ đó. **Trước khi phát hành, đối chiếu từng IPA với từ điển** (Oxford Learner's / Cambridge) — seed hiện ghi rõ nguồn là "curated, verify before release"; cụm từ nhiều chữ (phrasal verbs, collocations) cố ý để IPA trống.
+
+## 6. Giới hạn hiện tại của MVP
+
+- Chấm phát âm dựa trên văn bản STT của trình duyệt (Chrome/Edge), không phân tích âm vị từ audio; được trình bày là "gợi ý".
+- Điểm viết/nói gửi từ client lên `/api/progress` được tin và kẹp 0–1 (phù hợp app tự học; nếu cần chống gian lận, ký điểm ở server).
+- Rate limit dùng truy vấn đếm `session_logs`; lưu lượng lớn nên chuyển sang Redis/Upstash.

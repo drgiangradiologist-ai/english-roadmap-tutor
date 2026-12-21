@@ -1,0 +1,10 @@
+import { publicPlacementItems } from "@/lib/placement/questions";
+import { PlacementFlow } from "./placement-flow";
+
+export default function OnboardingPage() {
+  return (
+    <div className="mx-auto max-w-2xl">
+      <PlacementFlow items={publicPlacementItems()} />
+    </div>
+  );
+}
