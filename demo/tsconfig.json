@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["../src/*"], "@demo/*": ["./*"] },
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "../src/lib/**/*.ts", "../src/components/**/*.tsx", "../src/content/**/*.ts"],
+  "exclude": ["node_modules", "out"]
+}

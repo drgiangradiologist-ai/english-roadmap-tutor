@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+/demo/.next/
+/demo/out/
+/demo/next-env.d.ts

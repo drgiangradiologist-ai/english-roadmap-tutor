@@ -106,3 +106,14 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 - Chấm phát âm dựa trên văn bản STT của trình duyệt (Chrome/Edge), không phân tích âm vị từ audio; được trình bày là "gợi ý".
 - Điểm viết/nói gửi từ client lên `/api/progress` được tin và kẹp 0–1 (phù hợp app tự học; nếu cần chống gian lận, ký điểm ở server).
 - Rate limit dùng truy vấn đếm `session_logs`; lưu lượng lớn nên chuyển sang Redis/Upstash.
+
+## 7. Bản demo tĩnh (GitHub Pages)
+
+`demo/` là bản chạy hoàn toàn trong trình duyệt, dùng lại các engine trong `src/lib` và các component trong `src/components`. Mọi lệnh gọi `fetch("/api/...")` được `demo/lib/local-api.ts` trả lời ngay trong trình duyệt: tutor chấm theo quy tắc (`src/lib/ai/mock.ts`), tiến độ, thẻ SRS và sổ lỗi lưu trong `localStorage`. Bản demo không có AI thật, không đăng nhập, không có server.
+
+```bash
+npm run demo:dev                                         # chạy thử local
+DEMO_BASE_PATH=/english-roadmap-tutor npm run demo:build # xuất ra demo/out
+```
+
+Mỗi lần push lên `main`, workflow `.github/workflows/pages.yml` sẽ chạy test, build và deploy lên GitHub Pages.
