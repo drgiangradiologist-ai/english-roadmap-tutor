@@ -113,7 +113,7 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 
 - **Nội dung** ở `src/content/grammar/`: `topics.ts` (danh mục đủ chủ điểm), `lessons-foundation*.ts` (A1–A2), `lessons-intermediate*.ts` (B1–B2), `lessons-advanced*.ts` (C1) (bài soạn đủ 8 phần), `cheat-sheets.ts`. Chủ điểm chưa có bài tự hiện nhãn "Sắp có".
 - **Thêm bài:** thêm một mục có `id` trùng với `topics.ts` vào file bài của tầng tương ứng rồi chạy `npm test`. Schema ở `src/lib/grammar/types.ts` bắt buộc đủ 8 phần và 3–5 câu Quick Check; bài về thì phải có trục thời gian. Không cần chạy `seed:generate`.
-- **Nguồn đối chiếu:** `sources.ts` ghi trang tham khảo của từng bài, trạng thái (`checked` / `partial`) và các điểm chưa tìm thấy trong nguồn; giao diện hiện ở cuối bài. Sửa quy tắc trong bài thì đối chiếu lại và cập nhật file này. Cheat sheet chưa được đối chiếu.
+- **Nguồn đối chiếu:** `sources.ts` ghi trang tham khảo của từng bài và từng cheat sheet, trạng thái (`checked` / `partial`) và các điểm chưa tìm thấy trong nguồn; giao diện hiện ở cuối bài và dưới mỗi bảng. Sửa quy tắc trong bài thì đối chiếu lại và cập nhật file này.
 - **Tiến độ:** Quick Check đúng từ 70% thì chuyển sang "Đã nắm", thấp hơn thì "Đang ôn"; người học cũng tự đổi được. Câu sai vào Sổ lỗi và thẻ SRS. Bản demo lưu ở trường `grammar` trong khóa `ert-demo-v1`; bản đầy đủ dùng bảng `grammar_progress` (chạy `supabase/migrations/0003_grammar_progress.sql`).
 - **Hỏi trợ lý:** `TutorPane` gửi `grammarId`, server tự tra nội dung bài để đưa vào ngữ cảnh. Khi không có AI, trợ lý chỉ trích nội dung bài và nói rõ giới hạn đó.
 - **Giao diện tối:** nút ở thanh trên cùng, lưu ở khóa riêng `ert-theme`; mặc định là sáng. Bảng màu tối định nghĩa trong `src/app/globals.css`.

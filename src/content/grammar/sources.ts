@@ -18,6 +18,9 @@ const owl = (title: string, path: string) => ({ title: `Purdue OWL: ${title}`, u
 const unc = (title: string, page: string) => ({ title: `UNC Writing Center: ${title}`, url: `https://writingcenter.unc.edu/tips-and-tools/${page}/` });
 const mw = (title: string, path: string) => ({ title: `Merriam-Webster: ${title}`, url: `https://www.merriam-webster.com/grammar/${path}` });
 
+const te = (title: string, path: string) => ({ title: `Test-English: ${title}`, url: `https://test-english.com/explanation/${path}/` });
+const oxford = (word: string, page: string) => ({ title: `Oxford Learner's Dictionaries: ${word}`, url: `https://www.oxfordlearnersdictionaries.com/definition/english/${page}` });
+
 const PARTICIPLES = bc("Participle clauses", "c1/participle-clauses");
 const TIME_CLAUSES = ref("Verbs in time clauses and if clauses", "verbs-time-clauses-if-clauses");
 const FUTURE = ref("Talking about the future", "talking-about-future");
@@ -38,6 +41,17 @@ const CLAUSES = ref("Clause structure and verb patterns", "clause-structure-verb
 const AGREEMENT = owl("Subject/verb agreement", "general_writing/grammar/subject_verb_agreement.html");
 const PARALLEL = owl("Parallel structure", "general_writing/mechanics/parallel_structure.html");
 const FLOW = unc("Flow", "flow");
+const PERFECT_CONTINUOUS = { title: "KPU Academic Grammar: perfect continuous tenses", url: "https://kpu.pressbooks.pub/academicgrammar/chapter/v-action-time-in-the-perfect-continuous-tenses-past-present-and-future/" };
+const ADVANCED_AGREEMENT = te("Subject-verb agreement, advanced rules", "c1/subject-verb-agreement-advanced-rules");
+const CLEFTS = te("Cleft sentences", "b2/cleft-sentences-adding-emphasis");
+const STYLE_MANUAL = { title: "Australian Government Style Manual: subjunctive", url: "https://www.stylemanual.gov.au/blog/subjunctive-if-only-it-were-easy" };
+const ALBEIT = oxford("albeit", "albeit");
+const LINKING_WORDS = { title: "Southern Cross University: linking words", url: "https://www.scu.edu.au/media/scu-dep/current-students/learning-zone/quick-guides/connecting_your_ideas_linking_words.pdf" };
+const IMPERATIVE = { title: "Test-English: the imperative", url: "https://test-english.com/grammar-points/a1/imperative-sit-dont-talk/" };
+const OBJECT_PATTERNS = te("Verb + object + infinitive or -ing", "b2/verb-object-infinitive-gerund-verb-patterns");
+const VERB_PREPOSITIONS = te("Verb + preposition", "b1/verb-preposition");
+const QMUL_PREPOSITIONS = { title: "Queen Mary University of London: prepositions", url: "https://aeo.sllf.qmul.ac.uk/?p=1594" };
+const COMPOUNDS = te("Compound adjectives", "b2/compound-adjectives-in-english");
 
 export const grammarReviews: Record<string, GrammarReview> = {
   "g-parts-of-speech": {
@@ -56,9 +70,9 @@ export const grammarReviews: Record<string, GrammarReview> = {
     unconfirmed: ["Giới từ đứng cuối câu hỏi"],
   },
   "g-imperatives": {
-    status: "partial",
-    sources: [CLAUSES],
-    unconfirmed: ["Phủ định với Don't", "Let's và Let's not", "Vị trí của please"],
+    status: "checked",
+    sources: [IMPERATIVE, CLAUSES],
+    unconfirmed: ["Vị trí của please"],
   },
   "g-there-is": {
     status: "checked",
@@ -94,14 +108,14 @@ export const grammarReviews: Record<string, GrammarReview> = {
     unconfirmed: ["elder và older", "in hay of sau so sánh nhất"],
   },
   "g-gerund-infinitive": {
-    status: "partial",
-    sources: [bc("Verbs followed by -ing or infinitive", "a1-a2/verbs-followed-ing-or-infinitive"), bc("Verbs followed by -ing or infinitive to change meaning", "b1-b2/verbs-followed-ing-or-infinitive-change-meaning")],
-    unconfirmed: ["Giới từ + V-ing, look forward to + V-ing", "make/let + người + V", "to V chỉ mục đích"],
+    status: "checked",
+    sources: [bc("Verbs followed by -ing or infinitive", "a1-a2/verbs-followed-ing-or-infinitive"), ref("-ing forms", "ing-forms"), ref("to-infinitives", "infinitives"), bc("Verbs followed by -ing or infinitive to change meaning", "b1-b2/verbs-followed-ing-or-infinitive-change-meaning"), OBJECT_PATTERNS, VERB_PREPOSITIONS],
+    unconfirmed: [],
   },
   "g-twelve-tenses": {
-    status: "partial",
-    sources: [PAST_CONTINUOUS, PAST_PERFECT, PERFECT_FORMS, FUTURE_PERFECT],
-    unconfirmed: ["Quá khứ hoàn thành tiếp diễn", "Tương lai hoàn thành tiếp diễn", "by và until"],
+    status: "checked",
+    sources: [PAST_CONTINUOUS, PAST_PERFECT, PERFECT_FORMS, FUTURE_PERFECT, PERFECT_CONTINUOUS],
+    unconfirmed: ["by và until"],
   },
   "g-sequence-of-tenses": {
     status: "checked",
@@ -115,13 +129,13 @@ export const grammarReviews: Record<string, GrammarReview> = {
   },
   "g-passive": {
     status: "checked",
-    sources: [ref("Active and passive voice", "active-passive-voice"), bc("Advanced passives review", "c1/advanced-passives-review"), { title: "Oxford Learner's Dictionaries: have", url: "https://www.oxfordlearnersdictionaries.com/definition/english/have_1" }],
-    unconfirmed: ["be made to V"],
+    sources: [ref("Active and passive voice", "active-passive-voice"), bc("Advanced passives review", "c1/advanced-passives-review"), oxford("have", "have_1"), OBJECT_PATTERNS],
+    unconfirmed: [],
   },
   "g-relative-clauses": {
-    status: "partial",
-    sources: [ref("Relative pronouns and relative clauses", "relative-pronouns-relative-clauses"), unc("Relative clauses", "relative-clauses")],
-    unconfirmed: ["Rút gọn bằng V3 và to V", "Nên dùng that sau all, everything, so sánh nhất"],
+    status: "checked",
+    sources: [ref("Relative pronouns and relative clauses", "relative-pronouns-relative-clauses"), unc("Relative clauses", "relative-clauses"), { title: "Queen Mary University of London: relative clauses", url: "https://aeo.sllf.qmul.ac.uk/grammar/relative-clauses/" }],
+    unconfirmed: ["Rút gọn bằng to V (the first person to…)", "Nên dùng that sau all, everything, so sánh nhất"],
   },
   "g-reported-speech": {
     status: "checked",
@@ -129,9 +143,9 @@ export const grammarReviews: Record<string, GrammarReview> = {
     unconfirmed: ["say khác tell", "Chỉ dùng whether trước to V"],
   },
   "g-subject-verb-agreement": {
-    status: "partial",
-    sources: [AGREEMENT, QUANTIFIERS],
-    unconfirmed: ["a number of và the number of", "data số ít hay số nhiều", "Danh từ tập hợp ở số nhiều trong tiếng Anh–Anh"],
+    status: "checked",
+    sources: [AGREEMENT, ADVANCED_AGREEMENT, QUANTIFIERS],
+    unconfirmed: ["the elderly đi với động từ số nhiều", "Phân số, phần trăm, most of theo danh từ sau of"],
   },
   "g-articles": {
     status: "checked",
@@ -148,11 +162,11 @@ export const grammarReviews: Record<string, GrammarReview> = {
     sources: [NEGATIVE_INVERSION, bc("Inversion and conditionals", "c1/inversion-conditionals"), EMPHASIS],
     unconfirmed: ["Không đảo khi Only bổ nghĩa cho chủ ngữ", "Đảo ngữ với cụm chỉ nơi chốn", "So do I / Neither do I"],
   },
-  "g-cleft": { status: "partial", sources: [EMPHASIS], unconfirmed: ["Câu chẻ bắt đầu bằng All, The reason, The thing", "Động từ hòa hợp với phần được nhấn"] },
+  "g-cleft": { status: "checked", sources: [EMPHASIS, CLEFTS], unconfirmed: ["Động từ hòa hợp với phần được nhấn", "It was I và It was me"] },
   "g-subjunctive": {
-    status: "partial",
-    sources: [REPORT_PATTERNS, UNREAL, bc("Wishes: wish and if only", "b1-b2/wishes-wish-if-only")],
-    unconfirmed: ["It is essential/vital that + nguyên mẫu", "Thêm should sau recommend that", "hope khác wish"],
+    status: "checked",
+    sources: [REPORT_PATTERNS, UNREAL, bc("Wishes: wish and if only", "b1-b2/wishes-wish-if-only"), STYLE_MANUAL],
+    unconfirmed: ["hope khác wish", "Thành ngữ If need be, Be that as it may"],
   },
   "g-participle-clauses": { status: "checked", sources: [PARTICIPLES], unconfirmed: ["Các cụm được chấp nhận dù khác chủ ngữ (Generally speaking, Given…)"] },
   "g-parallelism": {
@@ -161,23 +175,46 @@ export const grammarReviews: Record<string, GrammarReview> = {
     unconfirmed: ["Vị trí của both, either, not only", "rather than"],
   },
   "g-linkers": {
-    status: "partial",
-    sources: [bc("Contrasting ideas (C1)", "c1/contrasting-ideas"), bc("Contrasting ideas (B1–B2)", "b1-b2/contrasting-ideas-although-despite-others"), owl("Commas vs. semicolons", "general_writing/punctuation/commas/commas_vs_semicolons.html")],
-    unconfirmed: ["albeit", "thereby + V-ing", "On the contrary khác By contrast", "besides khác beside"],
+    status: "checked",
+    sources: [bc("Contrasting ideas (C1)", "c1/contrasting-ideas"), bc("Contrasting ideas (B1–B2)", "b1-b2/contrasting-ideas-although-despite-others"), LINKING_WORDS, ALBEIT, oxford("thereby", "thereby"), owl("Commas vs. semicolons", "general_writing/punctuation/commas/commas_vs_semicolons.html")],
+    unconfirmed: ["On the contrary khác By contrast", "besides khác beside"],
   },
   "g-ellipsis-substitution": {
-    status: "partial",
-    sources: [bc("Ellipsis", "c1/ellipsis"), REPETITION, ref("One and ones", "one-ones")],
-    unconfirmed: ["think so, hope not", "So do I / Neither do I", "one không thay danh từ không đếm được"],
+    status: "checked",
+    sources: [bc("Ellipsis", "c1/ellipsis"), REPETITION, te("Ellipsis and substitution", "b2/ellipsis-and-substitution"), { title: "VOA Learning English: so and neither", url: "https://learningenglish.voanews.com/a/so-and-neither-short-responses-of-agreement/4878658.html" }],
+    unconfirmed: ["do so chỉ thay cho hành động", "Lược be và mạo từ trong báo cáo ngắn"],
   },
   "g-nominalisation": {
-    status: "partial",
-    sources: [owl("Nominalizations and subject position", "multilingual/multilingual_students/nominalizations_and_subject_position.html"), FLOW],
-    unconfirmed: ["Đổi mệnh đề sang due to / because of + danh từ", "Giới từ đi kèm (reduction in, effect on…)"],
+    status: "checked",
+    sources: [owl("Nominalizations and subject position", "multilingual/multilingual_students/nominalizations_and_subject_position.html"), FLOW, oxford("because of", "because-of"), QMUL_PREPOSITIONS],
+    unconfirmed: ["Giới từ đi kèm, trừ comparison with (reduction in, effect on, response to…)"],
   },
   "g-compound-adjectives": {
     status: "partial",
-    sources: [owl("Hyphen use", "general_writing/punctuation/hyphen_use.html"), mw("The unit modifier", "spelling-using-compound-words-guide/the-unit-modifier"), mw("Never hyphenate an -ly adverb", "6-common-hypercorrections-and-how-to-avoid-them/hyphenating-ly-adverbs")],
-    unconfirmed: ["Tính từ + danh từ-ed (thin-walled)", "Cách viết tuổi (two-year-old)"],
+    sources: [COMPOUNDS, owl("Hyphen use", "general_writing/punctuation/hyphen_use.html"), mw("The unit modifier", "spelling-using-compound-words-guide/the-unit-modifier"), mw("Never hyphenate an -ly adverb", "6-common-hypercorrections-and-how-to-avoid-them/hyphenating-ly-adverbs")],
+    unconfirmed: ["Tính từ + danh từ-ed (thin-walled); nguồn chỉ có dạng số + danh từ-ed như one-eyed"],
   },
+};
+
+/** The same record for the cheat sheets, keyed by sheet id. */
+export const sheetReviews: Record<string, GrammarReview> = {
+  "core-tenses": { status: "checked", sources: [PRESENTS, ref("Past simple", "past-simple"), FUTURE, ref("Present perfect", "present-perfect")], unconfirmed: [] },
+  "basic-modals": { status: "checked", sources: [bc("Modals: permission and obligation", "b1-b2/modals-permission-obligation"), bc("Past ability", "b1-b2/past-ability")], unconfirmed: ["should = nên"] },
+  comparison: { status: "checked", sources: [ref("Comparative and superlative adjectives", "comparative-superlative-adjectives")], unconfirmed: [] },
+  "to-v-ing": { status: "checked", sources: [bc("Verbs followed by -ing or infinitive", "a1-a2/verbs-followed-ing-or-infinitive"), bc("Verbs followed by -ing or infinitive to change meaning", "b1-b2/verbs-followed-ing-or-infinitive-change-meaning")], unconfirmed: ["need + to V", "start, begin đi với cả hai dạng"] },
+  "twelve-tenses": { status: "checked", sources: [PRESENTS, PAST_CONTINUOUS, PAST_PERFECT, PERFECT_FORMS, FUTURE_PERFECT, PERFECT_CONTINUOUS], unconfirmed: [] },
+  conditionals: { status: "checked", sources: [bc("Conditionals: zero, first and second", "b1-b2/conditionals-zero-first-second"), bc("Conditionals: third and mixed", "b1-b2/conditionals-third-mixed")], unconfirmed: [] },
+  "passive-map": { status: "checked", sources: [ref("Active and passive voice", "active-passive-voice"), bc("Advanced passives review", "c1/advanced-passives-review")], unconfirmed: ["Không thấy ví dụ riêng cho từng thì; các dạng suy ra từ quy tắc be + V3"] },
+  "reported-tenses": { status: "checked", sources: [bc("Reported speech: statements", "b1-b2/reported-speech-statements")], unconfirmed: ["can, may, must và các từ không đổi (would, could, should, might)"] },
+  "reported-words": { status: "checked", sources: [bc("Reported speech: statements", "b1-b2/reported-speech-statements")], unconfirmed: ["last week, next week, here, today"] },
+  agreement: { status: "checked", sources: [AGREEMENT, ADVANCED_AGREEMENT], unconfirmed: ["physics"] },
+  "inversion-triggers": { status: "checked", sources: [NEGATIVE_INVERSION, bc("Inversion and conditionals", "c1/inversion-conditionals")], unconfirmed: [] },
+  cleft: { status: "checked", sources: [EMPHASIS, CLEFTS], unconfirmed: [] },
+  subjunctive: { status: "checked", sources: [REPORT_PATTERNS, UNREAL, STYLE_MANUAL], unconfirmed: [] },
+  "advanced-linkers": { status: "checked", sources: [bc("Contrasting ideas (C1)", "c1/contrasting-ideas"), LINKING_WORDS, owl("Commas vs. semicolons", "general_writing/punctuation/commas/commas_vs_semicolons.html")], unconfirmed: ["Dạng từ đứng sau notwithstanding, unlike, owing to"] },
+  "noun-suffixes": { status: "partial", sources: [owl("Nominalizations and subject position", "multilingual/multilingual_students/nominalizations_and_subject_position.html")], unconfirmed: ["Nguồn chỉ nêu các hậu tố; từng cụm y khoa chưa được tra riêng"] },
+  "compound-adj": { status: "checked", sources: [COMPOUNDS, mw("The unit modifier", "spelling-using-compound-words-guide/the-unit-modifier")], unconfirmed: [] },
+  "irregular-verbs": { status: "checked", sources: [ref("Irregular verbs", "irregular-verbs"), owl("Irregular verbs", "general_writing/grammar/irregular_verbs/index.html"), { title: "Vancouver Community College: irregular verbs by form", url: "https://learningcentre.vcc.ca/media/vcc-library/content-assets/learning-centre/worksheets/by-coursex2fprogram/english/Grammar-IrregularVerbsbyForm.pdf" }], unconfirmed: [] },
+  "adj-prep": { status: "partial", sources: [bc("Adjectives and prepositions", "a1-a2/adjectives-prepositions"), te("Adjective + preposition", "b1/adjective-preposition"), QMUL_PREPOSITIONS], unconfirmed: ["surprised at", "aware of, full of", "sensitive to", "suitable for, late for", "satisfied with, busy with", "absent from", "sure about, anxious about"] },
+  "verb-prep": { status: "checked", sources: [bc("Verbs and prepositions", "b1-b2/verbs-prepositions"), VERB_PREPOSITIONS, QMUL_PREPOSITIONS], unconfirmed: ["result in, result from", "complain of", "worry about, ask about"] },
 };

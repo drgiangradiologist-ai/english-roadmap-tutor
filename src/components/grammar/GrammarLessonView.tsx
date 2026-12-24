@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AudioButton } from "@/components/AudioButton";
 import { TutorPane } from "@/components/TutorPane";
 import { getGrammarLesson, getGrammarTopic } from "@/content/grammar";
+import { grammarReviews } from "@/content/grammar/sources";
 import { GRAMMAR_SUGGESTIONS, stageOfGrammarLevel } from "@/lib/grammar/tutor";
 import { GRAMMAR_STATUSES, STATUS_LABEL, TIER_CONFIG, type GrammarLesson } from "@/lib/grammar/types";
 import { LevelBadge, RegisterBadge } from "./badges";
@@ -172,7 +173,7 @@ function LessonBody({ lesson }: { lesson: GrammarLesson }) {
 
           <Part n={8}><QuickCheck lesson={lesson} onSaved={put} /></Part>
 
-          <ReviewNote lessonId={lesson.id} />
+          <ReviewNote id={lesson.id} review={grammarReviews[lesson.id]} />
 
           <section className="card space-y-3 bg-lilac">
             <button type="button" className="btn-primary w-full sm:w-auto" onClick={askTutor}>💬 Hỏi trợ lý sâu hơn về bài này</button>

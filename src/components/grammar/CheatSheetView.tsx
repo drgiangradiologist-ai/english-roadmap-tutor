@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { cheatSheets } from "@/content/grammar";
+import { sheetReviews } from "@/content/grammar/sources";
 import { TIERS, TIER_CONFIG, type CheatSheet } from "@/lib/grammar/types";
+import { ReviewNote } from "./ReviewNote";
 
 export const CHEAT_SHEET_TABS: { slug: string; scope: CheatSheet["scope"]; label: string }[] = [
   ...TIERS.map((t) => ({ slug: TIER_CONFIG[t].slug, scope: t, label: `Tầng ${TIER_CONFIG[t].label}` })),
@@ -34,6 +36,7 @@ export function CheatSheetView({ slug }: { slug: string }) {
               </tbody>
             </table>
           </div>
+          <ReviewNote compact id={c.id} review={sheetReviews[c.id]} />
         </section>
       ))}
     </div>
