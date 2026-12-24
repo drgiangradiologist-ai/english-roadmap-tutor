@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import type { WritingCheck } from "@/lib/ai/mock";
 import type { WritingFeedback } from "@/lib/ai/schemas";
 import { CorrectionList } from "./CorrectionList";
 
@@ -14,6 +15,7 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<WritingFeedback | null>(null);
+  const [check, setCheck] = useState<WritingCheck | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [view, setView] = useState<"natural" | "formal">("natural");
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -28,7 +30,9 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
       else if (res.status === 429) setMessage(`Bạn đã dùng hết lượt chấm tạm thời. Thử lại sau ${json.retryAfterSeconds ?? 60} giây.`);
       else if (json.fallback) setMessage(json.message);
       else {
-        setFeedback(json.feedback);
+        // AI mode returns rubric feedback + rewrites; demo/mock mode returns a form checklist only.
+        setFeedback(json.feedback ?? null);
+        setCheck(json.check ?? null);
         onScore?.(json.score);
       }
     } catch {
@@ -49,6 +53,22 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
         <button className="btn-primary" disabled={busy || words === 0} onClick={submit}>{busy ? "Đang chấm…" : "Chấm bài"}</button>
       </div>
       {message && <p className="rounded-lg bg-amber-50 p-2 text-sm text-amber-900">{message}</p>}
+      {check && (
+        <div className="space-y-3">
+          <ul className="space-y-1.5">
+            {check.checklist.map((c) => (
+              <li key={c.id} className={`flex items-start gap-2 rounded-xl p-2 text-sm ${c.ok ? "bg-green-50 text-green-900" : "bg-rose-50 text-rose-900"}`}>
+                <span aria-hidden>{c.ok ? "✅" : "⬜"}</span>
+                <span><strong>{c.label}</strong> · {c.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-slate-700">{check.summary}</p>
+          <CorrectionList corrections={check.corrections} />
+          <p className="rounded-lg border border-brand-100 p-2 text-sm"><strong>Việc tiếp theo:</strong> {check.next_task.instruction}</p>
+          {check.corrections.length > 0 && <p className="text-xs text-slate-500">Các lỗi trên đã được lưu vào Sổ lỗi và sẽ quay lại trong phần Ôn tập.</p>}
+        </div>
+      )}
       {feedback && (
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

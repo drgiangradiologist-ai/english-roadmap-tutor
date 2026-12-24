@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authedJson, jsonError } from "@/lib/api";
-import { callStructured } from "@/lib/ai/client";
+import { aiMode, callStructured } from "@/lib/ai/client";
 import { loadLearnerContext, renderLearnerState } from "@/lib/ai/context";
-import { mockWritingFeedback } from "@/lib/ai/mock";
+import { writingChecklist } from "@/lib/ai/mock";
 import { WRITING_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { WritingFeedbackSchema, enforceWritingLimits } from "@/lib/ai/schemas";
 import { saveCorrections } from "@/lib/ai/vault";
@@ -32,6 +32,13 @@ export async function POST(req: Request) {
     return jsonError(422, "attempt_too_short", { words, minimum, message: `Hãy viết ít nhất ${minimum} từ trước khi nhờ chấm — mình sẽ không viết thay bạn.` });
   }
 
+  // Without a model we can only check form (length, sentences, linkers, repetition) — never fake scores or rewrites.
+  if (aiMode() === "mock") {
+    const check = writingChecklist(body.text, task.min_words);
+    await saveCorrections(supabase, user.id, check.corrections, "writing", body.lessonId);
+    return NextResponse.json({ fallback: false, check, score: check.score, model: "mock" });
+  }
+
   const e = env();
   const userContent = [
     renderLearnerState(ctx),
@@ -52,7 +59,9 @@ export async function POST(req: Request) {
     supabase,
     userId: user.id,
     lessonId: body.lessonId,
-    mock: () => mockWritingFeedback(body.text, task.min_words),
+    mock: () => {
+      throw new Error("mock mode is handled above");
+    },
     summarize: (f) => `writing ${words}w; scores ${Object.values(f.scores).join("/")}`,
   });
 

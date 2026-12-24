@@ -12,7 +12,8 @@
     "seed:generate": "tsx scripts/generate-seed.ts",
     "db:validate-seed": "tsx -e \"import('./src/content/validate.ts').then(m=>{const p=m.validateSeed();if(p.length){console.error(p);process.exit(1)}console.log('seed ok')})\"",
     "demo:build": "next build demo",
-    "demo:dev": "next dev demo"
+    "demo:dev": "next dev demo",
+    "check": "npm test && npm run typecheck && npm run lint && DEMO_BASE_PATH=/english-roadmap-tutor npm run demo:build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

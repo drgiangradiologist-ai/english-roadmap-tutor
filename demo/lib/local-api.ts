@@ -1,6 +1,6 @@
 "use client";
-import { enforcePronunciationLimits, enforceTutorLimits, enforceWritingLimits } from "@/lib/ai/schemas";
-import { mockPronunciation, mockTutorTurn, mockWritingFeedback } from "@/lib/ai/mock";
+import { enforcePronunciationLimits, enforceTutorLimits } from "@/lib/ai/schemas";
+import { mockPronunciation, mockTutorTurn, writingChecklist } from "@/lib/ai/mock";
 import { STAGE_ORDER } from "@/lib/curriculum/levels";
 import { alignWords, wordAccuracy } from "@/lib/curriculum/text-diff";
 import type { Skill } from "@/lib/curriculum/types";
@@ -44,7 +44,6 @@ const handlers: Record<string, Handler> = {
     const state = load();
     const lesson = lessons.find((l) => l.id === body.lessonId);
     const turn = enforceTutorLimits(mockTutorTurn(body.message ?? "", lesson?.objective ?? "luyện tập tự do"));
-    turn.reply = turn.reply.replace("(Chế độ demo — chưa kết nối AI.)", "(Bản demo: chấm theo quy tắc, chưa có AI thật.)");
     recordErrors(state, turn.corrections, body.mode === "roleplay" ? "speaking" : "tutor");
     save(state);
     return { fallback: false, turn, model: "demo" };
@@ -57,12 +56,11 @@ const handlers: Record<string, Handler> = {
     const words = String(body.text ?? "").split(/\s+/).filter(Boolean).length;
     const minimum = Math.ceil(task.min_words * 0.6);
     if (words < minimum) return json({ error: "attempt_too_short", message: `Hãy viết ít nhất ${minimum} từ trước khi nhờ chấm — mình sẽ không viết thay bạn.` }, 422);
-    const feedback = enforceWritingLimits(mockWritingFeedback(body.text, task.min_words));
+    const check = writingChecklist(body.text, task.min_words);
     const state = load();
-    recordErrors(state, feedback.corrections, "writing");
+    recordErrors(state, check.corrections, "writing");
     save(state);
-    const s = feedback.scores;
-    return { fallback: false, feedback, score: Math.round(((s.task_achievement + s.coherence + s.vocabulary + s.grammar) / 20) * 100) / 100 };
+    return { fallback: false, check, score: check.score };
   },
 
   "/api/pronunciation": (body) => {
