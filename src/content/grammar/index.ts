@@ -1,6 +1,8 @@
 import type { GrammarLesson, GrammarLessonInput, GrammarTopic } from "../../lib/grammar/types";
 import { advancedLessons } from "./lessons-advanced";
 import { foundationLessons } from "./lessons-foundation";
+import { foundationSentenceLessons } from "./lessons-foundation-sentences";
+import { foundationVerbLessons } from "./lessons-foundation-verbs";
 import { intermediateLessons } from "./lessons-intermediate";
 import { grammarTopics } from "./topics";
 
@@ -9,7 +11,7 @@ export { grammarTopics } from "./topics";
 
 const topicById = new Map(grammarTopics.map((t) => [t.id, t]));
 
-export const lessonInputs: GrammarLessonInput[] = [...foundationLessons, ...intermediateLessons, ...advancedLessons];
+export const lessonInputs: GrammarLessonInput[] = [...foundationLessons, ...foundationSentenceLessons, ...foundationVerbLessons, ...intermediateLessons, ...advancedLessons];
 
 /** Fills authoring defaults without shipping Zod to the browser; tests/grammar.test.ts checks the result against the schema. */
 function build(l: GrammarLessonInput): GrammarLesson {
