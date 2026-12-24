@@ -29,6 +29,16 @@ export const SkillWeightsSchema = z
   });
 export type SkillWeights = z.infer<typeof SkillWeightsSchema>;
 
+export const IpaSoundSchema = z.object({
+  symbol: z.string().min(1),
+  group: z.enum(["short_vowel", "long_vowel", "diphthong", "consonant"]),
+  example: z.string().min(1),
+  example_ipa: z.string().regex(/^\/[^/]+\/$/),
+  tip_vi: z.string(),
+  ame: z.string().optional(),
+});
+export type IpaSound = z.infer<typeof IpaSoundSchema>;
+
 /** Payload stored in lessons.content (jsonb). Every field is optional so lessons stay small. */
 export const LessonContentSchema = z.object({
   input: z
@@ -59,6 +69,8 @@ export const LessonContentSchema = z.object({
     )
     .optional(),
   dictation: z.array(z.string().min(1)).optional(),
+  /** Sound chart (symbol, example word, tip) for IPA lessons. */
+  ipa_chart: z.array(IpaSoundSchema).optional(),
   /** "Listen, then pick the word you heard" (e.g. ship vs sheep). The audio is the TTS of audio_text. */
   listen_choose: z
     .array(
@@ -129,7 +141,10 @@ export interface VocabRow {
   example_vi: string | null;
   cefr: Level;
   domain: string | null;
+  /** "oxford" | "oxford-bre" | "unverified" (or a free-text note on older rows). */
   ipa_source: string;
+  /** Common collocations, e.g. "chest radiograph; plain radiograph". */
+  collocation?: string | null;
 }
 
 export interface LearnerProfileRow {

@@ -48,8 +48,8 @@ for (const l of lessons) {
 out.push("", "-- Vocabulary");
 for (const v of vocab) {
   out.push(
-    `insert into public.vocab_items (unit_id, lesson_id, headword, pos, ipa_bre, ipa_ame, meaning_vi, example_en, example_vi, cefr, domain) values (${lit(v.unit_id)}, ${lit(v.lesson_id)}, ${lit(v.headword)}, ${lit(v.pos)}, ${lit(v.ipa_bre)}, ${lit(v.ipa_ame)}, ${lit(v.meaning_vi)}, ${lit(v.example_en)}, ${lit(v.example_vi)}, ${lit(v.cefr)}, ${lit(v.domain)})` +
-      ` on conflict (unit_id, headword, pos) do update set lesson_id = excluded.lesson_id, ipa_bre = excluded.ipa_bre, ipa_ame = excluded.ipa_ame, meaning_vi = excluded.meaning_vi, example_en = excluded.example_en, example_vi = excluded.example_vi, cefr = excluded.cefr, domain = excluded.domain;`,
+    `insert into public.vocab_items (unit_id, lesson_id, headword, pos, ipa_bre, ipa_ame, meaning_vi, example_en, example_vi, cefr, domain, collocation, ipa_source) values (${lit(v.unit_id)}, ${lit(v.lesson_id)}, ${lit(v.headword)}, ${lit(v.pos)}, ${lit(v.ipa_bre)}, ${lit(v.ipa_ame)}, ${lit(v.meaning_vi)}, ${lit(v.example_en)}, ${lit(v.example_vi)}, ${lit(v.cefr)}, ${lit(v.domain)}, ${lit(v.collocation ?? null)}, ${lit(v.ipa_source ?? "unverified")})` +
+      ` on conflict (unit_id, headword, pos) do update set lesson_id = excluded.lesson_id, ipa_bre = excluded.ipa_bre, ipa_ame = excluded.ipa_ame, meaning_vi = excluded.meaning_vi, example_en = excluded.example_en, example_vi = excluded.example_vi, cefr = excluded.cefr, domain = excluded.domain, collocation = excluded.collocation, ipa_source = excluded.ipa_source;`,
   );
 }
 

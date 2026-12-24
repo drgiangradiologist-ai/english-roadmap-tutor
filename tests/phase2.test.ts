@@ -51,19 +51,21 @@ describe("placement", () => {
 describe("lesson completion", () => {
   const lesson = L("a1-u1-l1-ship-sheep");
   it("requires every part", () => {
-    expect(requiredParts(lesson)).toEqual(["dictation", "speaking"]);
+    expect(requiredParts(lesson)).toEqual(["listen_choose", "dictation", "speaking"]);
     const g = gradeLesson(lesson, { dictation: lesson.content.dictation });
     expect(g.ok).toBe(false);
-    if (!g.ok) expect(g.missing).toEqual(["speaking"]);
+    if (!g.ok) expect(g.missing).toEqual(["listen_choose", "speaking"]);
   });
   it("allows skipping speaking when there is no microphone, and says so", () => {
-    const g = gradeLesson(lesson, { dictation: lesson.content.dictation, speaking_skipped: true });
+    const listen = lesson.content.listen_choose!.map((q) => q.answer_index);
+    const g = gradeLesson(lesson, { listen_choose_answers: listen, dictation: lesson.content.dictation, speaking_skipped: true });
     expect(g.ok && g.skipped).toEqual(["speaking"]);
     expect(g.ok && g.passed).toBe(true);
   });
   it("does not pass under 70%", () => {
     const n = lesson.content.dictation!.length;
-    const g = gradeLesson(lesson, { dictation: Array(n).fill("wrong words here"), speaking_scores: [1, 1, 1] });
+    const listen = lesson.content.listen_choose!.map((q) => (q.answer_index === 0 ? 1 : 0));
+    const g = gradeLesson(lesson, { listen_choose_answers: listen, dictation: Array(n).fill("wrong words here"), speaking_scores: [1, 1, 1] });
     expect(g.ok && g.passed).toBe(false);
   });
   it("needs every comprehension answer", () => {

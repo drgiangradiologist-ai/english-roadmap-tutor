@@ -101,6 +101,14 @@ tests/engine.test.ts
 
 Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate` → chạy lại `supabase/seed.sql` (idempotent, `on conflict do update`). Từ vựng chuyên ngành gắn `domain: "medical" | "work" | "academic"` chỉ hiện khi người học bật bộ đó. **Trước khi phát hành, đối chiếu từng IPA với từ điển** (Oxford Learner's / Cambridge) — seed hiện ghi rõ nguồn là "curated, verify before release"; cụm từ nhiều chữ (phrasal verbs, collocations) cố ý để IPA trống.
 
+### Nội dung hiện có (24/12/2026)
+
+- `src/content/ipa-module.ts`: unit "Âm tiếng Anh và bảng IPA" gồm đủ 44 âm (12 nguyên âm đơn, 8 nguyên âm đôi, 24 phụ âm), trọng âm từ, âm cuối và nối âm, bài nghe hội thoại.
+- `src/content/radiology-pack.ts`: bộ chẩn đoán hình ảnh (chỉ hiện khi bật chuyên ngành Y khoa): 139 thuật ngữ có IPA, nghĩa, collocation, ví dụ; 6 bài gồm mẫu câu X-quang/CT/MRI/siêu âm, báo cáo Findings/Impression, hội chẩn, tóm tắt bài báo. Mọi ca bệnh đều hư cấu.
+- Kiểu bài "Nghe rồi chọn từ" (`listen_choose`) và bảng âm (`ipa_chart`) trong `LessonContent`.
+- Trạng thái IPA ở `ipa_source`: `oxford` (đã đối chiếu Oxford Learner's Dictionaries cả BrE và NAmE), `oxford-bre` (mới đối chiếu BrE), `unverified` (chưa đối chiếu, giao diện ghi "IPA chưa kiểm chứng").
+- Sau khi sửa nội dung: `npm run seed:generate`, rồi chạy `supabase/migrations/0002_vocab_collocation.sql` (thêm cột `collocation`) và `supabase/seed.sql`.
+
 ## 6. Giới hạn hiện tại của MVP
 
 - Chấm phát âm dựa trên văn bản STT của trình duyệt (Chrome/Edge), không phân tích âm vị từ audio; được trình bày là "gợi ý".

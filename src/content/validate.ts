@@ -26,6 +26,11 @@ export function validateSeed(): string[] {
     for (const q of l.content.comprehension ?? []) {
       if (q.answer_index >= q.options.length) problems.push(`lesson ${l.id}: answer_index out of range for "${q.question}"`);
     }
+    for (const q of l.content.listen_choose ?? []) {
+      if (q.answer_index >= q.options.length) problems.push(`lesson ${l.id}: listen_choose answer out of range for "${q.audio_text}"`);
+      if (q.options[q.answer_index]?.toLowerCase() !== q.audio_text.toLowerCase() && !q.options[q.answer_index]?.includes("-")) problems.push(`lesson ${l.id}: listen_choose answer "${q.options[q.answer_index]}" does not match audio "${q.audio_text}"`);
+      if (q.ipa && q.ipa.length !== q.options.length) problems.push(`lesson ${l.id}: listen_choose ipa count mismatch for "${q.audio_text}"`);
+    }
     for (const p of l.content.minimal_pairs ?? []) {
       if (!IPA_PATTERN.test(p.ipa_a) || !IPA_PATTERN.test(p.ipa_b)) problems.push(`lesson ${l.id}: malformed IPA in pair ${p.a}/${p.b}`);
     }

@@ -9,9 +9,15 @@ import { DiffView } from "./DiffView";
 import { PronunciationDrill } from "./PronunciationDrill";
 import { WritingCoach } from "./WritingCoach";
 
+function IpaStatus({ source }: { source: string }) {
+  if (source === "oxford") return <span className="chip mt-1 whitespace-nowrap bg-mint px-2 py-0.5 text-xs text-emerald-900" title="Đã đối chiếu Oxford Learner's Dictionaries">✓ Oxford</span>;
+  if (source === "oxford-bre") return <span className="chip mt-1 whitespace-nowrap bg-lemon px-2 py-0.5 text-xs text-amber-950" title="BrE đã đối chiếu Oxford; AmE chưa đối chiếu">BrE ✓ · AmE chưa đối chiếu</span>;
+  return <span className="chip mt-1 whitespace-nowrap bg-slate-100 px-2 py-0.5 text-xs text-slate-700" title="IPA chưa được đối chiếu với từ điển">IPA chưa kiểm chứng</span>;
+}
+
 function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
-  if (!v.ipa_bre || !v.ipa_ame) return <span className="text-sm italic text-slate-600">Chưa có IPA đã kiểm chứng</span>;
-  if (v.ipa_bre === v.ipa_ame) return <span className="ipa text-slate-700">{v.ipa_bre}</span>;
+  if (!v.ipa_bre || !v.ipa_ame) return <span className="text-sm italic text-slate-600">Chưa có IPA (cụm từ: nghe mẫu bên cạnh)</span>;
+  if (v.ipa_bre === v.ipa_ame) return <span className="flex flex-wrap items-center gap-x-2"><span className="ipa text-slate-700">{v.ipa_bre}</span><IpaStatus source={v.ipa_source} /></span>;
   const order: Accent[] = accent === "BrE" ? ["BrE", "AmE"] : ["AmE", "BrE"];
   return (
     <span className="space-x-2">
@@ -21,6 +27,7 @@ function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
           {a === "BrE" ? v.ipa_bre : v.ipa_ame}
         </span>
       ))}
+      <IpaStatus source={v.ipa_source} />
     </span>
   );
 }
@@ -28,6 +35,8 @@ function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
 export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLessonId }: { lesson: LessonRow; vocab: VocabRow[]; accent: Accent; alreadyCompleted: boolean; nextLessonId: string | null }) {
   const c = lesson.content;
   const [showVi, setShowVi] = useState(false);
+  // Listening lessons: listen first, the transcript is revealed on request.
+  const [showText, setShowText] = useState(lesson.kind !== "listening");
   const [answers, setAnswers] = useState<(number | null)[]>(() => (c.comprehension ?? []).map(() => null));
   const [checked, setChecked] = useState(false);
   const [dictation, setDictation] = useState<string[]>(() => (c.dictation ?? []).map(() => ""));
@@ -90,12 +99,19 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
               <AudioButton text={c.input.text.replace(/‿/g, " ").replace(/\n/g, " ")} accent={accent} speed={0.75} label="0.75×" />
             </div>
           </div>
-          <p className="whitespace-pre-wrap leading-7">{c.input.text}</p>
+          {showText ? (
+            <p className="whitespace-pre-wrap leading-7">{c.input.text}</p>
+          ) : (
+            <div className="rounded-2xl bg-sky p-4 text-sky-950">
+              <p>🎧 Bài nghe: bấm <strong>Nghe</strong> (nghe 2–3 lần), trả lời câu hỏi rồi mới xem lời thoại.</p>
+              <button className="mt-2 text-sm font-semibold underline" onClick={() => setShowText(true)}>Hiện lời thoại</button>
+            </div>
+          )}
           {c.input.context && <p className="text-sm text-slate-600">💡 {c.input.context}</p>}
           {c.input.translation_vi && (
             <button className="text-sm text-brand-600 underline" onClick={() => setShowVi((s) => !s)}>{showVi ? "Ẩn bản dịch" : "Xem bản dịch (sau khi đã thử hiểu)"}</button>
           )}
-          {showVi && <p className="text-sm text-slate-600">{c.input.translation_vi}</p>}
+          {showVi && showText && <p className="text-sm text-slate-600">{c.input.translation_vi}</p>}
         </section>
       )}
 
@@ -107,7 +123,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
               <li key={v.id} className="rounded-2xl border border-slate-200 p-3 text-sm">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold">{v.headword} <span className="text-sm font-normal text-slate-600">{v.pos}</span>{v.domain && <span className="chip ml-1 bg-rose-50 text-rose-700">{v.domain}</span>}</p>
+                    <p className="font-semibold">{v.headword} <span className="text-sm font-normal text-slate-600">{v.pos}</span>{v.domain && <span className="chip ml-1 bg-rosy px-2 py-0.5 text-xs text-rose-800">{v.domain === "medical" ? "Y khoa" : v.domain}</span>}</p>
                     <IpaLine v={v} accent={accent} />
                   </div>
                   <div className="flex gap-1">
@@ -115,8 +131,30 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
                     <AudioButton text={v.headword} accent="BrE" />
                   </div>
                 </div>
-                <p className="mt-1 text-slate-600">{v.meaning_vi}</p>
+                <p className="mt-1 text-slate-700">{v.meaning_vi}</p>
+                {v.collocation && <p className="mt-1 text-sm text-brand-800">🔗 {v.collocation}</p>}
                 <p className="mt-1 italic">“{v.example_en}” <button className="text-sm not-italic text-brand-600" onClick={() => playTts(v.example_en, accent)}>🔊</button></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {c.ipa_chart && (
+        <section className="card space-y-3">
+          <h3 className="font-semibold">Bảng âm ({c.ipa_chart.length} âm)</h3>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {c.ipa_chart.map((s) => (
+              <li key={s.symbol} className={`rounded-2xl p-3 ${s.group === "consonant" ? "bg-sky" : s.group === "diphthong" ? "bg-peach" : s.group === "long_vowel" ? "bg-lilac" : "bg-mint"}`}>
+                <div className="flex items-center gap-3">
+                  <span className="ipa w-14 text-center text-3xl font-bold text-brand-800">/{s.symbol}/</span>
+                  <div className="flex-1">
+                    <p><strong>{s.example}</strong> <span className="ipa text-slate-700">{s.example_ipa}</span></p>
+                    <p className="text-sm text-slate-700">{s.tip_vi}</p>
+                    {s.ame && <p className="text-sm text-sky-900">🇺🇸 {s.ame}</p>}
+                  </div>
+                  <AudioButton text={s.example} accent={accent} label="" />
+                </div>
               </li>
             ))}
           </ul>
@@ -167,6 +205,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
               <div key={i} className="flex flex-wrap items-center gap-2">
                 <span className="w-6 font-semibold text-slate-600">{i + 1}.</span>
                 <AudioButton text={q.audio_text} accent={accent} label="Nghe" />
+                <div className="flex flex-wrap gap-2">
                 {q.options.map((o, j) => {
                   const style = picked === null ? "border-slate-200 hover:border-brand-400" : j === q.answer_index ? "border-emerald-500 bg-emerald-50" : picked === j ? "border-rose-400 bg-rose-50" : "border-slate-200 opacity-60";
                   return (
@@ -175,6 +214,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
                     </button>
                   );
                 })}
+                </div>
               </div>
             );
           })}

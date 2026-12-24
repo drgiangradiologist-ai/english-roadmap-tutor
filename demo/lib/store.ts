@@ -42,7 +42,7 @@ export const STATE_VERSION = 2;
 
 export const units = seedUnits as unknown as UnitRow[];
 export const lessons = seedLessons as unknown as LessonRow[];
-export const vocab: VocabRow[] = seedVocab.map((v) => ({ ipa_source: "seed", ...v, id: vocabKey(v) }));
+export const vocab: VocabRow[] = seedVocab.map((v) => ({ ...v, ipa_source: v.ipa_source ?? "unverified", id: vocabKey(v) }));
 
 const empty = (): DemoState => ({ version: STATE_VERSION, profile: null, progress: [], cards: [], errors: [] });
 

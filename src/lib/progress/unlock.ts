@@ -49,7 +49,9 @@ export function buildRoadmap(
 
   for (const stage of STAGE_ORDER) {
     const stageUnits = visibleUnits.filter((u) => u.stage === stage).sort((a, b) => a.order_index - b.order_index);
-    const unlocked = stageIndex(stage) <= stageIndex(startStage) || previousStagePassedRatio >= STAGE_UNLOCK_RATIO;
+    // A stage the learner has already worked in stays open, so adding new lessons never re-locks saved progress.
+    const touched = stageUnits.some((u) => lessons.some((l) => l.unit_id === u.id && byLesson.has(l.id)));
+    const unlocked = stageIndex(stage) <= stageIndex(startStage) || previousStagePassedRatio >= STAGE_UNLOCK_RATIO || touched;
 
     let stageLessonCount = 0;
     let stagePassed = 0;

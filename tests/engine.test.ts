@@ -92,8 +92,14 @@ describe("roadmap unlocking", () => {
     const r = buildRoadmap("A1_A2", units, lessons, []);
     expect(r[0].unlocked).toBe(true);
     expect(r[1].unlocked).toBe(false);
-    expect(r[0].units[0].lessons.map((l) => l.state)).toEqual(["available", "locked", "locked"]);
-    expect(nextLessonFrom(r, "A1_A2")?.id).toBe("a1-u1-l1-ship-sheep");
+    expect(r[0].units[0].id).toBe("a1-u0-sound-system");
+    expect(r[0].units[0].lessons.map((l) => l.state)).toEqual(["available", "locked", "locked", "locked", "locked", "locked"]);
+    expect(nextLessonFrom(r, "A1_A2")?.id).toBe("a1-u0-l1-vowels");
+  });
+  it("a stage with saved progress stays open even if new lessons are added", () => {
+    const p = [{ user_id: "u", lesson_id: "b1-u1-l1-past-story", status: "in_progress" as const, score: null, skill_scores: {}, attempts: 1, completed_at: null }];
+    const r = buildRoadmap("A1_A2", units, lessons, p);
+    expect(r[1].unlocked).toBe(true);
   });
   it("B2 placement opens A1–B2, keeps C1 locked", () => {
     const r = buildRoadmap("B2", units, lessons, []);

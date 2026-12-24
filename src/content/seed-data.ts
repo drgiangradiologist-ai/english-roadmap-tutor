@@ -11,6 +11,8 @@
  */
 import { STAGE_CONFIG } from "../lib/curriculum/levels";
 import type { LessonContent, LessonKind, Level, Skill, SkillWeights, Stage } from "../lib/curriculum/types";
+import { soundLessons, soundUnits } from "./ipa-module";
+import { radiologyLessons, radiologyUnits, radiologyVocab } from "./radiology-pack";
 
 export interface SeedUnit {
   id: string;
@@ -47,9 +49,12 @@ export interface SeedVocab {
   example_vi: string | null;
   cefr: Level;
   domain: string | null;
+  collocation?: string | null;
+  /** How the IPA was checked: "oxford" | "oxford-bre" | "unverified" (default). */
+  ipa_source?: "oxford" | "oxford-bre" | "unverified";
 }
 
-export const units: SeedUnit[] = [
+const coreUnits: SeedUnit[] = [
   {
     id: "a1-u1-introductions",
     stage: "A1_A2",
@@ -92,7 +97,7 @@ export const units: SeedUnit[] = [
   },
 ];
 
-export const lessons: SeedLesson[] = [
+const coreLessons: SeedLesson[] = [
   // ------------------------------------------------------------------ A1–A2
   {
     id: "a1-u1-l1-ship-sheep",
@@ -113,6 +118,16 @@ export const lessons: SeedLesson[] = [
         { a: "live", b: "leave", ipa_a: "/lɪv/", ipa_b: "/liːv/", tip_vi: "Giữ âm cuối /v/: chạm răng trên vào môi dưới, đừng bỏ âm." },
         { a: "sit", b: "seat", ipa_a: "/sɪt/", ipa_b: "/siːt/", tip_vi: "Âm cuối /t/ phải bật nhẹ hoặc giữ, không nuốt mất." },
         { a: "fill", b: "feel", ipa_a: "/fɪl/", ipa_b: "/fiːl/", tip_vi: "/iː/ dài gần gấp đôi /ɪ/." },
+        { a: "bit", b: "beat", ipa_a: "/bɪt/", ipa_b: "/biːt/", tip_vi: "Cùng âm cuối /t/; chỉ khác độ dài và độ căng của nguyên âm." },
+        { a: "hit", b: "heat", ipa_a: "/hɪt/", ipa_b: "/hiːt/", tip_vi: "/h/ chỉ là hơi thở nhẹ; /iː/ trong heat kéo dài." },
+      ],
+      listen_choose: [
+        { audio_text: "sheep", options: ["ship", "sheep"], answer_index: 1, ipa: ["/ʃɪp/", "/ʃiːp/"] },
+        { audio_text: "live", options: ["live", "leave"], answer_index: 0, ipa: ["/lɪv/", "/liːv/"] },
+        { audio_text: "seat", options: ["sit", "seat"], answer_index: 1, ipa: ["/sɪt/", "/siːt/"] },
+        { audio_text: "fill", options: ["fill", "feel"], answer_index: 0, ipa: ["/fɪl/", "/fiːl/"] },
+        { audio_text: "beat", options: ["bit", "beat"], answer_index: 1, ipa: ["/bɪt/", "/biːt/"] },
+        { audio_text: "hit", options: ["hit", "heat"], answer_index: 0, ipa: ["/hɪt/", "/hiːt/"] },
       ],
       dictation: ["I live in a big city.", "I see a ship.", "Please take a seat."],
       speaking_prompts: ["I live in a big city.", "I leave home at eight.", "This is a ship. That is a sheep."],
@@ -359,7 +374,7 @@ export const lessons: SeedLesson[] = [
   },
 ];
 
-export const vocab: SeedVocab[] = [
+const coreVocab: SeedVocab[] = [
   // A1–A2
   { unit_id: "a1-u1-introductions", lesson_id: "a1-u1-l1-ship-sheep", headword: "ship", pos: "n", ipa_bre: "/ʃɪp/", ipa_ame: "/ʃɪp/", meaning_vi: "con tàu", example_en: "I see a big ship.", example_vi: "Tôi thấy một con tàu lớn.", cefr: "A1", domain: null },
   { unit_id: "a1-u1-introductions", lesson_id: "a1-u1-l1-ship-sheep", headword: "sheep", pos: "n", ipa_bre: "/ʃiːp/", ipa_ame: "/ʃiːp/", meaning_vi: "con cừu", example_en: "The sheep is white.", example_vi: "Con cừu màu trắng.", cefr: "A1", domain: null },
@@ -403,5 +418,9 @@ export const vocab: SeedVocab[] = [
   // Optional domain track (shown only when the learner enables "medical")
   { unit_id: "c1-u1-hedging-register", lesson_id: "c1-u1-l1-hedging", headword: "consistent with", pos: "phrase", ipa_bre: null, ipa_ame: null, meaning_vi: "phù hợp với (rào đón trong báo cáo y khoa)", example_en: "The findings are consistent with early pneumonia.", example_vi: "Các dấu hiệu phù hợp với viêm phổi giai đoạn sớm.", cefr: "C1", domain: "medical" },
   { unit_id: "c1-u1-hedging-register", lesson_id: "c1-u1-l1-hedging", headword: "suggestive of", pos: "phrase", ipa_bre: null, ipa_ame: null, meaning_vi: "gợi ý đến (mức chắc chắn thấp hơn 'consistent with')", example_en: "The pattern is suggestive of a benign process.", example_vi: "Hình ảnh gợi ý đến một quá trình lành tính.", cefr: "C1", domain: "medical" },
-  { unit_id: "c1-u1-hedging-register", lesson_id: "c1-u1-l2-register-shift", headword: "unremarkable", pos: "adj", ipa_bre: "/ˌʌnrɪˈmɑːkəbl/", ipa_ame: "/ˌʌnrɪˈmɑːrkəbl/", meaning_vi: "không có gì bất thường (trong báo cáo)", example_en: "The remainder of the examination is unremarkable.", example_vi: "Phần còn lại của khám nghiệm không có gì bất thường.", cefr: "C1", domain: "medical" },
+  { unit_id: "c1-u1-hedging-register", lesson_id: "c1-u1-l2-register-shift", headword: "unremarkable", pos: "adj", ipa_bre: "/ˌʌnrɪˈmɑːkəbl/", ipa_ame: "/ˌʌnrɪˈmɑːrkəbl/", meaning_vi: "không có gì bất thường (trong báo cáo)", example_en: "The remainder of the examination is unremarkable.", example_vi: "Phần còn lại của khảo sát không có gì bất thường.", cefr: "C1", domain: "medical" },
 ];
+
+export const units: SeedUnit[] = [...soundUnits, ...coreUnits, ...radiologyUnits];
+export const lessons: SeedLesson[] = [...soundLessons, ...coreLessons, ...radiologyLessons];
+export const vocab: SeedVocab[] = [...coreVocab, ...radiologyVocab];
