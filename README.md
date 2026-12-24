@@ -115,6 +115,8 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 - Điểm viết/nói gửi từ client lên `/api/progress` được tin và kẹp 0–1 (phù hợp app tự học; nếu cần chống gian lận, ký điểm ở server).
 - Rate limit dùng truy vấn đếm `session_logs`; lưu lượng lớn nên chuyển sang Redis/Upstash.
 
+Triển khai bản đầy đủ: xem `DEPLOY.md`.
+
 ## 7. Bản demo tĩnh (GitHub Pages)
 
 `demo/` là bản chạy hoàn toàn trong trình duyệt, dùng lại các engine trong `src/lib` và các component trong `src/components`. Mọi lệnh gọi `fetch("/api/...")` được `demo/lib/local-api.ts` trả lời ngay trong trình duyệt: tutor chấm theo quy tắc (`src/lib/ai/mock.ts`), tiến độ, thẻ SRS và sổ lỗi lưu trong `localStorage`. Bản demo không có AI thật, không đăng nhập, không có server.
