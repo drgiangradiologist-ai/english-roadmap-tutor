@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authedJson, jsonError } from "@/lib/api";
-import { callStructured } from "@/lib/ai/client";
+import { aiMode, callStructured } from "@/lib/ai/client";
 import { PLACEMENT_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { PlacementGradeSchema } from "@/lib/ai/schemas";
 import { env } from "@/lib/env";
-import { PLACEMENT_ITEMS, publicPlacementItems, type OpenItem } from "@/lib/placement/questions";
-import { heuristicOpenGrade, scorePlacement, type OpenGrade } from "@/lib/placement/scoring";
+import { PLACEMENT_ITEMS, publicPlacementItems, toOriginalIndex, type OpenItem } from "@/lib/placement/questions";
+import { scorePlacement, type OpenGrade } from "@/lib/placement/scoring";
 import { requireUser } from "@/lib/supabase/server";
 
 export async function GET() {
@@ -24,6 +24,8 @@ const BodySchema = z.object({
   }),
   choices: z.array(z.object({ item_id: z.string().max(10), choice_index: z.number().int().min(0).max(10).nullable(), time_ms: z.number().int().min(0).max(600000).optional() })).max(50),
   open: z.array(z.object({ item_id: z.string().max(10), text: z.string().max(1000) })).max(10),
+  /** Seed the browser used to shuffle answer options. */
+  seed: z.string().max(64).optional(),
 });
 
 export async function POST(req: Request) {
@@ -34,9 +36,10 @@ export async function POST(req: Request) {
   const openItems = PLACEMENT_ITEMS.filter((i): i is OpenItem => i.section === "translation");
   const answered = openItems.map((item) => ({ item, text: body.open.find((o) => o.item_id === item.id)?.text.trim() ?? "" }));
 
-  let openGrades: OpenGrade[] = answered.map(({ item, text }) => heuristicOpenGrade(item.id, text, item.min_words, item.reference));
+  // Writing is only scored by the AI grader. Without it the section is reported as "not evaluated".
+  let openGrades: OpenGrade[] = [];
   const nonEmpty = answered.filter((a) => a.text.length > 0);
-  if (nonEmpty.length > 0) {
+  if (nonEmpty.length > 0 && aiMode() === "anthropic") {
     const userContent = nonEmpty
       .map(({ item, text }) => `ITEM ${item.id} (target ${item.level})\nPROMPT: ${item.prompt}${item.reference ? `\nREFERENCE: ${item.reference}` : ""}\nANSWER: <<<${text}>>>`)
       .join("\n\n");
@@ -50,17 +53,18 @@ export async function POST(req: Request) {
       maxTokens: 1500,
       supabase,
       userId: user.id,
-      mock: () => ({ grades: openGrades.map((g) => ({ ...g })) }),
+      mock: () => ({ grades: [] }),
       summarize: (r) => `placement graded ${r.grades.length} open items`,
     });
     if (result.ok) {
-      const byId = new Map(result.data.grades.map((g) => [g.item_id, g]));
-      openGrades = openGrades.map((g) => byId.get(g.item_id) ?? g);
+      const known = new Set(nonEmpty.map((a) => a.item.id));
+      openGrades = result.data.grades.filter((g) => known.has(g.item_id));
     }
-    // On fallback/rate limit we keep the conservative heuristic grades.
+    // On fallback/rate limit the writing section stays "not evaluated".
   }
 
-  const placement = scorePlacement(body.choices, openGrades);
+  const choices = body.choices.map((c) => ({ ...c, choice_index: toOriginalIndex(c.item_id, c.choice_index, body.seed) }));
+  const placement = scorePlacement(choices, openGrades);
 
   const { data: firstUnit } = await supabase
     .from("units")

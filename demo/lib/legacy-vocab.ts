@@ -1,0 +1,42 @@
+/**
+ * Frozen copy of the seed vocabulary order used by demo versions before 2026-12-24,
+ * when cards referenced vocab by array position ("v0", "v1", ...). Used only to migrate
+ * saved progress to stable ids. Do not edit or reorder.
+ */
+export const LEGACY_VOCAB_KEYS: readonly string[] = [
+  "a1-u1-introductions:ship:n",
+  "a1-u1-introductions:sheep:n",
+  "a1-u1-introductions:live:v",
+  "a1-u1-introductions:leave:v",
+  "a1-u1-introductions:city:n",
+  "a1-u1-introductions:hello:exclamation",
+  "a1-u1-introductions:name:n",
+  "a1-u1-introductions:meet:v",
+  "a1-u1-introductions:teacher:n",
+  "a1-u1-introductions:doctor:n",
+  "a1-u1-introductions:work:v",
+  "b1-u1-telling-stories:suddenly:adv",
+  "b1-u1-telling-stories:unfortunately:adv",
+  "b1-u1-telling-stories:eventually:adv",
+  "b1-u1-telling-stories:run-into:phr-v",
+  "b1-u1-telling-stories:end-up:phr-v",
+  "b1-u1-telling-stories:give-up:phr-v",
+  "b1-u1-telling-stories:make-a-decision:collocation",
+  "b1-u1-telling-stories:journey:n",
+  "b2-u1-making-an-argument:evidence:n",
+  "b2-u1-making-an-argument:outweigh:v",
+  "b2-u1-making-an-argument:drawback:n",
+  "b2-u1-making-an-argument:significant:adj",
+  "b2-u1-making-an-argument:flexible:adj",
+  "b2-u1-making-an-argument:isolation:n",
+  "b2-u1-making-an-argument:however:adv",
+  "c1-u1-hedging-register:arguably:adv",
+  "c1-u1-hedging-register:tentative:adj",
+  "c1-u1-hedging-register:plausible:adj",
+  "c1-u1-hedging-register:implication:n",
+  "c1-u1-hedging-register:nuance:n",
+  "c1-u1-hedging-register:unforeseen:adj",
+  "c1-u1-hedging-register:consistent-with:phrase",
+  "c1-u1-hedging-register:suggestive-of:phrase",
+  "c1-u1-hedging-register:unremarkable:adj"
+];

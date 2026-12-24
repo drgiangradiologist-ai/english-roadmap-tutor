@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { PART_LABEL, PASS_MARK, requiredParts, scorablePrompts, type LessonPart } from "@/lib/curriculum/lesson-parts";
 import { alignWords, wordAccuracy } from "@/lib/curriculum/text-diff";
 import type { Accent, LessonRow, VocabRow } from "@/lib/curriculum/types";
 import { AudioButton, playTts } from "./AudioButton";
@@ -31,9 +32,23 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
   const [checked, setChecked] = useState(false);
   const [dictation, setDictation] = useState<string[]>(() => (c.dictation ?? []).map(() => ""));
   const [dictationChecked, setDictationChecked] = useState<boolean[]>(() => (c.dictation ?? []).map(() => false));
-  const [speakingScores, setSpeakingScores] = useState<Record<number, number>>({});
+  const [listenAnswers, setListenAnswers] = useState<(number | null)[]>(() => (c.listen_choose ?? []).map(() => null));
+  const [speakingScores, setSpeakingScores] = useState<Record<string, number>>({});
+  const [micUnavailable, setMicUnavailable] = useState(false);
+  const [speakingSkipped, setSpeakingSkipped] = useState(false);
   const [writingScore, setWritingScore] = useState<number | null>(null);
-  const [completion, setCompletion] = useState<{ score: number } | null>(null);
+  const [completion, setCompletion] = useState<{ score: number | null; passed: boolean; skipped: LessonPart[] } | null>(null);
+
+  const parts = useMemo(() => requiredParts(lesson), [lesson]);
+  const scorable = useMemo(() => scorablePrompts(lesson), [lesson]);
+  const done: Record<LessonPart, boolean> = {
+    listen_choose: listenAnswers.every((a) => a !== null),
+    comprehension: checked,
+    dictation: dictationChecked.every(Boolean),
+    speaking: speakingSkipped || scorable.every((p) => p in speakingScores),
+    writing: writingScore !== null,
+  };
+  const missing = parts.filter((p) => !done[p]);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -44,23 +59,24 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
   async function complete() {
     setSaving(true);
     setError(null);
-    const speakingValues = Object.values(speakingScores);
     const res = await fetch("/api/progress", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         action: "complete",
         lessonId: lesson.id,
+        listen_choose_answers: c.listen_choose ? listenAnswers : undefined,
         comprehension_answers: checked ? answers : undefined,
-        dictation: dictationChecked.some(Boolean) ? dictation : undefined,
+        dictation: c.dictation ? dictation : undefined,
         writing_score: writingScore ?? undefined,
-        speaking_score: speakingValues.length ? speakingValues.reduce((a, b) => a + b, 0) / speakingValues.length : undefined,
+        speaking_scores: scorable.length ? scorable.map((p) => speakingScores[p] ?? null) : undefined,
+        speaking_skipped: speakingSkipped || undefined,
       }),
     });
     const json = await res.json();
     setSaving(false);
     if (!res.ok) setError(json.message ?? "Không lưu được tiến độ.");
-    else setCompletion({ score: json.score });
+    else setCompletion({ score: json.score, passed: json.passed, skipped: json.skipped ?? [] });
   }
 
   return (
@@ -141,6 +157,30 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
         </section>
       )}
 
+      {c.listen_choose && (
+        <section className="card space-y-3">
+          <h3 className="font-semibold">Nghe rồi chọn từ bạn nghe được</h3>
+          <p className="text-sm text-slate-600">Bấm 🔊 để nghe (nghe lại bao nhiêu lần cũng được), rồi chọn từ đúng.</p>
+          {c.listen_choose.map((q, i) => {
+            const picked = listenAnswers[i];
+            return (
+              <div key={i} className="flex flex-wrap items-center gap-2">
+                <span className="w-6 font-semibold text-slate-500">{i + 1}.</span>
+                <AudioButton text={q.audio_text} accent={accent} label="Nghe" />
+                {q.options.map((o, j) => {
+                  const style = picked === null ? "border-slate-200 hover:border-brand-400" : j === q.answer_index ? "border-emerald-500 bg-emerald-50" : picked === j ? "border-rose-400 bg-rose-50" : "border-slate-200 opacity-60";
+                  return (
+                    <button key={j} disabled={picked !== null} onClick={() => setListenAnswers((a) => a.map((x, k) => (k === i ? j : x)))} className={`rounded-xl border-2 px-4 py-2 font-medium ${style}`}>
+                      {o}{picked !== null && q.ipa?.[j] && <span className="ipa ml-1 text-sm text-slate-500">{q.ipa[j]}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </section>
+      )}
+
       {c.comprehension && (
         <section className="card space-y-3">
           <h3 className="font-semibold">Kiểm tra hiểu nhanh</h3>
@@ -189,26 +229,58 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
         <section className="card space-y-3">
           <h3 className="font-semibold">Luyện nói & shadowing</h3>
           {c.speaking_prompts.map((p, i) => (
-            <PronunciationDrill key={i} target={p} lessonId={lesson.id} accent={accent} compact onScore={(s) => setSpeakingScores((x) => ({ ...x, [i]: s }))} />
+            <PronunciationDrill key={i} target={p} lessonId={lesson.id} accent={accent} compact onScore={(s) => setSpeakingScores((x) => ({ ...x, [p]: s }))} onMicUnavailable={() => setMicUnavailable(true)} />
           ))}
+          {scorable.length > 0 && (micUnavailable || speakingSkipped) && (
+            <div className="rounded-xl border-2 border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              {speakingSkipped ? (
+                <p>⏭ Đã bỏ qua phần luyện nói vì không dùng được micro. Phần này <strong>không được tính điểm</strong> và sẽ được ghi là &quot;bỏ qua&quot;.</p>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p>Thiết bị này không dùng được micro hoặc nhận diện giọng nói.</p>
+                  <button className="btn-ghost" onClick={() => setSpeakingSkipped(true)}>Bỏ qua phần nói</button>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
 
       {c.writing_task && <WritingCoach lessonId={lesson.id} task={c.writing_task} onScore={setWritingScore} />}
 
-      <section className="card flex flex-wrap items-center justify-between gap-3">
+      <section className="card space-y-3">
         {completion ? (
-          <>
-            <p className="text-sm">Đã lưu! Điểm bài: <strong>{Math.round(completion.score * 100)}%</strong>{completion.score < 0.7 && " — dưới 70%, bạn nên làm lại phần sai trước khi sang bài mới."}</p>
-            <div className="flex gap-2">
-              <Link href="/review?quick=1" className="btn-ghost">Ôn tập nhanh</Link>
-              {nextLessonId ? <Link href={`/lesson/${nextLessonId}`} className="btn-primary">Bài tiếp theo</Link> : <Link href="/roadmap" className="btn-primary">Về lộ trình</Link>}
+          completion.passed ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p>🎉 Hoàn thành!{completion.score !== null ? <> Điểm bài: <strong>{Math.round(completion.score * 100)}%</strong></> : " (không có phần nào được chấm điểm)"}{completion.skipped.length > 0 && <> · Đã bỏ qua: {completion.skipped.map((p) => PART_LABEL[p]).join(", ")}</>}</p>
+              <div className="flex gap-2">
+                <Link href="/review?quick=1" className="btn-ghost">Ôn tập nhanh</Link>
+                {nextLessonId ? <Link href={`/lesson/${nextLessonId}`} className="btn-primary">Bài tiếp theo</Link> : <Link href="/roadmap" className="btn-primary">Về lộ trình</Link>}
+              </div>
             </div>
-          </>
+          ) : (
+            <div className="space-y-2">
+              <p>Điểm lần này: <strong>{Math.round((completion.score ?? 0) * 100)}%</strong>. Cần đạt từ {Math.round(PASS_MARK * 100)}% để tính là hoàn thành{alreadyCompleted ? " (bài vẫn giữ trạng thái đã hoàn thành từ lần trước)" : ""}.</p>
+              <p className="text-sm text-slate-600">Điểm cao nhất đã được lưu. Xem lại phần sai ở trên rồi tải lại trang để làm lại.</p>
+            </div>
+          )
         ) : (
           <>
-            <p className="text-sm text-slate-600">{alreadyCompleted ? "Bạn đã hoàn thành bài này — làm lại để cải thiện điểm." : "Làm ít nhất một bài tập ở trên rồi bấm hoàn thành."}</p>
-            <button className="btn-primary" disabled={saving} onClick={complete}>{saving ? "Đang lưu…" : "Hoàn thành bài"}</button>
+            <div>
+              <p className="font-semibold">Các phần cần làm để hoàn thành bài</p>
+              <ul className="mt-1 space-y-1 text-sm">
+                {parts.map((p) => (
+                  <li key={p} className={done[p] ? "text-emerald-700" : "text-slate-600"}>
+                    {done[p] ? "✅" : "⬜"} {PART_LABEL[p]}{p === "speaking" && speakingSkipped && " (bỏ qua – không có micro)"}
+                  </li>
+                ))}
+                {parts.length === 0 && <li className="text-slate-600">Bài này chỉ có phần đọc/nghe tham khảo.</li>}
+              </ul>
+              <p className="mt-1 text-xs text-slate-500">Đạt từ {Math.round(PASS_MARK * 100)}% mới được tính là hoàn thành.</p>
+            </div>
+            <button className="btn-primary w-full sm:w-auto" disabled={saving || missing.length > 0} onClick={complete}>
+              {saving ? "Đang lưu…" : missing.length > 0 ? `Còn ${missing.length} phần chưa làm` : alreadyCompleted ? "Nộp lại để cải thiện điểm" : "Hoàn thành bài"}
+            </button>
           </>
         )}
         {error && <p className="w-full text-sm text-red-600">{error}</p>}

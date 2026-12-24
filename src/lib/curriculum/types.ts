@@ -59,6 +59,17 @@ export const LessonContentSchema = z.object({
     )
     .optional(),
   dictation: z.array(z.string().min(1)).optional(),
+  /** "Listen, then pick the word you heard" (e.g. ship vs sheep). The audio is the TTS of audio_text. */
+  listen_choose: z
+    .array(
+      z.object({
+        audio_text: z.string().min(1),
+        options: z.array(z.string()).min(2).max(5),
+        answer_index: z.number().int().min(0),
+        ipa: z.array(z.string()).optional(),
+      }),
+    )
+    .optional(),
   comprehension: z
     .array(
       z.object({

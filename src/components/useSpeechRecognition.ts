@@ -22,21 +22,25 @@ interface SpeechRecognitionLike {
 }
 
 /**
- * Browser speech-to-text. Audio is processed by the browser's recogniser and never
- * uploaded to our server, so there is no raw audio to store.
+ * Browser speech-to-text. Audio is never uploaded to *our* server, so there is no raw audio
+ * to store. Note: some browsers (e.g. Chrome) send the audio to their own recognition service.
  */
 export function useSpeechRecognition(lang: "en-US" | "en-GB") {
   const [supported, setSupported] = useState(false);
+  /** False until feature detection has run on the client. */
+  const [ready, setReady] = useState(false);
   const [listening, setListening] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [confidence, setConfidence] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [micDenied, setMicDenied] = useState(false);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- feature detection must run on the client
     setSupported(!!(w.SpeechRecognition ?? w.webkitSpeechRecognition));
+    setReady(true);
   }, []);
 
   const start = useCallback(() => {
@@ -61,7 +65,11 @@ export function useSpeechRecognition(lang: "en-US" | "en-GB") {
       setTranscript(text.trim());
       if (conf !== null) setConfidence(conf);
     };
-    rec.onerror = (e) => setError(e.error === "not-allowed" ? "Trình duyệt chưa cho phép dùng micro." : `Lỗi nhận diện: ${e.error}`);
+    rec.onerror = (e) => {
+      const denied = e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture";
+      if (denied) setMicDenied(true);
+      setError(denied ? "Không dùng được micro (chưa cấp quyền hoặc không có micro)." : `Lỗi nhận diện: ${e.error}`);
+    };
     rec.onend = () => setListening(false);
     recRef.current = rec;
     setListening(true);
@@ -70,5 +78,5 @@ export function useSpeechRecognition(lang: "en-US" | "en-GB") {
 
   const stop = useCallback(() => recRef.current?.stop(), []);
 
-  return { supported, listening, transcript, setTranscript, confidence, error, start, stop };
+  return { ready, supported, micDenied, listening, transcript, setTranscript, confidence, error, start, stop };
 }

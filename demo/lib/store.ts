@@ -1,8 +1,10 @@
 "use client";
 import { lessons as seedLessons, units as seedUnits, vocab as seedVocab } from "@/content/seed-data";
+import { vocabKey } from "@/content/vocab-key";
 import type { Correction } from "@/lib/ai/schemas";
 import type { LearnerProfileRow, LessonRow, ProgressRow, UnitRow, VocabRow } from "@/lib/curriculum/types";
 import { NEW_CARD_STATE, type SrsState } from "@/lib/srs/sm2";
+import { LEGACY_VOCAB_KEYS } from "./legacy-vocab";
 
 /** Browser-only persistence for the static demo (localStorage). Mirrors the DB tables. */
 export interface DemoCard extends SrsState {
@@ -26,25 +28,50 @@ export interface DemoError {
   resolved: boolean;
 }
 export interface DemoState {
+  /** Missing on data saved before 2026-12-24 (version 1). */
+  version?: number;
   profile: LearnerProfileRow | null;
   progress: ProgressRow[];
   cards: DemoCard[];
   errors: DemoError[];
 }
 
+/** Storage key stays the same forever so saved progress is never lost; the shape is versioned instead. */
 const KEY = "ert-demo-v1";
+export const STATE_VERSION = 2;
 
 export const units = seedUnits as unknown as UnitRow[];
 export const lessons = seedLessons as unknown as LessonRow[];
-export const vocab: VocabRow[] = seedVocab.map((v, i) => ({ ...v, id: `v${i}`, ipa_source: "seed" }));
+export const vocab: VocabRow[] = seedVocab.map((v) => ({ ipa_source: "seed", ...v, id: vocabKey(v) }));
+
+const empty = (): DemoState => ({ version: STATE_VERSION, profile: null, progress: [], cards: [], errors: [] });
+
+/** Upgrades saved data in place. Version 1 cards pointed at vocab by array index ("v12"). */
+export function migrate(raw: DemoState): DemoState {
+  const state: DemoState = { ...empty(), ...raw, cards: raw.cards ?? [], progress: raw.progress ?? [], errors: raw.errors ?? [] };
+  if ((raw.version ?? 1) < 2) {
+    state.cards = state.cards.map((c) => {
+      const m = c.card_type === "vocab" ? /^v(\d+)$/.exec(c.ref) : null;
+      const key = m ? LEGACY_VOCAB_KEYS[Number(m[1])] : undefined;
+      return key ? { ...c, ref: key } : c;
+    });
+  }
+  state.version = STATE_VERSION;
+  return state;
+}
 
 export function load(): DemoState {
-  if (typeof window === "undefined") return { profile: null, progress: [], cards: [], errors: [] };
+  if (typeof window === "undefined") return empty();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as DemoState;
+    if (raw) {
+      const parsed = JSON.parse(raw) as DemoState;
+      const state = migrate(parsed);
+      if (parsed.version !== state.version) save(state);
+      return state;
+    }
   } catch {}
-  return { profile: null, progress: [], cards: [], errors: [] };
+  return empty();
 }
 
 export function save(state: DemoState) {
@@ -53,6 +80,33 @@ export function save(state: DemoState) {
 
 export function reset() {
   localStorage.removeItem(KEY);
+}
+
+/** Progress file for backup / moving to another browser. */
+export function exportState(): string {
+  return JSON.stringify({ app: "english-roadmap-tutor-demo", exported_at: new Date().toISOString(), state: load() }, null, 2);
+}
+
+/** Parses and validates a progress file. Throws a Vietnamese message when the file is not usable. */
+export function parseImport(text: string): DemoState {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("Tệp không phải JSON hợp lệ.");
+  }
+  const d = data as { app?: unknown; state?: Partial<DemoState> };
+  const s = d?.state;
+  if (d?.app !== "english-roadmap-tutor-demo" || !s || typeof s !== "object") throw new Error("Đây không phải tệp tiến độ của English Roadmap Tutor.");
+  if (!Array.isArray(s.progress) || !Array.isArray(s.cards) || !Array.isArray(s.errors)) throw new Error("Tệp thiếu dữ liệu tiến độ, thẻ ôn hoặc sổ lỗi.");
+  if (s.profile !== null && (typeof s.profile !== "object" || !s.profile || typeof (s.profile as { stage?: unknown }).stage !== "string")) throw new Error("Hồ sơ người học trong tệp không hợp lệ.");
+  if (!s.progress.every((p) => p && typeof p.lesson_id === "string" && typeof p.status === "string")) throw new Error("Dữ liệu tiến độ bài học không hợp lệ.");
+  if (!s.cards.every((c) => c && typeof c.ref === "string" && typeof c.due_at === "string")) throw new Error("Dữ liệu thẻ ôn không hợp lệ.");
+  return migrate(s as DemoState);
+}
+
+export function importState(state: DemoState) {
+  save(migrate(state));
 }
 
 let counter = 0;

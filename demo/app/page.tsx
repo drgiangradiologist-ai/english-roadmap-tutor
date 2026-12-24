@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { STAGE_CONFIG, STAGE_ORDER } from "@/lib/curriculum/levels";
-import { reset } from "@demo/lib/store";
 import { useDemoState } from "@demo/lib/useDemoState";
+import { DataTools } from "./DataTools";
 
 export default function Home() {
   const [state, refresh] = useDemoState();
@@ -17,10 +17,7 @@ export default function Home() {
         </p>
         <div className="flex flex-wrap gap-3">
           {started ? (
-            <>
-              <Link href="/roadmap" className="btn-primary">Tiếp tục học ({state?.profile?.level})</Link>
-              <button className="btn-ghost" onClick={() => { reset(); refresh(); }}>Xoá dữ liệu demo</button>
-            </>
+            <Link href="/roadmap" className="btn-primary">Tiếp tục học ({state?.profile?.level})</Link>
           ) : (
             <Link href="/onboarding" className="btn-primary">Bắt đầu – làm bài xếp lớp</Link>
           )}
@@ -38,6 +35,7 @@ export default function Home() {
           );
         })}
       </section>
+      {state && <DataTools hasData={started || state.progress.length > 0 || state.cards.length > 0} onChange={refresh} />}
       <p className="text-xs text-slate-500">Mẹo: phần nói dùng nhận diện giọng nói của trình duyệt, chạy tốt nhất trên Chrome hoặc Edge.</p>
     </div>
   );

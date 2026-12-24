@@ -8,13 +8,46 @@ export type DiffOp =
   | { op: "missing"; target: string }
   | { op: "extra"; actual: string };
 
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+/** 0–999 → English words ("8" → "eight", "21" → "twenty one"); larger numbers stay as digits. */
+export function numberToWords(n: number): string[] {
+  if (!Number.isInteger(n) || n < 0 || n > 999) return [String(n)];
+  if (n < 20) return [ONES[n]];
+  if (n < 100) return n % 10 ? [TENS[Math.floor(n / 10)], ONES[n % 10]] : [TENS[n / 10]];
+  const rest = n % 100;
+  return [ONES[Math.floor(n / 100)], "hundred", ...(rest ? numberToWords(rest) : [])];
+}
+
+/** Contractions expanded so "I'm" matches "I am". Ambiguous 's/'d use the most common reading. */
+const CONTRACTIONS: Record<string, string[]> = {
+  "i'm": ["i", "am"], "you're": ["you", "are"], "we're": ["we", "are"], "they're": ["they", "are"],
+  "he's": ["he", "is"], "she's": ["she", "is"], "it's": ["it", "is"], "that's": ["that", "is"], "there's": ["there", "is"], "what's": ["what", "is"],
+  "i've": ["i", "have"], "you've": ["you", "have"], "we've": ["we", "have"], "they've": ["they", "have"],
+  "i'll": ["i", "will"], "you'll": ["you", "will"], "he'll": ["he", "will"], "she'll": ["she", "will"], "we'll": ["we", "will"], "they'll": ["they", "will"], "it'll": ["it", "will"],
+  "i'd": ["i", "would"], "you'd": ["you", "would"], "he'd": ["he", "would"], "she'd": ["she", "would"], "we'd": ["we", "would"], "they'd": ["they", "would"],
+  "isn't": ["is", "not"], "aren't": ["are", "not"], "wasn't": ["was", "not"], "weren't": ["were", "not"],
+  "don't": ["do", "not"], "doesn't": ["does", "not"], "didn't": ["did", "not"],
+  "haven't": ["have", "not"], "hasn't": ["has", "not"], "hadn't": ["had", "not"],
+  "can't": ["can", "not"], "cannot": ["can", "not"], "couldn't": ["could", "not"], "won't": ["will", "not"], "wouldn't": ["would", "not"],
+  "shouldn't": ["should", "not"], "mustn't": ["must", "not"], "let's": ["let", "us"],
+};
+
 export function normalizeWords(text: string): string[] {
   return text
     .toLowerCase()
-    .replace(/[‘’]/g, "'")
+    .replace(/[‘’`]/g, "'")
     .replace(/[^a-z0-9'\s-]/g, " ")
+    .replace(/-/g, " ")
     .split(/\s+/)
-    .filter(Boolean);
+    .filter(Boolean)
+    .flatMap((w) => {
+      const word = w.replace(/^'+|'+$/g, "");
+      if (!word) return [];
+      if (/^\d+$/.test(word)) return numberToWords(Number(word));
+      return CONTRACTIONS[word] ?? [word];
+    });
 }
 
 export function alignWords(target: string, actual: string): DiffOp[] {

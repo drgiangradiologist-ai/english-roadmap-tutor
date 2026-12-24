@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { isOpenPrompt } from "@/lib/curriculum/lesson-parts";
 import type { PronunciationFeedback } from "@/lib/ai/schemas";
 import type { DiffOp } from "@/lib/curriculum/text-diff";
 import { playTts, type Accent } from "./AudioButton";
@@ -15,13 +16,18 @@ interface Result {
   message?: string;
 }
 
-export function PronunciationDrill({ target, lessonId, accent, compact = false, onScore }: { target: string; lessonId: string | null; accent: Accent; compact?: boolean; onScore?: (accuracy: number) => void }) {
+export function PronunciationDrill({ target, lessonId, accent, compact = false, onScore, onMicUnavailable }: { target: string; lessonId: string | null; accent: Accent; compact?: boolean; onScore?: (accuracy: number) => void; onMicUnavailable?: () => void }) {
   const [speed, setSpeed] = useState(0.9);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const sr = useSpeechRecognition(accent === "BrE" ? "en-GB" : "en-US");
   // Open prompts (fill-in, "Tell me…", "Paraphrase: …") are answered in the tutor, not scored for pronunciation.
-  const isPlaceholder = target.includes("___") || /^(tell me|paraphrase:|describe|explain)/i.test(target.trim());
+  const isPlaceholder = isOpenPrompt(target);
+  const unavailable = sr.ready && (!sr.supported || sr.micDenied);
+  useEffect(() => {
+    if (unavailable && !isPlaceholder) onMicUnavailable?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unavailable, isPlaceholder]);
 
   async function check(transcript: string) {
     setBusy(true);
@@ -37,7 +43,7 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
       }
       const json = (await res.json()) as Result;
       setResult(json);
-      onScore?.(json.accuracy);
+      if (json.diff.length > 0) onScore?.(json.accuracy);
     } finally {
       setBusy(false);
     }
@@ -60,29 +66,23 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
           {sr.supported ? (
             <div className="flex flex-wrap items-center gap-2">
               {sr.listening ? (
-                <button className="btn-primary bg-red-600 hover:bg-red-700" onClick={sr.stop}>⏹ Dừng</button>
+                <button className="btn-primary bg-rose-600 hover:bg-rose-700" onClick={sr.stop}>⏹ Dừng</button>
               ) : (
                 <button className="btn-primary" onClick={sr.start} disabled={busy}>🎙 Nói</button>
               )}
               {sr.transcript && !sr.listening && (
-                <button className="btn-ghost" disabled={busy} onClick={() => check(sr.transcript)}>{busy ? "Đang chấm…" : "Chấm phát âm"}</button>
+                <button className="btn-ghost" disabled={busy} onClick={() => check(sr.transcript)}>{busy ? "Đang so khớp…" : "Kiểm tra độ nhận diện"}</button>
               )}
-              {sr.transcript && <span className="text-sm text-slate-500">Nghe được: “{sr.transcript}”</span>}
+              {sr.transcript && <span className="text-sm text-slate-600">Máy nghe được: “{sr.transcript}”</span>}
             </div>
           ) : (
-            <div className="space-y-1">
-              <p className="text-xs text-amber-700">Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome/Edge). Bạn có thể gõ lại những gì mình đã nói để tự kiểm tra.</p>
-              <div className="flex gap-2">
-                <input className="input" value={sr.transcript} onChange={(e) => sr.setTranscript(e.target.value)} placeholder="Gõ câu bạn vừa nói…" />
-                <button className="btn-ghost" disabled={busy || !sr.transcript} onClick={() => check(sr.transcript)}>Chấm</button>
-              </div>
-            </div>
+            <p className="text-sm text-amber-800">Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome hoặc Edge). Bạn vẫn có thể nghe mẫu và nói theo.</p>
           )}
           {sr.error && <p className="text-xs text-red-600">{sr.error}</p>}
           {result && (
             <div className="space-y-2 rounded-lg bg-slate-50 p-2">
               {result.diff.length > 0 && <DiffView diff={result.diff} />}
-              {result.diff.length > 0 && <p className="text-xs text-slate-500">Khớp {Math.round(result.accuracy * 100)}% từ (nhận diện giọng nói không hoàn hảo — dùng làm gợi ý).</p>}
+              {result.diff.length > 0 && <p className="text-xs text-slate-600">Máy nhận ra đúng {Math.round(result.accuracy * 100)}% số từ. Đây là độ nhận diện của trình duyệt, không phải điểm phát âm của giáo viên.</p>}
               {result.feedback && (
                 <>
                   <p className="text-sm">{result.feedback.summary}</p>

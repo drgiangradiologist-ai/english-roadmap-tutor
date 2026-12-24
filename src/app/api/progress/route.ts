@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authedJson, jsonError } from "@/lib/api";
 import { STAGE_ORDER } from "@/lib/curriculum/levels";
-import { wordAccuracy } from "@/lib/curriculum/text-diff";
+import { gradeLesson, PART_LABEL } from "@/lib/curriculum/lesson-parts";
 import type { LearnerProfileRow, LessonRow, ProgressRow, Skill, UnitRow, VocabRow } from "@/lib/curriculum/types";
 import { computeSkillMastery } from "@/lib/progress/unlock";
 
@@ -11,12 +11,15 @@ const BodySchema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("complete"),
     lessonId: z.string().max(100),
+    listen_choose_answers: z.array(z.number().int().min(0).max(10).nullable()).max(30).optional(),
     comprehension_answers: z.array(z.number().int().min(0).max(10).nullable()).max(20).optional(),
     dictation: z.array(z.string().max(500)).max(20).optional(),
     /** From /api/writing (0..1). Self-study app: trusted but clamped. */
     writing_score: z.number().min(0).max(1).optional(),
-    /** Mean word accuracy from the Speaking Lab (0..1). */
-    speaking_score: z.number().min(0).max(1).optional(),
+    /** Word accuracy per scorable speaking prompt (0..1), null = not attempted. */
+    speaking_scores: z.array(z.number().min(0).max(1).nullable()).max(20).optional(),
+    /** Microphone/speech recognition unavailable: speaking is skipped and recorded. */
+    speaking_skipped: z.boolean().optional(),
   }),
 ]);
 
@@ -51,38 +54,29 @@ export async function POST(req: Request) {
     return NextResponse.json({ status: "in_progress" });
   }
 
-  // ---- complete: grade the evidence on the server
-  const skill_scores: Partial<Record<Skill, number>> = {};
-  const questions = lesson.content.comprehension ?? [];
-  if (questions.length && body.comprehension_answers?.length) {
-    const correct = questions.filter((q, i) => body.comprehension_answers?.[i] === q.answer_index).length;
-    skill_scores[lesson.kind === "listening" ? "listening" : "reading"] = round(correct / questions.length);
+  // ---- complete: grade the evidence on the server. Every exercise part must be done.
+  const grade = gradeLesson(lesson, body);
+  if (!grade.ok) {
+    return jsonError(422, "incomplete", { missing: grade.missing, message: `Bạn còn phải làm: ${grade.missing.map((p) => PART_LABEL[p]).join(", ")}.` });
   }
-  const dictation = lesson.content.dictation ?? [];
-  if (dictation.length && body.dictation?.length) {
-    const acc = dictation.reduce((s, target, i) => s + wordAccuracy(target, body.dictation?.[i] ?? ""), 0) / dictation.length;
-    skill_scores.listening = round(acc);
-  }
-  if (typeof body.writing_score === "number") skill_scores.writing = round(body.writing_score);
-  if (typeof body.speaking_score === "number") skill_scores.speaking = round(body.speaking_score);
-
-  const values = Object.values(skill_scores);
-  if (values.length === 0) return jsonError(422, "no_evidence", { message: "Hãy làm ít nhất một bài tập trong học liệu trước khi hoàn thành bài." });
-  const score = round(values.reduce((a, b) => a + b, 0) / values.length);
+  const { score, skill_scores, passed, skipped } = grade;
+  const wasCompleted = existing?.status === "completed";
   // Keep the best attempt's per-skill scores.
   const merged = { ...(existing?.skill_scores ?? {}) };
   for (const [k, v] of Object.entries(skill_scores) as [Skill, number][]) merged[k] = Math.max(merged[k] ?? 0, v);
-  const bestScore = Math.max(existing?.score ?? 0, score);
+  const bestScore = score === null ? (existing?.score ?? null) : Math.max(existing?.score ?? 0, score);
 
+  // Under the pass mark the lesson stays "in progress" (the best score is still kept).
   await supabase.from("user_progress").upsert({
     user_id: user.id,
     lesson_id: lesson.id,
-    status: "completed",
+    status: passed || wasCompleted ? "completed" : "in_progress",
     score: bestScore,
     skill_scores: merged,
     attempts: Math.max(1, existing?.attempts ?? 1),
-    completed_at: new Date().toISOString(),
+    completed_at: passed ? new Date().toISOString() : (existing?.completed_at ?? null),
   });
+  if (!passed) return NextResponse.json({ status: wasCompleted ? "completed" : "in_progress", passed, score, skill_scores, skipped });
 
   // Recompute mastery and advance current unit when the unit is finished.
   const [{ data: units }, { data: lessons }, { data: progress }, { data: profile }] = await Promise.all([
@@ -108,9 +102,5 @@ export async function POST(req: Request) {
   }
   await supabase.from("learner_profiles").update({ skill_mastery: mastery, current_unit_id }).eq("user_id", user.id);
 
-  return NextResponse.json({ status: "completed", score, skill_scores, mastery, current_unit_id });
-}
-
-function round(n: number) {
-  return Math.round(n * 1000) / 1000;
+  return NextResponse.json({ status: "completed", passed, score, skill_scores, skipped, mastery, current_unit_id });
 }

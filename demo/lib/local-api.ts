@@ -3,9 +3,10 @@ import { enforcePronunciationLimits, enforceTutorLimits } from "@/lib/ai/schemas
 import { mockPronunciation, mockTutorTurn, writingChecklist } from "@/lib/ai/mock";
 import { STAGE_ORDER } from "@/lib/curriculum/levels";
 import { alignWords, wordAccuracy } from "@/lib/curriculum/text-diff";
+import { gradeLesson, PART_LABEL } from "@/lib/curriculum/lesson-parts";
 import type { Skill } from "@/lib/curriculum/types";
-import { PLACEMENT_ITEMS, type OpenItem } from "@/lib/placement/questions";
-import { heuristicOpenGrade, scorePlacement } from "@/lib/placement/scoring";
+import { toOriginalIndex } from "@/lib/placement/questions";
+import { scorePlacement } from "@/lib/placement/scoring";
 import { computeSkillMastery } from "@/lib/progress/unlock";
 import { reviewCard, type ReviewGrade } from "@/lib/srs/sm2";
 import { addCard, lessons, load, recordErrors, save, units, vocab } from "./store";
@@ -14,17 +15,15 @@ import { addCard, lessons, load, recordErrors, save, units, vocab } from "./stor
 type Handler = (body: any) => unknown;
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
-const round = (n: number) => Math.round(n * 1000) / 1000;
 
 const handlers: Record<string, Handler> = {
   "/api/tts": () => ({ provider: "browser" }),
 
   "/api/placement": (body) => {
     const state = load();
-    const open = PLACEMENT_ITEMS.filter((i): i is OpenItem => i.section === "translation").map((item) =>
-      heuristicOpenGrade(item.id, body.open?.find((o: any) => o.item_id === item.id)?.text ?? "", item.min_words, item.reference),
-    );
-    const placement = scorePlacement(body.choices ?? [], open);
+    // The demo has no AI grader, so the writing section is reported as "not evaluated".
+    const choices = (body.choices ?? []).map((c: any) => ({ ...c, choice_index: toOriginalIndex(c.item_id, c.choice_index, body.seed) }));
+    const placement = scorePlacement(choices, []);
     const firstUnit = units.filter((u) => u.stage === placement.stage && !u.domain).sort((a, b) => a.order_index - b.order_index)[0];
     state.profile = {
       user_id: "demo",
@@ -100,31 +99,37 @@ const handlers: Record<string, Handler> = {
       save(state);
       return { status: "in_progress" };
     }
-    const skill_scores: Partial<Record<Skill, number>> = {};
-    const qs = lesson.content.comprehension ?? [];
-    if (qs.length && body.comprehension_answers?.length) skill_scores[lesson.kind === "listening" ? "listening" : "reading"] = round(qs.filter((q, i) => body.comprehension_answers[i] === q.answer_index).length / qs.length);
-    const dict = lesson.content.dictation ?? [];
-    if (dict.length && body.dictation?.length) skill_scores.listening = round(dict.reduce((s, t, i) => s + wordAccuracy(t, body.dictation[i] ?? ""), 0) / dict.length);
-    if (typeof body.writing_score === "number") skill_scores.writing = round(body.writing_score);
-    if (typeof body.speaking_score === "number") skill_scores.speaking = round(body.speaking_score);
-    const values = Object.values(skill_scores);
-    if (!values.length) return json({ error: "no_evidence", message: "Hãy làm ít nhất một bài tập trong học liệu trước khi hoàn thành bài." }, 422);
-    const score = round(values.reduce((a, b) => a + b, 0) / values.length);
+    const grade = gradeLesson(lesson, body);
+    if (!grade.ok) return json({ error: "incomplete", missing: grade.missing, message: `Bạn còn phải làm: ${grade.missing.map((p) => PART_LABEL[p]).join(", ")}.` }, 422);
+    const { score, skill_scores, passed, skipped } = grade;
+    const wasCompleted = existing?.status === "completed";
     const merged = { ...(existing?.skill_scores ?? {}) };
     for (const [k, v] of Object.entries(skill_scores) as [Skill, number][]) merged[k] = Math.max(merged[k] ?? 0, v);
-    const row = { user_id: "demo", lesson_id: lesson.id, status: "completed" as const, score: Math.max(existing?.score ?? 0, score), skill_scores: merged, attempts: existing?.attempts ?? 1, completed_at: new Date().toISOString() };
+    const row = {
+      user_id: "demo",
+      lesson_id: lesson.id,
+      status: passed || wasCompleted ? ("completed" as const) : ("in_progress" as const),
+      score: score === null ? (existing?.score ?? null) : Math.max(existing?.score ?? 0, score),
+      skill_scores: merged,
+      attempts: existing?.attempts ?? 1,
+      completed_at: passed ? new Date().toISOString() : (existing?.completed_at ?? null),
+    };
     state.progress = [...state.progress.filter((p) => p.lesson_id !== lesson.id), row];
+    if (!passed) {
+      save(state);
+      return { status: row.status, passed, score, skill_scores, skipped };
+    }
     if (state.profile) {
       state.profile.skill_mastery = computeSkillMastery(lessons, units, state.progress);
       const unitDone = lessons.filter((l) => l.unit_id === lesson.unit_id).every((l) => state.progress.some((p) => p.lesson_id === l.id && p.status === "completed"));
       if (unitDone && state.profile.current_unit_id === lesson.unit_id) {
-        const ordered = units.filter((u) => !u.domain).sort((a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || a.order_index - b.order_index);
+        const ordered = units.filter((u) => !u.domain || state.profile!.domains.includes(u.domain)).sort((a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || a.order_index - b.order_index);
         const idx = ordered.findIndex((u) => u.id === lesson.unit_id);
         if (idx >= 0 && idx + 1 < ordered.length) state.profile.current_unit_id = ordered[idx + 1].id;
       }
     }
     save(state);
-    return { status: "completed", score, skill_scores };
+    return { status: "completed", passed, score, skill_scores, skipped };
   },
 };
 

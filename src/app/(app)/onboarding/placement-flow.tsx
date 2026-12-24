@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { playTts, type Accent } from "@/components/AudioButton";
-import type { PublicPlacementItem } from "@/lib/placement/questions";
+import { shuffleForDisplay, type PublicPlacementItem } from "@/lib/placement/questions";
 
 const SECTION_LABEL = { vocab: "Từ vựng & ngữ pháp", listening: "Nghe", translation: "Dịch / viết ngắn", reflex: "Phản xạ (8 giây)" } as const;
 const GOALS = [
@@ -12,67 +12,84 @@ const GOALS = [
   { v: "travel", l: "Du lịch" },
   { v: "exam", l: "Thi chứng chỉ" },
 ] as const;
-const DOMAINS = [
-  { v: "medical", l: "Y khoa" },
-  { v: "work", l: "Công sở" },
-  { v: "academic", l: "Học thuật" },
-] as const;
+const DOMAIN_LABEL: Record<string, string> = { medical: "Y khoa – chẩn đoán hình ảnh", work: "Công sở", academic: "Học thuật" };
 
 interface Result {
-  placement: { level: string; stage: string; sections: Record<string, number> };
+  placement: { level: string; stage: string; sections: Record<string, number | null> };
 }
 
-export function PlacementFlow({ items }: { items: PublicPlacementItem[] }) {
+type ChoiceMap = Record<string, { choice_index: number | null; time_ms: number }>;
+
+function newSeed() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Math.random()).slice(2);
+}
+
+export function PlacementFlow({ items: baseItems, availableDomains }: { items: PublicPlacementItem[]; availableDomains: string[] }) {
   const router = useRouter();
   const [step, setStep] = useState<"profile" | "test" | "submitting" | "done">("profile");
   const [goal, setGoal] = useState<(typeof GOALS)[number]["v"]>("general");
   const [minutes, setMinutes] = useState(20);
   const [accent, setAccent] = useState<Accent>("AmE");
   const [domains, setDomains] = useState<string[]>([]);
+  const [seed, setSeed] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
-  const [choices, setChoices] = useState<Record<string, { choice_index: number | null; time_ms: number }>>({});
+  const [choices, setChoices] = useState<ChoiceMap>({});
   const [open, setOpen] = useState<Record<string, string>>({});
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const shownAt = useRef<number>(0);
-  const [now, setNow] = useState(0);
+  // Timer state is keyed by the item it belongs to, so a new item never shows the previous item's clock.
+  const [clock, setClock] = useState<{ itemId: string; startedAt: number; now: number } | null>(null);
 
+  // Answer options are shuffled per attempt; the seed goes back to the server for grading.
+  const items = useMemo(() => (seed ? shuffleForDisplay(baseItems, seed) : baseItems), [baseItems, seed]);
   const item = items[index];
   const isLast = index === items.length - 1;
+  const limitMs = item && "time_limit_ms" in item ? item.time_limit_ms : undefined;
+  const timeUpRef = useRef<(itemId: string) => void>(() => {});
 
   useEffect(() => {
-    if (step !== "test") return;
-    shownAt.current = performance.now();
+    if (step !== "test" || !item) return;
+    const startedAt = performance.now();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- start this item's clock when it is shown
+    setClock({ itemId: item.id, startedAt, now: startedAt });
     if (item.section === "listening" && "audio_text" in item && item.audio_text) void playTts(item.audio_text, accent, 0.9);
-    if (item.section === "reflex") {
-      const t = setInterval(() => setNow(performance.now()), 200);
-      return () => clearInterval(t);
-    }
-  }, [index, step, item, accent]);
+    if (!limitMs) return;
+    const t = setInterval(() => setClock((c) => (c && c.itemId === item.id ? { ...c, now: performance.now() } : c)), 200);
+    // Reflex items auto-advance when time runs out (counted as not answered).
+    const timeout = setTimeout(() => timeUpRef.current(item.id), limitMs);
+    return () => {
+      clearInterval(t);
+      clearTimeout(timeout);
+    };
+  }, [step, item, accent, limitMs]);
 
   const remaining = useMemo(() => {
-    if (item?.section !== "reflex" || !("time_limit_ms" in item) || !item.time_limit_ms) return null;
-    return Math.max(0, Math.ceil((item.time_limit_ms - (now - shownAt.current)) / 1000));
-  }, [now, item]);
+    if (!limitMs || !clock || clock.itemId !== item?.id) return limitMs ? Math.ceil(limitMs / 1000) : null;
+    return Math.max(0, Math.ceil((limitMs - (clock.now - clock.startedAt)) / 1000));
+  }, [clock, item, limitMs]);
 
-  // Reflex items auto-advance when time runs out (counted as not answered).
-  useEffect(() => {
-    if (remaining === 0 && step === "test" && !(item.id in choices)) choose(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [remaining]);
+  function elapsed() {
+    return clock && clock.itemId === item.id ? Math.round(performance.now() - clock.startedAt) : 0;
+  }
 
   function choose(i: number | null) {
-    const updated = { ...choices, [item.id]: { choice_index: i, time_ms: i === null ? 0 : Math.round(performance.now() - shownAt.current) } };
+    const updated = { ...choices, [item.id]: { choice_index: i, time_ms: i === null ? 0 : elapsed() } };
     setChoices(updated);
     next(updated);
   }
+
+  useEffect(() => {
+    timeUpRef.current = (itemId) => {
+      if (step === "test" && item?.id === itemId && !(itemId in choices)) choose(null);
+    };
+  });
 
   function next(currentChoices = choices) {
     if (isLast) void submit(currentChoices);
     else setIndex((i) => i + 1);
   }
 
-  async function submit(finalChoices: typeof choices) {
+  async function submit(finalChoices: ChoiceMap) {
     setStep("submitting");
     setError(null);
     const res = await fetch("/api/placement", {
@@ -82,6 +99,7 @@ export function PlacementFlow({ items }: { items: PublicPlacementItem[] }) {
         profile: { goal, daily_minutes: minutes, accent, domains },
         choices: Object.entries(finalChoices).map(([item_id, v]) => ({ item_id, ...v })),
         open: Object.entries(open).map(([item_id, text]) => ({ item_id, text })),
+        seed,
       }),
     });
     if (!res.ok) {
@@ -95,40 +113,42 @@ export function PlacementFlow({ items }: { items: PublicPlacementItem[] }) {
 
   if (step === "profile") {
     return (
-      <div className="card space-y-5">
+      <div className="card space-y-6">
         <h1 className="text-2xl font-bold">Thiết lập mục tiêu</h1>
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">Mục tiêu chính</legend>
+          <legend className="font-semibold">Mục tiêu chính</legend>
           <div className="flex flex-wrap gap-2">
             {GOALS.map((g) => (
-              <button key={g.v} type="button" onClick={() => setGoal(g.v)} className={goal === g.v ? "btn-primary" : "btn-ghost"}>{g.l}</button>
+              <button key={g.v} type="button" aria-pressed={goal === g.v} onClick={() => setGoal(g.v)} className={goal === g.v ? "btn-primary" : "btn-ghost"}>{g.l}</button>
             ))}
           </div>
         </fieldset>
-        <label className="block space-y-1 text-sm font-medium">
+        <label className="block space-y-1 font-semibold">
           Thời lượng mỗi ngày: {minutes} phút
-          <input type="range" min={10} max={90} step={5} value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="w-full" />
+          <input type="range" min={10} max={90} step={5} value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="w-full accent-brand-600" />
         </label>
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">Giọng ưu tiên (vẫn hiển thị cả hai khi khác nhau)</legend>
-          <div className="flex gap-2">
+          <legend className="font-semibold">Giọng ưu tiên <span className="font-normal text-slate-600">(vẫn hiển thị cả hai khi khác nhau)</span></legend>
+          <div className="flex flex-wrap gap-2">
             {(["AmE", "BrE"] as const).map((a) => (
-              <button key={a} type="button" onClick={() => setAccent(a)} className={accent === a ? "btn-primary" : "btn-ghost"}>{a === "AmE" ? "Anh–Mỹ (AmE)" : "Anh–Anh (BrE)"}</button>
+              <button key={a} type="button" aria-pressed={accent === a} onClick={() => setAccent(a)} className={accent === a ? "btn-primary" : "btn-ghost"}>{a === "AmE" ? "Anh–Mỹ (AmE)" : "Anh–Anh (BrE)"}</button>
             ))}
           </div>
         </fieldset>
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">Bộ từ chuyên ngành (tuỳ chọn)</legend>
-          <div className="flex flex-wrap gap-2">
-            {DOMAINS.map((d) => {
-              const on = domains.includes(d.v);
-              return (
-                <button key={d.v} type="button" onClick={() => setDomains((x) => (on ? x.filter((y) => y !== d.v) : [...x, d.v]))} className={on ? "btn-primary" : "btn-ghost"}>{d.l}</button>
-              );
-            })}
-          </div>
-        </fieldset>
-        <button className="btn-primary w-full" onClick={() => setStep("test")}>Làm bài xếp lớp (~6 phút)</button>
+        {availableDomains.length > 0 && (
+          <fieldset className="space-y-2">
+            <legend className="font-semibold">Bộ từ chuyên ngành <span className="font-normal text-slate-600">(tuỳ chọn)</span></legend>
+            <div className="flex flex-wrap gap-2">
+              {availableDomains.map((d) => {
+                const on = domains.includes(d);
+                return (
+                  <button key={d} type="button" aria-pressed={on} onClick={() => setDomains((x) => (on ? x.filter((y) => y !== d) : [...x, d]))} className={on ? "btn-primary" : "btn-ghost"}>{DOMAIN_LABEL[d] ?? d}</button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+        <button className="btn-primary w-full" onClick={() => { setSeed(newSeed()); setIndex(0); setChoices({}); setStep("test"); }}>Làm bài xếp lớp (~8 phút)</button>
       </div>
     );
   }
@@ -136,42 +156,47 @@ export function PlacementFlow({ items }: { items: PublicPlacementItem[] }) {
   if (step === "done" && result) {
     const s = result.placement.sections;
     return (
-      <div className="card space-y-4 text-center">
-        <p className="text-sm text-slate-500">Trình độ xuất phát</p>
-        <p className="text-5xl font-bold text-brand-700">{result.placement.level}</p>
-        <div className="grid grid-cols-2 gap-2 text-left text-sm sm:grid-cols-4">
+      <div className="card animate-pop space-y-5 text-center">
+        <p className="text-slate-600">Trình độ xuất phát</p>
+        <p className="text-6xl font-extrabold text-brand-700">{result.placement.level}</p>
+        <div className="grid grid-cols-2 gap-2 text-left sm:grid-cols-4">
           {Object.entries(s).map(([k, v]) => (
-            <div key={k} className="rounded-xl bg-slate-50 p-2">
-              <p className="text-slate-500">{SECTION_LABEL[k as keyof typeof SECTION_LABEL]}</p>
-              <p className="font-semibold">{Math.round(v * 100)}%</p>
+            <div key={k} className="rounded-2xl bg-slate-50 p-3">
+              <p className="text-sm text-slate-600">{SECTION_LABEL[k as keyof typeof SECTION_LABEL]}</p>
+              <p className="text-lg font-bold">{v === null ? "Chưa đánh giá" : `${Math.round(v * 100)}%`}</p>
             </div>
           ))}
         </div>
+        {s.translation === null && (
+          <p className="text-sm text-slate-600">Phần viết chưa được chấm (bản này chưa có AI chấm bài viết), nên trình độ chỉ dựa trên các phần trắc nghiệm.</p>
+        )}
         <button className="btn-primary" onClick={() => { router.push("/roadmap"); router.refresh(); }}>Xem lộ trình</button>
       </div>
     );
   }
 
   return (
-    <div className="card space-y-4">
-      <div className="flex items-center justify-between text-sm text-slate-500">
+    <div key={item.id} className="card animate-pop space-y-4">
+      <div className="flex items-center justify-between text-sm font-medium text-slate-600">
         <span>{SECTION_LABEL[item.section]}</span>
         <span>{index + 1}/{items.length}</span>
       </div>
-      <div className="h-1.5 w-full rounded bg-slate-100"><div className="h-1.5 rounded bg-brand-500" style={{ width: `${((index + 1) / items.length) * 100}%` }} /></div>
-      <h2 className="text-lg font-semibold">{item.prompt}</h2>
+      <div className="h-2 w-full rounded-full bg-slate-100"><div className="h-2 rounded-full bg-brand-500 transition-all duration-500" style={{ width: `${((index + 1) / items.length) * 100}%` }} /></div>
+      <h2 className="text-xl font-bold">{item.prompt}</h2>
 
       {item.section === "listening" && "audio_text" in item && item.audio_text && (
         <button type="button" className="btn-ghost" onClick={() => playTts(item.audio_text!, accent, 0.9)}>🔊 Nghe lại</button>
       )}
-      {remaining !== null && <p className={`text-sm ${remaining <= 3 ? "text-red-600" : "text-slate-500"}`}>Còn {remaining}s</p>}
+      {remaining !== null && (
+        <p role="timer" aria-live="polite" className={`text-base font-bold ${remaining <= 3 ? "text-rose-700" : "text-slate-600"}`}>⏱ Còn {remaining} giây</p>
+      )}
 
       {"options" in item ? (
         <div className="grid gap-2">
           {item.options.map((o, i) => (
             <button key={i} type="button" className="btn-ghost justify-start text-left" disabled={step === "submitting"} onClick={() => choose(i)}>{o}</button>
           ))}
-          <button type="button" className="text-sm text-slate-500 underline" onClick={() => choose(null)}>Mình chưa biết – bỏ qua</button>
+          <button type="button" className="py-2 text-sm text-slate-600 underline" onClick={() => choose(null)}>Mình chưa biết – bỏ qua</button>
         </div>
       ) : (
         <div className="space-y-2">
@@ -179,8 +204,8 @@ export function PlacementFlow({ items }: { items: PublicPlacementItem[] }) {
           <button type="button" className="btn-primary" disabled={step === "submitting"} onClick={() => next()}>{isLast ? "Nộp bài" : "Tiếp"}</button>
         </div>
       )}
-      {step === "submitting" && <p className="text-sm text-slate-500">Đang chấm…</p>}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {step === "submitting" && <p className="text-sm text-slate-600">Đang chấm…</p>}
+      {error && <p className="text-sm text-rose-700">{error}</p>}
     </div>
   );
 }

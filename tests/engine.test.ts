@@ -66,9 +66,9 @@ describe("placement", () => {
       expect(item).not.toHaveProperty("reference");
     }
   });
-  it("all correct → C1 stage", () => {
+  it("all correct → C2 (C1–C2 stage)", () => {
     const r = scorePlacement(choiceItems.map((i) => ({ item_id: i.id, choice_index: i.answer_index, time_ms: 1000 })), []);
-    expect(r.level).toBe("C1");
+    expect(r.level).toBe("C2");
     expect(r.stage).toBe("C1_C2");
   });
   it("only A1/A2 correct → A2, writing can lift one level at most", () => {

@@ -11,7 +11,7 @@ export interface ChoiceAnswer {
 
 export interface OpenGrade {
   item_id: string;
-  /** 0..1 from the AI rubric or the heuristic fallback */
+  /** 0..1 from the AI rubric */
   score: number;
   estimated_level: Level | null;
 }
@@ -19,7 +19,8 @@ export interface OpenGrade {
 export interface PlacementResult {
   level: Level;
   stage: Stage;
-  sections: Record<PlacementSection, number>; // 0..1
+  /** 0..1, or null when the section could not be evaluated (e.g. writing without an AI grader). */
+  sections: Record<PlacementSection, number | null>;
   per_level: Partial<Record<Level, number>>; // objective accuracy per level 0..1
 }
 
@@ -53,7 +54,6 @@ export function scorePlacement(choices: ChoiceAnswer[], open: OpenGrade[]): Plac
     sectionTotals.translation.got += clamp01(g.score);
     sectionTotals.translation.n += 1;
   }
-  if (sectionTotals.translation.n === 0) sectionTotals.translation.n = 1;
 
   // Objective level: highest level such that it and every level below meet the pass mark.
   const per_level: Partial<Record<Level, number>> = {};
@@ -83,24 +83,9 @@ export function scorePlacement(choices: ChoiceAnswer[], open: OpenGrade[]): Plac
 
   const level = LEVELS[finalIdx];
   const sections = Object.fromEntries(
-    Object.entries(sectionTotals).map(([k, v]) => [k, round(v.got / v.n)]),
-  ) as Record<PlacementSection, number>;
+    Object.entries(sectionTotals).map(([k, v]) => [k, v.n ? round(v.got / v.n) : null]),
+  ) as Record<PlacementSection, number | null>;
   return { level, stage: stageOfLevel(level), sections, per_level };
-}
-
-/** Deterministic fallback when the AI grader is unavailable. Conservative by design. */
-export function heuristicOpenGrade(item_id: string, text: string, minWords: number, reference?: string): OpenGrade {
-  const words = text.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return { item_id, score: 0, estimated_level: null };
-  let score = Math.min(1, words.length / Math.max(minWords, 1)) * 0.5;
-  if (/^[A-Z]/.test(text.trim())) score += 0.1;
-  if (/[.!?]$/.test(text.trim())) score += 0.1;
-  if (reference) {
-    const ref = new Set(reference.toLowerCase().match(/[a-z']+/g) ?? []);
-    const hits = words.filter((w) => ref.has(w.toLowerCase().replace(/[^a-z']/g, ""))).length;
-    score += Math.min(0.3, (hits / Math.max(ref.size, 1)) * 0.3);
-  }
-  return { item_id, score: round(clamp01(score)), estimated_level: null };
 }
 
 function clamp01(n: number) {
