@@ -4,14 +4,17 @@ import { z } from "zod";
 export const GROUPS = ["verbs", "nouns", "adjectives", "adverbs", "connectors", "phrasal-verbs", "prepositional-phrases"] as const;
 export type GroupId = (typeof GROUPS)[number];
 
-export const GROUP_CONFIG: Record<GroupId, { label: string; label_vi: string; icon: string; target: string; bg: string; gradient: string }> = {
-  verbs: { label: "Verbs", label_vi: "Động từ", icon: "🏃", target: "80–120", bg: "bg-mint", gradient: "from-mint to-sky" },
-  nouns: { label: "Nouns", label_vi: "Danh từ", icon: "📦", target: "100–150", bg: "bg-sky", gradient: "from-sky to-lilac" },
-  adjectives: { label: "Adjectives", label_vi: "Tính từ", icon: "🎨", target: "60–100", bg: "bg-peach", gradient: "from-peach to-lemon" },
-  adverbs: { label: "Adverbs", label_vi: "Phó từ", icon: "🎚️", target: "30–50", bg: "bg-lemon", gradient: "from-lemon to-mint" },
-  connectors: { label: "Connectors", label_vi: "Liên từ & từ nối", icon: "🔗", target: "25–40", bg: "bg-lilac", gradient: "from-lilac to-rosy" },
-  "phrasal-verbs": { label: "Phrasal Verbs", label_vi: "Cụm động từ", icon: "🧩", target: "40–60", bg: "bg-rosy", gradient: "from-rosy to-peach" },
-  "prepositional-phrases": { label: "Prepositional Phrases", label_vi: "Giới từ cố định", icon: "📍", target: "25–40", bg: "bg-mint", gradient: "from-mint to-lemon" },
+/** Colour set of a group; the values are in globals.css under [data-tone]. */
+export type Tone = "lilac" | "green" | "blue" | "orange" | "yellow" | "purple" | "pink" | "teal";
+
+export const GROUP_CONFIG: Record<GroupId, { label: string; label_vi: string; icon: string; target: string; tone: Tone }> = {
+  verbs: { label: "Verbs", label_vi: "Động từ", icon: "🏃", target: "80–120", tone: "green" },
+  nouns: { label: "Nouns", label_vi: "Danh từ", icon: "🎁", target: "100–150", tone: "blue" },
+  adjectives: { label: "Adjectives", label_vi: "Tính từ", icon: "🎨", target: "60–100", tone: "orange" },
+  adverbs: { label: "Adverbs", label_vi: "Phó từ", icon: "🌡️", target: "30–50", tone: "yellow" },
+  connectors: { label: "Connectors", label_vi: "Liên từ & từ nối", icon: "🔗", target: "25–40", tone: "purple" },
+  "phrasal-verbs": { label: "Phrasal Verbs", label_vi: "Cụm động từ", icon: "🧩", target: "40–60", tone: "pink" },
+  "prepositional-phrases": { label: "Prepositional Phrases", label_vi: "Giới từ cố định", icon: "📍", target: "25–40", tone: "teal" },
 };
 
 const ipa = z.string().regex(/^\/.+\/$/, "IPA phải nằm giữa hai dấu /");
@@ -25,7 +28,7 @@ export const VocabEntrySchema = z.strictObject({
   ipa_us: ipa,
   ipa_uk: ipa,
   /** Leave out until the IPA has been compared with a dictionary; the card then says so. */
-  ipa_source: z.enum(["oxford", "oxford-bre", "unverified"]).optional(),
+  ipa_source: z.enum(["oxford", "oxford-bre", "cmu", "unverified"]).optional(),
   meaning_vi: z.string().min(1),
   example: z.string().min(1),
   collocations: z.array(z.string().min(1)).optional(),

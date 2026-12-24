@@ -109,5 +109,403 @@
       "adj. virtual"
     ],
     "emoji": "💯"
+  },
+  {
+    "word": "absolutely",
+    "ipa_us": "/ˈæbsəluːtli/",
+    "ipa_uk": "/ˈæbsəluːtli/",
+    "ipa_source": "unverified",
+    "meaning_vi": "hoàn toàn, tuyệt đối",
+    "example": "You are absolutely right.",
+    "collocations": [
+      "absolutely necessary",
+      "absolutely certain"
+    ],
+    "family": [
+      "adj. absolute"
+    ],
+    "emoji": "💯"
+  },
+  {
+    "word": "accidentally",
+    "ipa_us": "/ˌæksɪˈdentəli/",
+    "ipa_uk": "/ˌæksɪˈdentəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tình cờ, vô ý",
+    "example": "I accidentally deleted the file.",
+    "collocations": [
+      "accidentally break",
+      "accidentally discover"
+    ],
+    "family": [
+      "n. accident",
+      "adj. accidental"
+    ],
+    "emoji": "🙊"
+  },
+  {
+    "word": "actively",
+    "ipa_us": "/ˈæktɪvli/",
+    "ipa_uk": "/ˈæktɪvli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "một cách tích cực, chủ động",
+    "example": "She is actively looking for a new job.",
+    "collocations": [
+      "actively involved in",
+      "actively encourage"
+    ],
+    "family": [
+      "adj. active",
+      "n. activity"
+    ],
+    "emoji": "🏃"
+  },
+  {
+    "word": "approximately",
+    "ipa_us": "/əˈprɑːksɪmətli/",
+    "ipa_uk": "/əˈprɒksɪmətli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "xấp xỉ, khoảng",
+    "example": "The lesion is approximately two centimetres long.",
+    "collocations": [
+      "approximately equal",
+      "approximately half"
+    ],
+    "family": [
+      "adj. approximate",
+      "n. approximation"
+    ],
+    "emoji": "📏"
+  },
+  {
+    "word": "barely",
+    "ipa_us": "/ˈberli/",
+    "ipa_uk": "/ˈbeəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "vừa đủ, hầu như không",
+    "example": "He could barely walk after the operation.",
+    "collocations": [
+      "barely visible",
+      "barely enough"
+    ],
+    "family": [
+      "adj. bare"
+    ],
+    "emoji": "🤏"
+  },
+  {
+    "word": "completely",
+    "ipa_us": "/kəmˈpliːtli/",
+    "ipa_uk": "/kəmˈpliːtli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hoàn toàn",
+    "example": "I completely forgot about the meeting.",
+    "collocations": [
+      "completely different",
+      "completely recover"
+    ],
+    "family": [
+      "adj. complete",
+      "n. completion"
+    ],
+    "emoji": "✅"
+  },
+  {
+    "word": "consistently",
+    "ipa_us": "/kənˈsɪstəntli/",
+    "ipa_uk": "/kənˈsɪstəntli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhất quán, đều đặn",
+    "example": "She has consistently good results.",
+    "collocations": [
+      "consistently high",
+      "consistently show"
+    ],
+    "family": [
+      "adj. consistent",
+      "n. consistency"
+    ],
+    "emoji": "📊"
+  },
+  {
+    "word": "deliberately",
+    "ipa_us": "/dɪˈlɪbərətli/",
+    "ipa_uk": "/dɪˈlɪbərətli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cố ý",
+    "example": "He deliberately ignored my question.",
+    "collocations": [
+      "deliberately avoid",
+      "deliberately slow"
+    ],
+    "family": [
+      "adj. deliberate"
+    ],
+    "emoji": "😈"
+  },
+  {
+    "word": "effectively",
+    "ipa_us": "/ɪˈfektɪvli/",
+    "ipa_uk": "/ɪˈfektɪvli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "một cách hiệu quả; trên thực tế",
+    "example": "You need to use your time more effectively.",
+    "collocations": [
+      "communicate effectively",
+      "work effectively"
+    ],
+    "family": [
+      "adj. effective",
+      "n. effect"
+    ],
+    "emoji": "🎯"
+  },
+  {
+    "word": "entirely",
+    "ipa_us": "/ɪnˈtaɪərli/",
+    "ipa_uk": "/ɪnˈtaɪəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hoàn toàn",
+    "example": "I'm not entirely sure about the answer.",
+    "collocations": [
+      "entirely different",
+      "not entirely clear"
+    ],
+    "family": [
+      "adj. entire",
+      "n. entirety"
+    ],
+    "emoji": "🌕"
+  },
+  {
+    "word": "equally",
+    "ipa_us": "/ˈiːkwəli/",
+    "ipa_uk": "/ˈiːkwəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "như nhau, công bằng",
+    "example": "Both methods are equally effective.",
+    "collocations": [
+      "equally important",
+      "share equally"
+    ],
+    "family": [
+      "adj. equal",
+      "n. equality"
+    ],
+    "emoji": "⚖️"
+  },
+  {
+    "word": "eventually",
+    "ipa_us": "/ɪˈventʃuəli/",
+    "ipa_uk": "/ɪˈventʃuəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cuối cùng, rốt cuộc",
+    "example": "After three hours, we eventually found the problem.",
+    "collocations": [
+      "eventually become",
+      "eventually lead to"
+    ],
+    "family": [
+      "adj. eventual"
+    ],
+    "emoji": "🏁"
+  },
+  {
+    "word": "extremely",
+    "ipa_us": "/ɪkˈstriːmli/",
+    "ipa_uk": "/ɪkˈstriːmli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cực kỳ",
+    "example": "It is extremely important to wash your hands.",
+    "collocations": [
+      "extremely difficult",
+      "extremely rare"
+    ],
+    "family": [
+      "adj. extreme"
+    ],
+    "emoji": "🌋"
+  },
+  {
+    "word": "fairly",
+    "ipa_us": "/ˈferli/",
+    "ipa_uk": "/ˈfeəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "khá, tương đối",
+    "example": "The test is fairly simple.",
+    "collocations": [
+      "fairly common",
+      "fairly well"
+    ],
+    "family": [
+      "adj. fair",
+      "n. fairness"
+    ],
+    "emoji": "🙂"
+  },
+  {
+    "word": "frequently",
+    "ipa_us": "/ˈfriːkwəntli/",
+    "ipa_uk": "/ˈfriːkwəntli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "thường xuyên",
+    "example": "This mistake is frequently made by students.",
+    "collocations": [
+      "frequently asked questions",
+      "occur frequently"
+    ],
+    "family": [
+      "adj. frequent",
+      "n. frequency"
+    ],
+    "emoji": "🔁"
+  },
+  {
+    "word": "gradually",
+    "ipa_us": "/ˈɡrædʒuəli/",
+    "ipa_uk": "/ˈɡrædʒuəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "dần dần",
+    "example": "Her health is gradually improving.",
+    "collocations": [
+      "gradually increase",
+      "gradually become"
+    ],
+    "family": [
+      "adj. gradual"
+    ],
+    "emoji": "🐢"
+  },
+  {
+    "word": "immediately",
+    "ipa_us": "/ɪˈmiːdiətli/",
+    "ipa_uk": "/ɪˈmiːdiətli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "ngay lập tức",
+    "example": "Call a doctor immediately if you feel worse.",
+    "collocations": [
+      "immediately after",
+      "respond immediately"
+    ],
+    "family": [
+      "adj. immediate"
+    ],
+    "emoji": "🚨"
+  },
+  {
+    "word": "necessarily",
+    "pattern": "not necessarily",
+    "ipa_us": "/ˌnesəˈserəli/",
+    "ipa_uk": "/ˌnesəˈserəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhất thiết",
+    "example": "Expensive does not necessarily mean better.",
+    "collocations": [
+      "not necessarily true",
+      "not necessarily the case"
+    ],
+    "family": [
+      "adj. necessary",
+      "n. necessity"
+    ],
+    "emoji": "🤷"
+  },
+  {
+    "word": "occasionally",
+    "ipa_us": "/əˈkeɪʒnəli/",
+    "ipa_uk": "/əˈkeɪʒnəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "thỉnh thoảng",
+    "example": "I occasionally work at weekends.",
+    "collocations": [
+      "occasionally happen",
+      "only occasionally"
+    ],
+    "family": [
+      "adj. occasional",
+      "n. occasion"
+    ],
+    "emoji": "🌙"
+  },
+  {
+    "word": "particularly",
+    "ipa_us": "/pərˈtɪkjələrli/",
+    "ipa_uk": "/pəˈtɪkjələli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đặc biệt là",
+    "example": "The food was good, particularly the soup.",
+    "collocations": [
+      "particularly important",
+      "not particularly"
+    ],
+    "family": [
+      "adj. particular"
+    ],
+    "emoji": "⭐"
+  },
+  {
+    "word": "potentially",
+    "ipa_us": "/pəˈtenʃəli/",
+    "ipa_uk": "/pəˈtenʃəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "có khả năng, có thể",
+    "example": "This is a potentially dangerous situation.",
+    "collocations": [
+      "potentially serious",
+      "potentially harmful"
+    ],
+    "family": [
+      "adj. potential",
+      "n. potential"
+    ],
+    "emoji": "⚠️"
+  },
+  {
+    "word": "previously",
+    "ipa_us": "/ˈpriːviəsli/",
+    "ipa_uk": "/ˈpriːviəsli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "trước đây",
+    "example": "He had previously worked in a small clinic.",
+    "collocations": [
+      "previously unknown",
+      "previously reported"
+    ],
+    "family": [
+      "adj. previous"
+    ],
+    "emoji": "⏮️"
+  },
+  {
+    "word": "primarily",
+    "ipa_us": "/praɪˈmerəli/",
+    "ipa_uk": "/praɪˈmerəli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chủ yếu",
+    "example": "The disease primarily affects children.",
+    "collocations": [
+      "primarily responsible for",
+      "primarily because of"
+    ],
+    "family": [
+      "adj. primary"
+    ],
+    "emoji": "🥇"
+  },
+  {
+    "word": "roughly",
+    "ipa_us": "/ˈrʌfli/",
+    "ipa_uk": "/ˈrʌfli/",
+    "ipa_source": "cmu",
+    "meaning_vi": "khoảng chừng, đại khái",
+    "example": "The trip takes roughly two hours.",
+    "collocations": [
+      "roughly equal",
+      "roughly speaking"
+    ],
+    "family": [
+      "adj. rough"
+    ],
+    "emoji": "🧭"
   }
 ]

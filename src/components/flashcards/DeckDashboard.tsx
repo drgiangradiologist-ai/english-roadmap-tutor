@@ -2,8 +2,10 @@
 import { useState } from "react";
 import { FILTERS, dailyDeck, filterCards, isDue, newLeftToday, stats, toDay, type CardProgress, type Day, type Filter } from "@/lib/flashcards/srs";
 import { PACES, type FlashcardState } from "@/lib/flashcards/storage";
-import { GROUPS, GROUP_CONFIG, type GroupId, type VocabCard } from "@/lib/flashcards/types";
+import { GROUPS, GROUP_CONFIG, type GroupId, type Tone, type VocabCard } from "@/lib/flashcards/types";
 import { Chip } from "../Chip";
+import { Picture } from "./Picture";
+import { Scenery } from "./Scenery";
 
 const FILTER_LABEL: Record<Filter, string> = { all: "Tất cả", due: "Cần ôn hôm nay", known: "Đã thuộc", new: "Chưa học" };
 const LIST_STEP = 60;
@@ -14,19 +16,15 @@ export interface DeckView {
   shuffled: boolean;
 }
 
-function GroupTab({ on, title, subtitle, icon, bg, s, onClick }: { on: boolean; title: string; subtitle: string; icon: string; bg: string; s: ReturnType<typeof stats>; onClick: () => void }) {
+function GroupTab({ on, title, subtitle, icon, tone, s, onClick }: { on: boolean; title: string; subtitle: string; icon: string; tone: Tone; s: ReturnType<typeof stats>; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className={`flex h-full w-full flex-col gap-2 rounded-3xl border-2 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${bg} ${on ? "border-brand-600" : "border-transparent hover:border-brand-200"}`}>
-      <span className="flex items-start gap-2">
-        <span aria-hidden className="text-2xl">{icon}</span>
-        <span>
-          <span className="block font-bold leading-tight">{title}</span>
-          <span className="block text-sm text-slate-700">{subtitle}</span>
-        </span>
-      </span>
-      <span className="mt-auto block h-2 w-full rounded-full bg-white/70"><span className="block h-2 rounded-full bg-brand-500 transition-all duration-700" style={{ width: `${s.total ? (s.known / s.total) * 100 : 0}%` }} /></span>
-      <span className="block text-sm text-slate-800">{s.known}/{s.total} đã thuộc</span>
-      <span className={`block text-sm ${s.due ? "font-bold text-slate-900" : "text-slate-700"}`}>{s.due} cần ôn hôm nay</span>
+    <button type="button" data-tone={tone} aria-pressed={on} onClick={onClick} className={`tone-bg flex h-full w-full flex-col items-center gap-1 rounded-4xl border-4 p-3 text-center shadow-[0_6px_0_var(--toy-edge)] transition duration-150 hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_var(--toy-edge)] ${on ? "tone-edge" : "border-transparent"}`}>
+      <Picture emoji={icon} className="h-16 w-16 sm:h-20 sm:w-20" textClass="text-5xl" />
+      <span className="leading-tight font-extrabold sm:text-lg">{title}</span>
+      <span className="text-sm leading-tight text-slate-800">{subtitle}</span>
+      <span className="mt-auto block h-3 w-full overflow-hidden rounded-full bg-white/80"><span className="tone-fill block h-full rounded-full transition-all duration-700" style={{ width: `${s.total ? (s.known / s.total) * 100 : 0}%` }} /></span>
+      <span className="text-sm font-bold">{s.known}/{s.total} đã thuộc</span>
+      <span className={`text-sm ${s.due ? "rounded-full bg-white px-2 font-bold" : ""}`}>{s.due} cần ôn hôm nay</span>
     </button>
   );
 }
@@ -58,6 +56,7 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
   const dailyDue = daily.filter((c) => progress[c.id]).length;
   const scope = group ? cards.filter((c) => c.group === group) : cards;
   const found = filterCards(scope, progress, filter, today);
+  const tone = group ? GROUP_CONFIG[group].tone : "lilac";
   const scopeTitle = group ? GROUP_CONFIG[group].label_vi : "Cả 7 nhóm";
   const pace = PACES.find((p) => (p.options as readonly number[]).includes(settings.newPerDay)) ?? PACES[0];
   const change = (patch: Partial<DeckView>) => {
@@ -66,21 +65,25 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
   };
 
   return (
-    <div className="space-y-6">
-      <section className="card space-y-4">
-        <div>
-          <h1 className="text-3xl font-extrabold">Từ vựng B2</h1>
-          <p className="text-slate-700">Flashcard theo 7 nhóm từ loại, tự nhắc ôn sau 1, 3, 7, 14 rồi 30 ngày.</p>
+    <div className="space-y-6" data-tone={tone}>
+      <Scenery tone={tone} />
+      <section className="toy-card space-y-4 p-5" data-tone="lilac">
+        <div className="flex items-center gap-3">
+          <Picture emoji="📚" className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
+          <div>
+            <h1 className="text-3xl font-extrabold sm:text-4xl">Từ vựng B2</h1>
+            <p className="text-slate-700">Flashcard theo 7 nhóm từ loại, tự nhắc ôn sau 1, 3, 7, 14 rồi 30 ngày.</p>
+          </div>
         </div>
         <dl className="grid grid-cols-3 gap-2 text-center sm:gap-3">
           {[
-            { label: "Tổng số từ", value: all.total, bg: "bg-lilac" },
-            { label: "Đã thuộc", value: all.known, bg: "bg-mint" },
-            { label: "Cần ôn hôm nay", value: all.due, bg: "bg-lemon" },
+            { label: "Tổng số từ", value: all.total, tone: "blue" },
+            { label: "Đã thuộc", value: all.known, tone: "green" },
+            { label: "Cần ôn hôm nay", value: all.due, tone: "yellow" },
           ].map((x) => (
-            <div key={x.label} className={`flex flex-col-reverse justify-end rounded-2xl px-2 py-3 ${x.bg}`}>
-              <dt className="text-sm text-slate-800">{x.label}</dt>
-              <dd className="text-2xl font-extrabold">{x.value}</dd>
+            <div key={x.label} data-tone={x.tone} className="tone-bg flex flex-col-reverse justify-end rounded-3xl px-2 py-3">
+              <dt className="text-sm font-semibold text-slate-800">{x.label}</dt>
+              <dd className="text-3xl font-extrabold">{x.value}</dd>
             </div>
           ))}
         </dl>
@@ -96,7 +99,7 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
         </div>
         {daily.length > 0 ? (
           <div className="flex flex-wrap items-center gap-3">
-            <button className="btn-primary" onClick={() => onStart(daily, "Học hôm nay")}>Học hôm nay ({daily.length} thẻ)</button>
+            <button className="toy-btn tone-fill min-h-14 px-7 text-lg" onClick={() => onStart(daily, "Học hôm nay")}>Học hôm nay ({daily.length} thẻ)</button>
             <p className="text-sm text-slate-600">{dailyDue} thẻ ôn, {daily.length - dailyDue} từ mới</p>
           </div>
         ) : (
@@ -107,19 +110,19 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold">7 nhóm từ loại</h2>
+        <h2 className="text-2xl font-extrabold">Chọn nhóm từ</h2>
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <li><GroupTab on={!group} title="Tất cả" subtitle="Cả 7 nhóm" icon="🗃️" bg="bg-white" s={all} onClick={() => change({ group: null })} /></li>
+          <li><GroupTab on={!group} title="Tất cả" subtitle="Cả 7 nhóm" icon="🗃️" tone="lilac" s={all} onClick={() => change({ group: null })} /></li>
           {GROUPS.map((g) => {
             const c = GROUP_CONFIG[g];
-            return <li key={g}><GroupTab on={group === g} title={c.label_vi} subtitle={c.label} icon={c.icon} bg={c.bg} s={stats(cards.filter((x) => x.group === g), progress, today)} onClick={() => change({ group: g })} /></li>;
+            return <li key={g}><GroupTab on={group === g} title={c.label_vi} subtitle={c.label} icon={c.icon} tone={c.tone} s={stats(cards.filter((x) => x.group === g), progress, today)} onClick={() => change({ group: g })} /></li>;
           })}
         </ul>
       </section>
 
-      <section className="card space-y-4">
+      <section className="toy-card space-y-4 p-5">
         <div>
-          <h2 className="text-xl font-bold">{scopeTitle}</h2>
+          <h2 className="text-2xl font-extrabold">{scopeTitle}</h2>
           {group && <p className="text-sm text-slate-600">Hiện có {scope.length} mục, mục tiêu {GROUP_CONFIG[group].target}.</p>}
         </div>
         <div role="group" aria-label="Lọc thẻ" className="flex flex-wrap gap-2">
@@ -127,14 +130,15 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
         </div>
         {found.length > 0 ? (
           <>
-            <div className="flex flex-wrap gap-2">
-              <button className="btn-primary" onClick={() => onStart(found, scopeTitle)}>Học {found.length} thẻ này</button>
-              <button className="btn-ghost" aria-pressed={view.shuffled} onClick={() => onView({ ...view, shuffled: !view.shuffled })}>🔀 Xáo trộn thẻ: {view.shuffled ? "Bật" : "Tắt"}</button>
+            <div className="flex flex-wrap gap-3">
+              <button className="toy-btn tone-fill" onClick={() => onStart(found, scopeTitle)}>Học {found.length} thẻ này</button>
+              <button className="toy-btn tone-panel text-slate-900" aria-pressed={view.shuffled} onClick={() => onView({ ...view, shuffled: !view.shuffled })}>🔀 Xáo trộn thẻ: {view.shuffled ? "Bật" : "Tắt"}</button>
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
               {found.slice(0, limit).map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-3 border-b border-slate-100 py-2">
-                  <span className="min-w-0">
+                  <Picture emoji={c.emoji ?? GROUP_CONFIG[c.group].icon} className="h-9 w-9 shrink-0" textClass="w-9 shrink-0 text-3xl" />
+                  <span className="min-w-0 flex-1">
                     <span lang="en" className="block font-semibold">{c.word}</span>
                     <span className="block text-sm text-slate-600">{c.meaning_vi}</span>
                   </span>

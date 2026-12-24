@@ -123,5 +123,1038 @@
       "adj. irrelevant"
     ],
     "emoji": "🔗"
+  },
+  {
+    "word": "abstract",
+    "ipa_us": "/ˈæbstrækt/",
+    "ipa_uk": "/ˈæbstrækt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trừu tượng",
+    "example": "Abstract ideas are hard to explain to children.",
+    "collocations": [
+      "an abstract concept",
+      "abstract art"
+    ],
+    "family": [
+      "n. abstraction"
+    ],
+    "emoji": "🎨"
+  },
+  {
+    "word": "acute",
+    "ipa_us": "/əˈkjuːt/",
+    "ipa_uk": "/əˈkjuːt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cấp tính; gay gắt",
+    "example": "She was admitted with acute abdominal pain.",
+    "collocations": [
+      "acute pain",
+      "an acute shortage"
+    ],
+    "family": [
+      "adv. acutely"
+    ],
+    "emoji": "⚡"
+  },
+  {
+    "word": "ambitious",
+    "ipa_us": "/æmˈbɪʃəs/",
+    "ipa_uk": "/æmˈbɪʃəs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tham vọng",
+    "example": "This is an ambitious plan for such a small team.",
+    "collocations": [
+      "an ambitious target",
+      "highly ambitious"
+    ],
+    "family": [
+      "n. ambition"
+    ],
+    "emoji": "🚀"
+  },
+  {
+    "word": "anxious",
+    "pattern": "anxious about + N",
+    "ipa_us": "/ˈæŋkʃəs/",
+    "ipa_uk": "/ˈæŋkʃəs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "lo lắng",
+    "example": "He is anxious about the test results.",
+    "collocations": [
+      "feel anxious",
+      "an anxious wait"
+    ],
+    "family": [
+      "n. anxiety",
+      "adv. anxiously"
+    ],
+    "emoji": "😰"
+  },
+  {
+    "word": "appropriate",
+    "pattern": "appropriate for + N",
+    "ipa_us": "/əˈproʊpriət/",
+    "ipa_uk": "/əˈprəʊpriət/",
+    "ipa_source": "cmu",
+    "meaning_vi": "phù hợp, thích hợp",
+    "example": "These clothes are not appropriate for work.",
+    "collocations": [
+      "appropriate treatment",
+      "an appropriate time"
+    ],
+    "family": [
+      "adv. appropriately",
+      "adj. inappropriate"
+    ],
+    "emoji": "👔"
+  },
+  {
+    "word": "available",
+    "pattern": "available to / for + N",
+    "ipa_us": "/əˈveɪləbl/",
+    "ipa_uk": "/əˈveɪləbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "có sẵn, rảnh",
+    "example": "The results will be available to patients tomorrow.",
+    "collocations": [
+      "freely available",
+      "readily available"
+    ],
+    "family": [
+      "n. availability",
+      "adj. unavailable"
+    ],
+    "emoji": "🟢"
+  },
+  {
+    "word": "aware",
+    "pattern": "aware of + N",
+    "ipa_us": "/əˈwer/",
+    "ipa_uk": "/əˈweə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhận thức được",
+    "example": "Are you aware of the risks?",
+    "collocations": [
+      "well aware",
+      "become aware of"
+    ],
+    "family": [
+      "n. awareness",
+      "adj. unaware"
+    ],
+    "emoji": "👀"
+  },
+  {
+    "word": "capable",
+    "pattern": "capable of + V-ing",
+    "ipa_us": "/ˈkeɪpəbl/",
+    "ipa_uk": "/ˈkeɪpəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "có khả năng",
+    "example": "The machine is capable of taking very fast images.",
+    "collocations": [
+      "highly capable",
+      "perfectly capable of"
+    ],
+    "family": [
+      "n. capability",
+      "adj. incapable"
+    ],
+    "emoji": "🦾"
+  },
+  {
+    "word": "challenging",
+    "ipa_us": "/ˈtʃælɪndʒɪŋ/",
+    "ipa_uk": "/ˈtʃælɪndʒɪŋ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đầy thử thách",
+    "example": "Learning anatomy in English is challenging.",
+    "collocations": [
+      "a challenging task",
+      "extremely challenging"
+    ],
+    "family": [
+      "n. challenge",
+      "v. challenge"
+    ],
+    "emoji": "🏔️"
+  },
+  {
+    "word": "chronic",
+    "ipa_us": "/ˈkrɑːnɪk/",
+    "ipa_uk": "/ˈkrɒnɪk/",
+    "ipa_source": "cmu",
+    "meaning_vi": "mạn tính, kéo dài",
+    "example": "He suffers from chronic back pain.",
+    "collocations": [
+      "a chronic disease",
+      "chronic pain"
+    ],
+    "family": [
+      "adv. chronically"
+    ],
+    "emoji": "⏳"
+  },
+  {
+    "word": "complicated",
+    "ipa_us": "/ˈkɑːmplɪkeɪtɪd/",
+    "ipa_uk": "/ˈkɒmplɪkeɪtɪd/",
+    "ipa_source": "cmu",
+    "meaning_vi": "phức tạp",
+    "example": "The instructions were too complicated for me.",
+    "collocations": [
+      "a complicated case",
+      "highly complicated"
+    ],
+    "family": [
+      "n. complication",
+      "v. complicate"
+    ],
+    "emoji": "🧶"
+  },
+  {
+    "word": "comprehensive",
+    "ipa_us": "/ˌkɑːmprɪˈhensɪv/",
+    "ipa_uk": "/ˌkɒmprɪˈhensɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "toàn diện",
+    "example": "The website is a comprehensive guide to the city.",
+    "collocations": [
+      "a comprehensive review",
+      "comprehensive care"
+    ],
+    "family": [
+      "adv. comprehensively"
+    ],
+    "emoji": "📚"
+  },
+  {
+    "word": "concerned",
+    "pattern": "concerned about + N",
+    "ipa_us": "/kənˈsɜːrnd/",
+    "ipa_uk": "/kənˈsɜːnd/",
+    "ipa_source": "cmu",
+    "meaning_vi": "lo ngại, quan tâm",
+    "example": "We are concerned about your blood pressure.",
+    "collocations": [
+      "deeply concerned",
+      "as far as I'm concerned"
+    ],
+    "family": [
+      "n. concern",
+      "v. concern"
+    ],
+    "emoji": "😟"
+  },
+  {
+    "word": "convincing",
+    "ipa_us": "/kənˈvɪnsɪŋ/",
+    "ipa_uk": "/kənˈvɪnsɪŋ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "thuyết phục",
+    "example": "There is no convincing evidence for this claim.",
+    "collocations": [
+      "convincing evidence",
+      "a convincing argument"
+    ],
+    "family": [
+      "v. convince",
+      "adv. convincingly"
+    ],
+    "emoji": "💬"
+  },
+  {
+    "word": "crucial",
+    "pattern": "crucial to / for + N",
+    "ipa_us": "/ˈkruːʃl/",
+    "ipa_uk": "/ˈkruːʃl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cực kỳ quan trọng",
+    "example": "Early diagnosis is crucial to survival.",
+    "collocations": [
+      "play a crucial role",
+      "a crucial moment"
+    ],
+    "family": [
+      "adv. crucially"
+    ],
+    "emoji": "🗝️"
+  },
+  {
+    "word": "curious",
+    "pattern": "curious about + N",
+    "ipa_us": "/ˈkjʊriəs/",
+    "ipa_uk": "/ˈkjʊəriəs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tò mò",
+    "example": "Children are naturally curious about the world.",
+    "collocations": [
+      "curious to know",
+      "a curious look"
+    ],
+    "family": [
+      "n. curiosity",
+      "adv. curiously"
+    ],
+    "emoji": "🐱"
+  },
+  {
+    "word": "delicate",
+    "ipa_us": "/ˈdelɪkət/",
+    "ipa_uk": "/ˈdelɪkət/",
+    "ipa_source": "cmu",
+    "meaning_vi": "mỏng manh; tế nhị",
+    "example": "The skin around the eyes is very delicate.",
+    "collocations": [
+      "a delicate operation",
+      "a delicate balance"
+    ],
+    "family": [
+      "n. delicacy",
+      "adv. delicately"
+    ],
+    "emoji": "🌸"
+  },
+  {
+    "word": "dependent",
+    "pattern": "dependent on + N",
+    "ipa_us": "/dɪˈpendənt/",
+    "ipa_uk": "/dɪˈpendənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "phụ thuộc",
+    "example": "The country is dependent on imported oil.",
+    "collocations": [
+      "heavily dependent on",
+      "become dependent on"
+    ],
+    "family": [
+      "v. depend",
+      "n. dependence",
+      "adj. independent"
+    ],
+    "emoji": "🍼"
+  },
+  {
+    "word": "desperate",
+    "pattern": "desperate for + N / to + V",
+    "ipa_us": "/ˈdespərət/",
+    "ipa_uk": "/ˈdespərət/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tuyệt vọng; rất cần",
+    "example": "They were desperate for help.",
+    "collocations": [
+      "desperate for money",
+      "a desperate attempt"
+    ],
+    "family": [
+      "n. desperation",
+      "adv. desperately"
+    ],
+    "emoji": "🆘"
+  },
+  {
+    "word": "distinct",
+    "pattern": "distinct from + N",
+    "ipa_us": "/dɪˈstɪŋkt/",
+    "ipa_uk": "/dɪˈstɪŋkt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "khác biệt, rõ rệt",
+    "example": "The two diseases are quite distinct from each other.",
+    "collocations": [
+      "a distinct advantage",
+      "two distinct groups"
+    ],
+    "family": [
+      "n. distinction",
+      "adv. distinctly"
+    ],
+    "emoji": "🦓"
+  },
+  {
+    "word": "diverse",
+    "ipa_us": "/daɪˈvɜːrs/",
+    "ipa_uk": "/daɪˈvɜːs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đa dạng",
+    "example": "Our team is young and culturally diverse.",
+    "collocations": [
+      "a diverse range of",
+      "culturally diverse"
+    ],
+    "family": [
+      "n. diversity"
+    ],
+    "emoji": "🌈"
+  },
+  {
+    "word": "dominant",
+    "ipa_us": "/ˈdɑːmɪnənt/",
+    "ipa_uk": "/ˈdɒmɪnənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chiếm ưu thế",
+    "example": "He writes with his dominant hand.",
+    "collocations": [
+      "a dominant position",
+      "the dominant hand"
+    ],
+    "family": [
+      "n. dominance",
+      "v. dominate"
+    ],
+    "emoji": "👑"
+  },
+  {
+    "word": "dramatic",
+    "ipa_us": "/drəˈmætɪk/",
+    "ipa_uk": "/drəˈmætɪk/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đột ngột, mạnh mẽ",
+    "example": "There was a dramatic fall in temperature.",
+    "collocations": [
+      "a dramatic change",
+      "a dramatic increase"
+    ],
+    "family": [
+      "adv. dramatically",
+      "n. drama"
+    ],
+    "emoji": "🎭"
+  },
+  {
+    "word": "efficient",
+    "ipa_us": "/ɪˈfɪʃnt/",
+    "ipa_uk": "/ɪˈfɪʃnt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hiệu quả, năng suất",
+    "example": "The new system is faster and more efficient.",
+    "collocations": [
+      "energy efficient",
+      "highly efficient"
+    ],
+    "family": [
+      "n. efficiency",
+      "adv. efficiently"
+    ],
+    "emoji": "⏱️"
+  },
+  {
+    "word": "enormous",
+    "ipa_us": "/ɪˈnɔːrməs/",
+    "ipa_uk": "/ɪˈnɔːməs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "to lớn, khổng lồ",
+    "example": "They live in an enormous house.",
+    "collocations": [
+      "an enormous amount of",
+      "enormous pressure"
+    ],
+    "family": [
+      "adv. enormously"
+    ],
+    "emoji": "🐘"
+  },
+  {
+    "word": "essential",
+    "pattern": "essential for / to + N",
+    "ipa_us": "/ɪˈsenʃl/",
+    "ipa_uk": "/ɪˈsenʃl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "thiết yếu",
+    "example": "Good light is essential for this kind of work.",
+    "collocations": [
+      "absolutely essential",
+      "an essential part of"
+    ],
+    "family": [
+      "adv. essentially",
+      "n. essence"
+    ],
+    "emoji": "💧"
+  },
+  {
+    "word": "evident",
+    "pattern": "evident from / in + N",
+    "ipa_us": "/ˈevɪdənt/",
+    "ipa_uk": "/ˈevɪdənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "rõ ràng, hiển nhiên",
+    "example": "It was evident from her face that she was in pain.",
+    "collocations": [
+      "clearly evident",
+      "it is evident that"
+    ],
+    "family": [
+      "n. evidence",
+      "adv. evidently"
+    ],
+    "emoji": "🔦"
+  },
+  {
+    "word": "excessive",
+    "ipa_us": "/ɪkˈsesɪv/",
+    "ipa_uk": "/ɪkˈsesɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "quá mức",
+    "example": "Excessive drinking can damage the liver.",
+    "collocations": [
+      "excessive use",
+      "excessive force"
+    ],
+    "family": [
+      "n. excess",
+      "v. exceed",
+      "adv. excessively"
+    ],
+    "emoji": "🥵"
+  },
+  {
+    "word": "extensive",
+    "ipa_us": "/ɪkˈstensɪv/",
+    "ipa_uk": "/ɪkˈstensɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "rộng rãi, sâu rộng",
+    "example": "The storm caused extensive damage.",
+    "collocations": [
+      "extensive research",
+      "extensive experience"
+    ],
+    "family": [
+      "v. extend",
+      "n. extent",
+      "adv. extensively"
+    ],
+    "emoji": "🌍"
+  },
+  {
+    "word": "familiar",
+    "pattern": "familiar with + N",
+    "ipa_us": "/fəˈmɪliər/",
+    "ipa_uk": "/fəˈmɪliə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "quen thuộc",
+    "example": "Are you familiar with this software?",
+    "collocations": [
+      "look familiar",
+      "a familiar face"
+    ],
+    "family": [
+      "n. familiarity",
+      "adj. unfamiliar"
+    ],
+    "emoji": "🏠"
+  },
+  {
+    "word": "flexible",
+    "pattern": "flexible about + N",
+    "ipa_us": "/ˈfleksəbl/",
+    "ipa_uk": "/ˈfleksəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "linh hoạt; dẻo",
+    "example": "My working hours are quite flexible.",
+    "collocations": [
+      "flexible working",
+      "a flexible approach"
+    ],
+    "family": [
+      "n. flexibility",
+      "adj. inflexible"
+    ],
+    "emoji": "🤸"
+  },
+  {
+    "word": "fundamental",
+    "pattern": "fundamental to + N",
+    "ipa_us": "/ˌfʌndəˈmentl/",
+    "ipa_uk": "/ˌfʌndəˈmentl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cơ bản, nền tảng",
+    "example": "Trust is fundamental to a good relationship.",
+    "collocations": [
+      "a fundamental difference",
+      "fundamental rights"
+    ],
+    "family": [
+      "adv. fundamentally"
+    ],
+    "emoji": "🧱"
+  },
+  {
+    "word": "generous",
+    "pattern": "generous with / to",
+    "ipa_us": "/ˈdʒenərəs/",
+    "ipa_uk": "/ˈdʒenərəs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hào phóng",
+    "example": "He is always generous with his time.",
+    "collocations": [
+      "a generous offer",
+      "generous support"
+    ],
+    "family": [
+      "n. generosity",
+      "adv. generously"
+    ],
+    "emoji": "🎁"
+  },
+  {
+    "word": "hesitant",
+    "pattern": "hesitant about / to + V",
+    "ipa_us": "/ˈhezɪtənt/",
+    "ipa_uk": "/ˈhezɪtənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "do dự",
+    "example": "She was hesitant about taking the job.",
+    "collocations": [
+      "hesitant to speak",
+      "a hesitant smile"
+    ],
+    "family": [
+      "v. hesitate",
+      "n. hesitation"
+    ],
+    "emoji": "😶"
+  },
+  {
+    "word": "inevitable",
+    "ipa_us": "/ɪnˈevɪtəbl/",
+    "ipa_uk": "/ɪnˈevɪtəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "không thể tránh khỏi",
+    "example": "Some mistakes are inevitable.",
+    "collocations": [
+      "an inevitable result",
+      "almost inevitable"
+    ],
+    "family": [
+      "adv. inevitably"
+    ],
+    "emoji": "🌅"
+  },
+  {
+    "word": "initial",
+    "ipa_us": "/ɪˈnɪʃl/",
+    "ipa_uk": "/ɪˈnɪʃl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "ban đầu",
+    "example": "My initial reaction was surprise.",
+    "collocations": [
+      "the initial stage",
+      "initial treatment"
+    ],
+    "family": [
+      "adv. initially",
+      "v. initiate"
+    ],
+    "emoji": "1️⃣"
+  },
+  {
+    "word": "innovative",
+    "ipa_us": "/ˈɪnəveɪtɪv/",
+    "ipa_uk": "/ˈɪnəveɪtɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đổi mới, sáng tạo",
+    "example": "The company is known for its innovative products.",
+    "collocations": [
+      "an innovative idea",
+      "an innovative approach"
+    ],
+    "family": [
+      "n. innovation",
+      "v. innovate"
+    ],
+    "emoji": "💡"
+  },
+  {
+    "word": "intense",
+    "ipa_us": "/ɪnˈtens/",
+    "ipa_uk": "/ɪnˈtens/",
+    "ipa_source": "cmu",
+    "meaning_vi": "dữ dội, mãnh liệt",
+    "example": "He felt an intense pain in his chest.",
+    "collocations": [
+      "intense pressure",
+      "intense heat"
+    ],
+    "family": [
+      "n. intensity",
+      "adj. intensive",
+      "adv. intensely"
+    ],
+    "emoji": "🔥"
+  },
+  {
+    "word": "irrelevant",
+    "pattern": "irrelevant to + N",
+    "ipa_us": "/ɪˈreləvənt/",
+    "ipa_uk": "/ɪˈreləvənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "không liên quan",
+    "example": "His age is irrelevant to this discussion.",
+    "collocations": [
+      "completely irrelevant",
+      "irrelevant details"
+    ],
+    "family": [
+      "n. irrelevance",
+      "adj. relevant"
+    ],
+    "emoji": "🗑️"
+  },
+  {
+    "word": "mild",
+    "ipa_us": "/maɪld/",
+    "ipa_uk": "/maɪld/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhẹ, ôn hòa",
+    "example": "Most patients have only mild symptoms.",
+    "collocations": [
+      "mild symptoms",
+      "mild weather"
+    ],
+    "family": [
+      "adv. mildly"
+    ],
+    "emoji": "🌤️"
+  },
+  {
+    "word": "minor",
+    "ipa_us": "/ˈmaɪnər/",
+    "ipa_uk": "/ˈmaɪnə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhỏ, không nghiêm trọng",
+    "example": "He had a minor injury to his hand.",
+    "collocations": [
+      "a minor problem",
+      "minor surgery"
+    ],
+    "family": [
+      "n. minority"
+    ],
+    "emoji": "🩹"
+  },
+  {
+    "word": "obvious",
+    "pattern": "obvious to + sb",
+    "ipa_us": "/ˈɑːbviəs/",
+    "ipa_uk": "/ˈɒbviəs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "rõ ràng, hiển nhiên",
+    "example": "It was obvious to everyone that he was tired.",
+    "collocations": [
+      "an obvious reason",
+      "fairly obvious"
+    ],
+    "family": [
+      "adv. obviously"
+    ],
+    "emoji": "💡"
+  },
+  {
+    "word": "permanent",
+    "ipa_us": "/ˈpɜːrmənənt/",
+    "ipa_uk": "/ˈpɜːmənənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "vĩnh viễn, lâu dài",
+    "example": "The accident caused permanent damage to his eyes.",
+    "collocations": [
+      "a permanent job",
+      "permanent damage"
+    ],
+    "family": [
+      "adv. permanently",
+      "n. permanence"
+    ],
+    "emoji": "♾️"
+  },
+  {
+    "word": "persistent",
+    "ipa_us": "/pərˈsɪstənt/",
+    "ipa_uk": "/pəˈsɪstənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "dai dẳng, kiên trì",
+    "example": "See a doctor if you have a persistent cough.",
+    "collocations": [
+      "a persistent problem",
+      "a persistent cough"
+    ],
+    "family": [
+      "v. persist",
+      "n. persistence"
+    ],
+    "emoji": "🔁"
+  },
+  {
+    "word": "precise",
+    "pattern": "precise about + N",
+    "ipa_us": "/prɪˈsaɪs/",
+    "ipa_uk": "/prɪˈsaɪs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chính xác, tỉ mỉ",
+    "example": "Can you give me the precise location of the pain?",
+    "collocations": [
+      "precise details",
+      "to be precise"
+    ],
+    "family": [
+      "n. precision",
+      "adv. precisely"
+    ],
+    "emoji": "📍"
+  },
+  {
+    "word": "primary",
+    "ipa_us": "/ˈpraɪmeri/",
+    "ipa_uk": "/ˈpraɪməri/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chính, nguyên phát",
+    "example": "Our primary aim is to help patients.",
+    "collocations": [
+      "the primary cause",
+      "primary care"
+    ],
+    "family": [
+      "adv. primarily"
+    ],
+    "emoji": "🥇"
+  },
+  {
+    "word": "prominent",
+    "ipa_us": "/ˈprɑːmɪnənt/",
+    "ipa_uk": "/ˈprɒmɪnənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nổi bật",
+    "example": "She is a prominent figure in medicine.",
+    "collocations": [
+      "a prominent role",
+      "a prominent feature"
+    ],
+    "family": [
+      "n. prominence",
+      "adv. prominently"
+    ],
+    "emoji": "🌟"
+  },
+  {
+    "word": "rapid",
+    "ipa_us": "/ˈræpɪd/",
+    "ipa_uk": "/ˈræpɪd/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhanh chóng",
+    "example": "The patient made a rapid recovery.",
+    "collocations": [
+      "rapid growth",
+      "rapid change"
+    ],
+    "family": [
+      "adv. rapidly"
+    ],
+    "emoji": "🐇"
+  },
+  {
+    "word": "reasonable",
+    "ipa_us": "/ˈriːznəbl/",
+    "ipa_uk": "/ˈriːznəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hợp lý",
+    "example": "The hotel is clean and the price is reasonable.",
+    "collocations": [
+      "a reasonable price",
+      "a reasonable explanation"
+    ],
+    "family": [
+      "n. reason",
+      "adv. reasonably",
+      "adj. unreasonable"
+    ],
+    "emoji": "🏷️"
+  },
+  {
+    "word": "reliable",
+    "ipa_us": "/rɪˈlaɪəbl/",
+    "ipa_uk": "/rɪˈlaɪəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đáng tin cậy",
+    "example": "We need a more reliable method.",
+    "collocations": [
+      "a reliable source",
+      "highly reliable"
+    ],
+    "family": [
+      "v. rely",
+      "n. reliability",
+      "adj. unreliable"
+    ],
+    "emoji": "🐕"
+  },
+  {
+    "word": "responsible",
+    "pattern": "responsible for + N / V-ing",
+    "ipa_us": "/rɪˈspɑːnsəbl/",
+    "ipa_uk": "/rɪˈspɒnsəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chịu trách nhiệm",
+    "example": "Who is responsible for checking the images?",
+    "collocations": [
+      "be held responsible",
+      "directly responsible for"
+    ],
+    "family": [
+      "n. responsibility",
+      "adj. irresponsible"
+    ],
+    "emoji": "🫡"
+  },
+  {
+    "word": "sensitive",
+    "pattern": "sensitive to + N",
+    "ipa_us": "/ˈsensətɪv/",
+    "ipa_uk": "/ˈsensətɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nhạy cảm",
+    "example": "This test is very sensitive to small changes.",
+    "collocations": [
+      "highly sensitive",
+      "a sensitive issue"
+    ],
+    "family": [
+      "n. sensitivity",
+      "adj. insensitive"
+    ],
+    "emoji": "🌵"
+  },
+  {
+    "word": "specific",
+    "pattern": "specific to + N",
+    "ipa_us": "/spəˈsɪfɪk/",
+    "ipa_uk": "/spəˈsɪfɪk/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cụ thể, đặc hiệu",
+    "example": "Could you be more specific, please?",
+    "collocations": [
+      "a specific example",
+      "specific to"
+    ],
+    "family": [
+      "adv. specifically",
+      "v. specify"
+    ],
+    "emoji": "🎯"
+  },
+  {
+    "word": "stable",
+    "ipa_us": "/ˈsteɪbl/",
+    "ipa_uk": "/ˈsteɪbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "ổn định",
+    "example": "The patient is now in a stable condition.",
+    "collocations": [
+      "a stable condition",
+      "remain stable"
+    ],
+    "family": [
+      "n. stability",
+      "adj. unstable",
+      "v. stabilize"
+    ],
+    "emoji": "⚓"
+  },
+  {
+    "word": "substantial",
+    "ipa_us": "/səbˈstænʃl/",
+    "ipa_uk": "/səbˈstænʃl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đáng kể, lớn",
+    "example": "They spent a substantial amount of money.",
+    "collocations": [
+      "a substantial number of",
+      "substantial evidence"
+    ],
+    "family": [
+      "adv. substantially"
+    ],
+    "emoji": "🏋️"
+  },
+  {
+    "word": "sufficient",
+    "pattern": "sufficient for + N",
+    "ipa_us": "/səˈfɪʃnt/",
+    "ipa_uk": "/səˈfɪʃnt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "đủ",
+    "example": "There is not sufficient evidence for a diagnosis.",
+    "collocations": [
+      "sufficient time",
+      "sufficient evidence"
+    ],
+    "family": [
+      "adv. sufficiently",
+      "adj. insufficient"
+    ],
+    "emoji": "🥛"
+  },
+  {
+    "word": "suitable",
+    "pattern": "suitable for + N",
+    "ipa_us": "/ˈsuːtəbl/",
+    "ipa_uk": "/ˈsuːtəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "phù hợp",
+    "example": "This book is suitable for beginners.",
+    "collocations": [
+      "a suitable candidate",
+      "suitable for children"
+    ],
+    "family": [
+      "v. suit",
+      "adv. suitably",
+      "adj. unsuitable"
+    ],
+    "emoji": "👌"
+  },
+  {
+    "word": "temporary",
+    "ipa_us": "/ˈtempəreri/",
+    "ipa_uk": "/ˈtemprəri/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tạm thời",
+    "example": "This is only a temporary solution.",
+    "collocations": [
+      "a temporary job",
+      "temporary relief"
+    ],
+    "family": [
+      "adv. temporarily"
+    ],
+    "emoji": "⛺"
+  },
+  {
+    "word": "vulnerable",
+    "pattern": "vulnerable to + N",
+    "ipa_us": "/ˈvʌlnərəbl/",
+    "ipa_uk": "/ˈvʌlnərəbl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "dễ bị tổn thương",
+    "example": "Old people are vulnerable to infection.",
+    "collocations": [
+      "vulnerable groups",
+      "particularly vulnerable"
+    ],
+    "family": [
+      "n. vulnerability"
+    ],
+    "emoji": "🐣"
+  },
+  {
+    "word": "widespread",
+    "ipa_us": "/ˈwaɪdspred/",
+    "ipa_uk": "/ˈwaɪdspred/",
+    "ipa_source": "cmu",
+    "meaning_vi": "phổ biến, lan rộng",
+    "example": "There is widespread support for the plan.",
+    "collocations": [
+      "widespread use",
+      "widespread concern"
+    ],
+    "emoji": "🌐"
   }
 ]

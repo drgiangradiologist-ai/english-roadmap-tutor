@@ -75,5 +75,195 @@
     "meaning_vi": "mặt khác",
     "example": "City life is exciting. On the other hand, it can be stressful.",
     "emoji": "👐"
+  },
+  {
+    "word": "moreover",
+    "pattern": "S + V. Moreover, S + V",
+    "ipa_us": "/mɔːrˈoʊvər/",
+    "ipa_uk": "/mɔːrˈəʊvə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hơn nữa, vả lại",
+    "example": "The method is safe. Moreover, it is easy to learn.",
+    "emoji": "🧱"
+  },
+  {
+    "word": "therefore",
+    "pattern": "S + V. Therefore, S + V",
+    "ipa_us": "/ˈðerfɔːr/",
+    "ipa_uk": "/ˈðeəfɔː(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "vì vậy, do đó",
+    "example": "The image was not clear. Therefore, we repeated the scan.",
+    "emoji": "👉"
+  },
+  {
+    "word": "otherwise",
+    "pattern": "S + V. Otherwise, S + V",
+    "ipa_us": "/ˈʌðərwaɪz/",
+    "ipa_uk": "/ˈʌðəwaɪz/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nếu không thì",
+    "example": "Take a map. Otherwise, you might get lost.",
+    "emoji": "🗺️"
+  },
+  {
+    "word": "meanwhile",
+    "pattern": "S + V. Meanwhile, S + V",
+    "ipa_us": "/ˈmiːnwaɪl/",
+    "ipa_uk": "/ˈmiːnwaɪl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "trong khi đó",
+    "example": "The doctor called the family. Meanwhile, the nurse prepared the room.",
+    "emoji": "⏱️"
+  },
+  {
+    "word": "nonetheless",
+    "pattern": "S + V. Nonetheless, S + V",
+    "ipa_us": "/ˌnʌnðəˈles/",
+    "ipa_uk": "/ˌnʌnðəˈles/",
+    "ipa_source": "cmu",
+    "meaning_vi": "dù vậy, tuy thế",
+    "example": "The exam was hard. Nonetheless, most students passed.",
+    "emoji": "💪"
+  },
+  {
+    "word": "likewise",
+    "pattern": "S + V. Likewise, S + V",
+    "ipa_us": "/ˈlaɪkwaɪz/",
+    "ipa_uk": "/ˈlaɪkwaɪz/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tương tự như vậy",
+    "example": "Adults need sleep. Likewise, children need a regular bedtime.",
+    "emoji": "👯"
+  },
+  {
+    "word": "although",
+    "pattern": "Although S + V, S + V",
+    "ipa_us": "/ɔːlˈðoʊ/",
+    "ipa_uk": "/ɔːlˈðəʊ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "mặc dù",
+    "example": "Although it was raining, we went for a walk.",
+    "emoji": "🌧️"
+  },
+  {
+    "word": "unless",
+    "pattern": "S + V unless S + V",
+    "ipa_us": "/ənˈles/",
+    "ipa_uk": "/ənˈles/",
+    "ipa_source": "cmu",
+    "meaning_vi": "trừ khi",
+    "example": "You won't get better unless you rest.",
+    "emoji": "🛌"
+  },
+  {
+    "word": "as long as",
+    "pattern": "S + V as long as S + V",
+    "ipa_us": "/əz ˈlɔːŋ əz/",
+    "ipa_uk": "/əz ˈlɒŋ əz/",
+    "ipa_source": "unverified",
+    "meaning_vi": "miễn là",
+    "example": "You can stay here as long as you are quiet.",
+    "emoji": "🤫"
+  },
+  {
+    "word": "even though",
+    "pattern": "Even though S + V, S + V",
+    "ipa_us": "/ˌiːvn ˈðoʊ/",
+    "ipa_uk": "/ˌiːvn ˈðəʊ/",
+    "ipa_source": "unverified",
+    "meaning_vi": "mặc dù (nhấn mạnh)",
+    "example": "Even though she was ill, she finished the report.",
+    "emoji": "🤧"
+  },
+  {
+    "word": "in case",
+    "pattern": "S + V in case S + V",
+    "ipa_us": "/ɪn ˈkeɪs/",
+    "ipa_uk": "/ɪn ˈkeɪs/",
+    "ipa_source": "unverified",
+    "meaning_vi": "phòng khi",
+    "example": "Take an umbrella in case it rains.",
+    "emoji": "☂️"
+  },
+  {
+    "word": "so that",
+    "pattern": "S + V so that S + can/will + V",
+    "ipa_us": "/ˈsoʊ ðət/",
+    "ipa_uk": "/ˈsəʊ ðət/",
+    "ipa_source": "unverified",
+    "meaning_vi": "để, để mà",
+    "example": "Speak slowly so that everyone can understand you.",
+    "emoji": "🎯"
+  },
+  {
+    "word": "as a result",
+    "pattern": "S + V. As a result, S + V",
+    "ipa_us": "/əz ə rɪˈzʌlt/",
+    "ipa_uk": "/əz ə rɪˈzʌlt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "kết quả là",
+    "example": "He missed the bus. As a result, he was late.",
+    "emoji": "🚌"
+  },
+  {
+    "word": "for instance",
+    "pattern": "For instance, S + V",
+    "ipa_us": "/fər ˈɪnstəns/",
+    "ipa_uk": "/fər ˈɪnstəns/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ví dụ như",
+    "example": "Some foods are high in salt. For instance, instant noodles contain a lot.",
+    "emoji": "🍜"
+  },
+  {
+    "word": "in other words",
+    "pattern": "In other words, S + V",
+    "ipa_us": "/ɪn ˌʌðər ˈwɜːrdz/",
+    "ipa_uk": "/ɪn ˌʌðə ˈwɜːdz/",
+    "ipa_source": "unverified",
+    "meaning_vi": "nói cách khác",
+    "example": "The scan was normal. In other words, nothing is wrong.",
+    "emoji": "💬"
+  },
+  {
+    "word": "in conclusion",
+    "pattern": "In conclusion, S + V",
+    "ipa_us": "/ɪn kənˈkluːʒn/",
+    "ipa_uk": "/ɪn kənˈkluːʒn/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tóm lại, kết luận là",
+    "example": "In conclusion, the new treatment is safe and effective.",
+    "emoji": "🏁"
+  },
+  {
+    "word": "in particular",
+    "pattern": "S + V. In particular, S + V",
+    "ipa_us": "/ɪn pərˈtɪkjələr/",
+    "ipa_uk": "/ɪn pəˈtɪkjələ(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "đặc biệt là",
+    "example": "I love fruit. In particular, I like mangoes.",
+    "emoji": "🥭"
+  },
+  {
+    "word": "on the contrary",
+    "pattern": "On the contrary, S + V",
+    "ipa_us": "/ɑːn ðə ˈkɑːntreri/",
+    "ipa_uk": "/ɒn ðə ˈkɒntrəri/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trái lại, ngược lại",
+    "example": "I'm not angry. On the contrary, I'm very pleased.",
+    "emoji": "😊"
+  },
+  {
+    "word": "not only … but also",
+    "pattern": "not only A but also B",
+    "ipa_us": "/nɑːt ˌoʊnli bət ˈɔːlsoʊ/",
+    "ipa_uk": "/nɒt ˌəʊnli bət ˈɔːlsəʊ/",
+    "ipa_source": "unverified",
+    "meaning_vi": "không những … mà còn",
+    "example": "She is not only a good doctor but also a great teacher.",
+    "emoji": "👩‍🏫"
   }
 ]

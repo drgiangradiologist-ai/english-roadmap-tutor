@@ -4,7 +4,7 @@ export const ACCENT_LABEL: Record<Accent, "US" | "UK"> = { AmE: "US", BrE: "UK" 
 
 export function AccentToggle({ accent, onChange }: { accent: Accent; onChange: (a: Accent) => void }) {
   return (
-    <span role="group" aria-label="Giọng đọc" className="inline-flex rounded-full border-2 border-brand-100 bg-white p-0.5">
+    <span role="group" aria-label="Giọng đọc" className="tone-panel inline-flex rounded-full p-1">
       {(["AmE", "BrE"] as const).map((a) => (
         <button
           key={a}
@@ -15,7 +15,7 @@ export function AccentToggle({ accent, onChange }: { accent: Accent; onChange: (
             e.stopPropagation();
             onChange(a);
           }}
-          className={`min-h-9 min-w-11 rounded-full px-3 text-sm font-bold transition ${accent === a ? "bg-brand-600 text-white" : "text-slate-700 hover:bg-brand-50"}`}
+          className={`min-h-9 min-w-11 rounded-full px-3 text-sm font-extrabold transition ${accent === a ? "tone-fill" : "text-slate-800"}`}
         >
           {ACCENT_LABEL[a]}
         </button>

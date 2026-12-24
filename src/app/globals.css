@@ -6,6 +6,9 @@
  */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Small phones: the flashcard drops some height so its buttons stay above the answer buttons. */
+@custom-variant short (@media (max-width: 639px) and (max-height: 700px));
+
 @theme inline {
   --font-sans: var(--font-be), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
@@ -168,4 +171,44 @@ body {
 }
 @utility input {
   @apply w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-base outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+}
+
+/*
+ * Playful look of the flashcard page: each word group has a tone. --tone tints the page and the tiles,
+ * --tone-hill draws the landscape, --tone-panel sits behind the picture, --tone-deep fills buttons (white
+ * text on it stays above 6:1), --tone-ink is the same hue as text on a card.
+ */
+[data-tone] { --toy-edge: rgb(37 34 74 / 0.16); --tone-ink: var(--tone-deep); }
+[data-tone="lilac"] { --tone: #e4d8ff; --tone-hill: #c4abff; --tone-panel: #f3ecff; --tone-deep: #5643e0; }
+[data-tone="green"] { --tone: #cdf0b4; --tone-hill: #94d56f; --tone-panel: #fff0b0; --tone-deep: #1d6a30; }
+[data-tone="blue"] { --tone: #bfe8ff; --tone-hill: #86ccf5; --tone-panel: #fff0b0; --tone-deep: #0a5890; }
+[data-tone="orange"] { --tone: #ffdcbc; --tone-hill: #ffb27a; --tone-panel: #fff3c9; --tone-deep: #a03309; }
+[data-tone="yellow"] { --tone: #ffeda6; --tone-hill: #ffd768; --tone-panel: #d8edff; --tone-deep: #8a4600; }
+[data-tone="purple"] { --tone: #f2d3ff; --tone-hill: #dda5f7; --tone-panel: #fffbe6; --tone-deep: #7f1f99; }
+[data-tone="pink"] { --tone: #ffd3df; --tone-hill: #ffa3bd; --tone-panel: #fff0d2; --tone-deep: #ab174d; }
+[data-tone="teal"] { --tone: #c8f0f1; --tone-hill: #8fd9dc; --tone-panel: #fff0cf; --tone-deep: #0b5a66; }
+[data-theme="dark"] [data-tone] {
+  --toy-edge: rgb(0 0 0 / 0.45);
+  --tone-base: #1d1b2e;
+  --tone-dark: color-mix(in oklab, var(--tone-hill) 22%, var(--tone-base));
+  --tone-ink: color-mix(in oklab, var(--tone-hill) 80%, white);
+}
+/* Fills used by the page. In dark mode they are mixed down from the same hue. */
+.tone-bg { background-color: var(--tone); }
+.tone-panel { background-color: var(--tone-panel); }
+.tone-fill { background-color: var(--tone-deep); color: #fff; }
+.tone-ink { color: var(--tone-ink); }
+.tone-edge { border-color: var(--tone-deep); }
+.tone-hill { color: var(--tone-hill); }
+[data-theme="dark"] .tone-bg { background-color: var(--tone-dark); }
+[data-theme="dark"] .tone-panel { background-color: color-mix(in oklab, var(--tone-hill) 32%, var(--tone-base)); }
+[data-theme="dark"] .tone-edge { border-color: var(--tone-ink); }
+[data-theme="dark"] .tone-hill { color: color-mix(in oklab, var(--tone-hill) 30%, #12111d); }
+
+/* Chunky "toy" surfaces and buttons: a solid lower edge that sinks when pressed. */
+@utility toy-card {
+  @apply rounded-4xl bg-white shadow-[0_8px_0_var(--toy-edge)];
+}
+@utility toy-btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-2 text-center text-base font-bold shadow-[0_5px_0_var(--toy-edge)] transition duration-150 active:translate-y-1 active:shadow-[0_1px_0_var(--toy-edge)] disabled:cursor-not-allowed disabled:opacity-45;
 }

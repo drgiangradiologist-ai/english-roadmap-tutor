@@ -123,5 +123,1345 @@
       "adj. recoverable"
     ],
     "emoji": "💪"
+  },
+  {
+    "word": "absorb",
+    "pattern": "absorb + N",
+    "ipa_us": "/əbˈzɔːrb/",
+    "ipa_uk": "/əbˈzɔːb/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hấp thụ; tiếp thu",
+    "example": "Plants absorb water through their roots.",
+    "collocations": [
+      "absorb information",
+      "absorb heat"
+    ],
+    "family": [
+      "n. absorption",
+      "adj. absorbent"
+    ],
+    "emoji": "🧽"
+  },
+  {
+    "word": "accompany",
+    "pattern": "be accompanied by + N",
+    "ipa_us": "/əˈkʌmpəni/",
+    "ipa_uk": "/əˈkʌmpəni/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đi kèm, đi cùng",
+    "example": "The fever was accompanied by a dry cough.",
+    "collocations": [
+      "accompany a patient",
+      "accompanied by"
+    ],
+    "family": [
+      "n. accompaniment"
+    ],
+    "emoji": "👫"
+  },
+  {
+    "word": "acquire",
+    "pattern": "acquire + N",
+    "ipa_us": "/əˈkwaɪər/",
+    "ipa_uk": "/əˈkwaɪə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đạt được, thu được",
+    "example": "She acquired new skills during her training.",
+    "collocations": [
+      "acquire knowledge",
+      "acquire a skill"
+    ],
+    "family": [
+      "n. acquisition"
+    ],
+    "emoji": "🎓"
+  },
+  {
+    "word": "adapt",
+    "pattern": "adapt to + N / V-ing",
+    "ipa_us": "/əˈdæpt/",
+    "ipa_uk": "/əˈdæpt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "thích nghi, điều chỉnh",
+    "example": "It took me a month to adapt to the night shift.",
+    "collocations": [
+      "adapt quickly",
+      "adapt to change"
+    ],
+    "family": [
+      "n. adaptation",
+      "adj. adaptable"
+    ],
+    "emoji": "🦎"
+  },
+  {
+    "word": "adjust",
+    "pattern": "adjust to + N / adjust sth",
+    "ipa_us": "/əˈdʒʌst/",
+    "ipa_uk": "/əˈdʒʌst/",
+    "ipa_source": "oxford",
+    "meaning_vi": "điều chỉnh",
+    "example": "You can adjust the brightness of the screen.",
+    "collocations": [
+      "adjust the settings",
+      "adjust the dose"
+    ],
+    "family": [
+      "n. adjustment",
+      "adj. adjustable"
+    ],
+    "emoji": "🎛️"
+  },
+  {
+    "word": "adopt",
+    "pattern": "adopt + N",
+    "ipa_us": "/əˈdɑːpt/",
+    "ipa_uk": "/əˈdɒpt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "áp dụng, thông qua; nhận nuôi",
+    "example": "The hospital has adopted a new policy.",
+    "collocations": [
+      "adopt an approach",
+      "adopt a child"
+    ],
+    "family": [
+      "n. adoption"
+    ],
+    "emoji": "🏡"
+  },
+  {
+    "word": "alter",
+    "pattern": "alter + N",
+    "ipa_us": "/ˈɔːltər/",
+    "ipa_uk": "/ˈɔːltə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "thay đổi, sửa đổi",
+    "example": "This medicine can alter your sense of taste.",
+    "collocations": [
+      "alter the plan",
+      "alter dramatically"
+    ],
+    "family": [
+      "n. alteration"
+    ],
+    "emoji": "🪄"
+  },
+  {
+    "word": "anticipate",
+    "pattern": "anticipate + N / V-ing",
+    "ipa_us": "/ænˈtɪsɪpeɪt/",
+    "ipa_uk": "/ænˈtɪsɪpeɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "lường trước, dự đoán",
+    "example": "We don't anticipate any serious problems.",
+    "collocations": [
+      "anticipate problems",
+      "widely anticipated"
+    ],
+    "family": [
+      "n. anticipation"
+    ],
+    "emoji": "🔭"
+  },
+  {
+    "word": "appoint",
+    "pattern": "appoint sb as / to + N",
+    "ipa_us": "/əˈpɔɪnt/",
+    "ipa_uk": "/əˈpɔɪnt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "bổ nhiệm",
+    "example": "Dr Lee was appointed as head of the department.",
+    "collocations": [
+      "appoint a manager",
+      "newly appointed"
+    ],
+    "family": [
+      "n. appointment"
+    ],
+    "emoji": "👔"
+  },
+  {
+    "word": "assign",
+    "pattern": "assign sb sth / assign sth to sb",
+    "ipa_us": "/əˈsaɪn/",
+    "ipa_uk": "/əˈsaɪn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "phân công, giao",
+    "example": "Each student is assigned to a mentor.",
+    "collocations": [
+      "assign a task",
+      "assign a role"
+    ],
+    "family": [
+      "n. assignment"
+    ],
+    "emoji": "📌"
+  },
+  {
+    "word": "assume",
+    "pattern": "assume that S + V",
+    "ipa_us": "/əˈsuːm/",
+    "ipa_uk": "/əˈsjuːm/",
+    "ipa_source": "oxford",
+    "meaning_vi": "cho rằng, giả định",
+    "example": "I assumed that the clinic was open.",
+    "collocations": [
+      "assume responsibility",
+      "wrongly assume"
+    ],
+    "family": [
+      "n. assumption"
+    ],
+    "emoji": "💭"
+  },
+  {
+    "word": "attach",
+    "pattern": "attach sth to + N",
+    "ipa_us": "/əˈtætʃ/",
+    "ipa_uk": "/əˈtætʃ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "gắn, đính kèm",
+    "example": "Please attach your CV to the email.",
+    "collocations": [
+      "attach a file",
+      "attach importance to"
+    ],
+    "family": [
+      "n. attachment"
+    ],
+    "emoji": "📎"
+  },
+  {
+    "word": "capture",
+    "pattern": "capture + N",
+    "ipa_us": "/ˈkæptʃər/",
+    "ipa_uk": "/ˈkæptʃə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "ghi lại, nắm bắt; bắt giữ",
+    "example": "The camera captured the exact moment.",
+    "collocations": [
+      "capture an image",
+      "capture attention"
+    ],
+    "family": [
+      "n. capture"
+    ],
+    "emoji": "📸"
+  },
+  {
+    "word": "clarify",
+    "pattern": "clarify + N",
+    "ipa_us": "/ˈklærəfaɪ/",
+    "ipa_uk": "/ˈklærəfaɪ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "làm rõ",
+    "example": "Could you clarify the last point, please?",
+    "collocations": [
+      "clarify the situation",
+      "clarify a point"
+    ],
+    "family": [
+      "n. clarification",
+      "n. clarity"
+    ],
+    "emoji": "🔍"
+  },
+  {
+    "word": "collapse",
+    "ipa_us": "/kəˈlæps/",
+    "ipa_uk": "/kəˈlæps/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sụp đổ; ngã quỵ",
+    "example": "The old bridge collapsed after the storm.",
+    "collocations": [
+      "collapse suddenly",
+      "a collapsed lung"
+    ],
+    "family": [
+      "n. collapse"
+    ],
+    "emoji": "🏚️"
+  },
+  {
+    "word": "commit",
+    "pattern": "commit to + N / V-ing",
+    "ipa_us": "/kəˈmɪt/",
+    "ipa_uk": "/kəˈmɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "cam kết; phạm (tội)",
+    "example": "The government has committed to building more schools.",
+    "collocations": [
+      "commit a crime",
+      "commit to a goal"
+    ],
+    "family": [
+      "n. commitment"
+    ],
+    "emoji": "💍"
+  },
+  {
+    "word": "compensate",
+    "pattern": "compensate for + N",
+    "ipa_us": "/ˈkɑːmpenseɪt/",
+    "ipa_uk": "/ˈkɒmpenseɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "bù đắp, bồi thường",
+    "example": "Nothing can compensate for the loss of a friend.",
+    "collocations": [
+      "compensate for a loss",
+      "fully compensate"
+    ],
+    "family": [
+      "n. compensation"
+    ],
+    "emoji": "💵"
+  },
+  {
+    "word": "conclude",
+    "pattern": "conclude that S + V",
+    "ipa_us": "/kənˈkluːd/",
+    "ipa_uk": "/kənˈkluːd/",
+    "ipa_source": "oxford",
+    "meaning_vi": "kết luận, kết thúc",
+    "example": "The study concluded that the drug was safe.",
+    "collocations": [
+      "conclude a meeting",
+      "conclude from the data"
+    ],
+    "family": [
+      "n. conclusion",
+      "adj. conclusive"
+    ],
+    "emoji": "🏁"
+  },
+  {
+    "word": "conduct",
+    "pattern": "conduct + N",
+    "ipa_us": "/kənˈdʌkt/",
+    "ipa_uk": "/kənˈdʌkt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tiến hành, thực hiện",
+    "example": "We conducted interviews with fifty nurses.",
+    "collocations": [
+      "conduct a survey",
+      "conduct research"
+    ],
+    "family": [
+      "n. conduct",
+      "n. conductor"
+    ],
+    "emoji": "🧪"
+  },
+  {
+    "word": "confirm",
+    "pattern": "confirm + N / that S + V",
+    "ipa_us": "/kənˈfɜːrm/",
+    "ipa_uk": "/kənˈfɜːm/",
+    "ipa_source": "oxford",
+    "meaning_vi": "xác nhận",
+    "example": "The biopsy confirmed the diagnosis.",
+    "collocations": [
+      "confirm a booking",
+      "confirm the diagnosis"
+    ],
+    "family": [
+      "n. confirmation"
+    ],
+    "emoji": "✅"
+  },
+  {
+    "word": "consist",
+    "pattern": "consist of + N",
+    "ipa_us": "/kənˈsɪst/",
+    "ipa_uk": "/kənˈsɪst/",
+    "ipa_source": "oxford",
+    "meaning_vi": "bao gồm",
+    "example": "The course consists of ten short lessons.",
+    "collocations": [
+      "consist mainly of",
+      "consist entirely of"
+    ],
+    "emoji": "🧱"
+  },
+  {
+    "word": "consult",
+    "pattern": "consult sb about + N",
+    "ipa_us": "/kənˈsʌlt/",
+    "ipa_uk": "/kənˈsʌlt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hỏi ý kiến, tham khảo",
+    "example": "You should consult your doctor about the side effects.",
+    "collocations": [
+      "consult a specialist",
+      "consult a dictionary"
+    ],
+    "family": [
+      "n. consultation",
+      "n. consultant"
+    ],
+    "emoji": "🩺"
+  },
+  {
+    "word": "consume",
+    "pattern": "consume + N",
+    "ipa_us": "/kənˈsuːm/",
+    "ipa_uk": "/kənˈsjuːm/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tiêu thụ; ăn, uống",
+    "example": "This machine consumes a lot of electricity.",
+    "collocations": [
+      "consume energy",
+      "consume alcohol"
+    ],
+    "family": [
+      "n. consumption",
+      "n. consumer"
+    ],
+    "emoji": "🍽️"
+  },
+  {
+    "word": "convert",
+    "pattern": "convert sth into + N",
+    "ipa_us": "/kənˈvɜːrt/",
+    "ipa_uk": "/kənˈvɜːt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "chuyển đổi",
+    "example": "They converted the garage into a small office.",
+    "collocations": [
+      "convert files",
+      "convert into"
+    ],
+    "family": [
+      "n. conversion",
+      "adj. convertible"
+    ],
+    "emoji": "🔄"
+  },
+  {
+    "word": "convince",
+    "pattern": "convince sb that / to + V",
+    "ipa_us": "/kənˈvɪns/",
+    "ipa_uk": "/kənˈvɪns/",
+    "ipa_source": "oxford",
+    "meaning_vi": "thuyết phục",
+    "example": "She convinced me to see a specialist.",
+    "collocations": [
+      "convince the public",
+      "be fully convinced"
+    ],
+    "family": [
+      "adj. convincing",
+      "adj. convinced"
+    ],
+    "emoji": "💬"
+  },
+  {
+    "word": "decline",
+    "pattern": "decline + N / to + V",
+    "ipa_us": "/dɪˈklaɪn/",
+    "ipa_uk": "/dɪˈklaɪn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "giảm sút; từ chối",
+    "example": "The number of cases has declined this year.",
+    "collocations": [
+      "decline sharply",
+      "decline an offer"
+    ],
+    "family": [
+      "n. decline"
+    ],
+    "emoji": "📉"
+  },
+  {
+    "word": "demonstrate",
+    "pattern": "demonstrate + N / that S + V",
+    "ipa_us": "/ˈdemənstreɪt/",
+    "ipa_uk": "/ˈdemənstreɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "chứng minh, thể hiện",
+    "example": "The images demonstrate a small fracture.",
+    "collocations": [
+      "demonstrate a skill",
+      "clearly demonstrate"
+    ],
+    "family": [
+      "n. demonstration"
+    ],
+    "emoji": "👨‍🏫"
+  },
+  {
+    "word": "deny",
+    "pattern": "deny + V-ing / that S + V",
+    "ipa_us": "/dɪˈnaɪ/",
+    "ipa_uk": "/dɪˈnaɪ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "phủ nhận, từ chối",
+    "example": "He denied making a mistake.",
+    "collocations": [
+      "deny an accusation",
+      "deny access"
+    ],
+    "family": [
+      "n. denial"
+    ],
+    "emoji": "🙅"
+  },
+  {
+    "word": "derive",
+    "pattern": "derive from + N",
+    "ipa_us": "/dɪˈraɪv/",
+    "ipa_uk": "/dɪˈraɪv/",
+    "ipa_source": "oxford",
+    "meaning_vi": "bắt nguồn từ, thu được từ",
+    "example": "Many medical words derive from Latin.",
+    "collocations": [
+      "derive pleasure from",
+      "derived from"
+    ],
+    "family": [
+      "n. derivation",
+      "n. derivative"
+    ],
+    "emoji": "🏺"
+  },
+  {
+    "word": "detect",
+    "pattern": "detect + N",
+    "ipa_us": "/dɪˈtekt/",
+    "ipa_uk": "/dɪˈtekt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "phát hiện",
+    "example": "The test can detect cancer at an early stage.",
+    "collocations": [
+      "detect a change",
+      "detect early"
+    ],
+    "family": [
+      "n. detection",
+      "n. detector",
+      "adj. detectable"
+    ],
+    "emoji": "🕵️"
+  },
+  {
+    "word": "determine",
+    "pattern": "determine + N / wh- S + V",
+    "ipa_us": "/dɪˈtɜːrmɪn/",
+    "ipa_uk": "/dɪˈtɜːmɪn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "xác định, quyết định",
+    "example": "We need to determine the cause of the pain.",
+    "collocations": [
+      "determine the cause",
+      "determine whether"
+    ],
+    "family": [
+      "n. determination",
+      "adj. determined"
+    ],
+    "emoji": "🧭"
+  },
+  {
+    "word": "devote",
+    "pattern": "devote sth to + N / V-ing",
+    "ipa_us": "/dɪˈvoʊt/",
+    "ipa_uk": "/dɪˈvəʊt/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "dành (thời gian, công sức) cho",
+    "example": "He devotes two hours a day to studying.",
+    "collocations": [
+      "devote time to",
+      "devote energy to"
+    ],
+    "family": [
+      "n. devotion",
+      "adj. devoted"
+    ],
+    "emoji": "❤️"
+  },
+  {
+    "word": "differ",
+    "pattern": "differ from + N / in + N",
+    "ipa_us": "/ˈdɪfər/",
+    "ipa_uk": "/ˈdɪfə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "khác với",
+    "example": "The two scans differ in quality.",
+    "collocations": [
+      "differ widely",
+      "differ from"
+    ],
+    "family": [
+      "n. difference",
+      "adj. different"
+    ],
+    "emoji": "🍏"
+  },
+  {
+    "word": "dominate",
+    "pattern": "dominate + N",
+    "ipa_us": "/ˈdɑːmɪneɪt/",
+    "ipa_uk": "/ˈdɒmɪneɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "chi phối, thống trị",
+    "example": "One topic dominated the whole meeting.",
+    "collocations": [
+      "dominate the market",
+      "dominate a conversation"
+    ],
+    "family": [
+      "n. domination",
+      "adj. dominant"
+    ],
+    "emoji": "👑"
+  },
+  {
+    "word": "eliminate",
+    "pattern": "eliminate + N",
+    "ipa_us": "/ɪˈlɪmɪneɪt/",
+    "ipa_uk": "/ɪˈlɪmɪneɪt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "loại bỏ",
+    "example": "We can't eliminate the risk completely.",
+    "collocations": [
+      "eliminate errors",
+      "eliminate waste"
+    ],
+    "family": [
+      "n. elimination"
+    ],
+    "emoji": "🗑️"
+  },
+  {
+    "word": "emerge",
+    "pattern": "emerge from + N",
+    "ipa_us": "/iˈmɜːrdʒ/",
+    "ipa_uk": "/iˈmɜːdʒ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "xuất hiện, nổi lên",
+    "example": "New evidence has emerged from the study.",
+    "collocations": [
+      "emerge from",
+      "emerge as a leader"
+    ],
+    "family": [
+      "n. emergence",
+      "adj. emerging"
+    ],
+    "emoji": "🐣"
+  },
+  {
+    "word": "emphasize",
+    "pattern": "emphasize + N / that S + V",
+    "ipa_us": "/ˈemfəsaɪz/",
+    "ipa_uk": "/ˈemfəsaɪz/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nhấn mạnh",
+    "example": "The doctor emphasized the importance of sleep.",
+    "collocations": [
+      "emphasize the need for",
+      "strongly emphasize"
+    ],
+    "family": [
+      "n. emphasis",
+      "adj. emphatic"
+    ],
+    "emoji": "❗"
+  },
+  {
+    "word": "encounter",
+    "pattern": "encounter + N",
+    "ipa_us": "/ɪnˈkaʊntər/",
+    "ipa_uk": "/ɪnˈkaʊntə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "gặp phải, bắt gặp",
+    "example": "We encountered several problems on the way.",
+    "collocations": [
+      "encounter difficulties",
+      "encounter resistance"
+    ],
+    "family": [
+      "n. encounter"
+    ],
+    "emoji": "🐻"
+  },
+  {
+    "word": "enhance",
+    "pattern": "enhance + N",
+    "ipa_us": "/ɪnˈhæns/",
+    "ipa_uk": "/ɪnˈhɑːns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nâng cao, tăng cường",
+    "example": "Contrast is used to enhance the image.",
+    "collocations": [
+      "enhance performance",
+      "enhance quality"
+    ],
+    "family": [
+      "n. enhancement"
+    ],
+    "emoji": "✨"
+  },
+  {
+    "word": "ensure",
+    "pattern": "ensure + N / that S + V",
+    "ipa_us": "/ɪnˈʃʊr/",
+    "ipa_uk": "/ɪnˈʃʊə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đảm bảo",
+    "example": "Please ensure that all doors are locked.",
+    "collocations": [
+      "ensure safety",
+      "ensure quality"
+    ],
+    "emoji": "🔒"
+  },
+  {
+    "word": "estimate",
+    "pattern": "estimate sth at + N",
+    "ipa_us": "/ˈestɪmeɪt/",
+    "ipa_uk": "/ˈestɪmeɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "ước tính",
+    "example": "The cost is estimated at two million dollars.",
+    "collocations": [
+      "estimate the size",
+      "estimate the cost"
+    ],
+    "family": [
+      "n. estimate",
+      "n. estimation"
+    ],
+    "emoji": "🧮"
+  },
+  {
+    "word": "evaluate",
+    "pattern": "evaluate + N",
+    "ipa_us": "/ɪˈvæljueɪt/",
+    "ipa_uk": "/ɪˈvæljueɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đánh giá",
+    "example": "We need to evaluate the results carefully.",
+    "collocations": [
+      "evaluate the evidence",
+      "evaluate performance"
+    ],
+    "family": [
+      "n. evaluation"
+    ],
+    "emoji": "📊"
+  },
+  {
+    "word": "exceed",
+    "pattern": "exceed + N",
+    "ipa_us": "/ɪkˈsiːd/",
+    "ipa_uk": "/ɪkˈsiːd/",
+    "ipa_source": "oxford",
+    "meaning_vi": "vượt quá",
+    "example": "The total cost must not exceed the budget.",
+    "collocations": [
+      "exceed the limit",
+      "exceed expectations"
+    ],
+    "family": [
+      "n. excess",
+      "adj. excessive"
+    ],
+    "emoji": "🏎️"
+  },
+  {
+    "word": "expand",
+    "pattern": "expand into + N",
+    "ipa_us": "/ɪkˈspænd/",
+    "ipa_uk": "/ɪkˈspænd/",
+    "ipa_source": "oxford",
+    "meaning_vi": "mở rộng, giãn nở",
+    "example": "The company plans to expand into Asia.",
+    "collocations": [
+      "expand rapidly",
+      "expand a business"
+    ],
+    "family": [
+      "n. expansion"
+    ],
+    "emoji": "🎈"
+  },
+  {
+    "word": "expose",
+    "pattern": "expose sb to + N",
+    "ipa_us": "/ɪkˈspoʊz/",
+    "ipa_uk": "/ɪkˈspəʊz/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "để tiếp xúc với; phơi bày",
+    "example": "Staff should not be exposed to unnecessary radiation.",
+    "collocations": [
+      "expose to risk",
+      "exposed to radiation"
+    ],
+    "family": [
+      "n. exposure"
+    ],
+    "emoji": "☀️"
+  },
+  {
+    "word": "extend",
+    "pattern": "extend + N / to + N",
+    "ipa_us": "/ɪkˈstend/",
+    "ipa_uk": "/ɪkˈstend/",
+    "ipa_source": "oxford",
+    "meaning_vi": "kéo dài, mở rộng",
+    "example": "They extended the deadline by one week.",
+    "collocations": [
+      "extend a visa",
+      "extend beyond"
+    ],
+    "family": [
+      "n. extension",
+      "n. extent",
+      "adj. extensive"
+    ],
+    "emoji": "📏"
+  },
+  {
+    "word": "illustrate",
+    "pattern": "illustrate + N",
+    "ipa_us": "/ˈɪləstreɪt/",
+    "ipa_uk": "/ˈɪləstreɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "minh họa",
+    "example": "This case illustrates the problem very well.",
+    "collocations": [
+      "illustrate a point",
+      "clearly illustrate"
+    ],
+    "family": [
+      "n. illustration"
+    ],
+    "emoji": "🖼️"
+  },
+  {
+    "word": "imply",
+    "pattern": "imply that S + V",
+    "ipa_us": "/ɪmˈplaɪ/",
+    "ipa_uk": "/ɪmˈplaɪ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "ngụ ý, hàm ý",
+    "example": "His tone implied that he was not happy.",
+    "collocations": [
+      "strongly imply",
+      "as the name implies"
+    ],
+    "family": [
+      "n. implication",
+      "adj. implicit"
+    ],
+    "emoji": "🤫"
+  },
+  {
+    "word": "impose",
+    "pattern": "impose sth on + sb/sth",
+    "ipa_us": "/ɪmˈpoʊz/",
+    "ipa_uk": "/ɪmˈpəʊz/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "áp đặt",
+    "example": "The city imposed a limit on car use.",
+    "collocations": [
+      "impose a ban",
+      "impose restrictions"
+    ],
+    "family": [
+      "n. imposition"
+    ],
+    "emoji": "👮"
+  },
+  {
+    "word": "indicate",
+    "pattern": "indicate + N / that S + V",
+    "ipa_us": "/ˈɪndɪkeɪt/",
+    "ipa_uk": "/ˈɪndɪkeɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "cho thấy, chỉ ra",
+    "example": "The results indicate that the treatment works.",
+    "collocations": [
+      "indicate a problem",
+      "clearly indicate"
+    ],
+    "family": [
+      "n. indication",
+      "n. indicator",
+      "adj. indicative"
+    ],
+    "emoji": "☝️"
+  },
+  {
+    "word": "insist",
+    "pattern": "insist on + N / V-ing",
+    "ipa_us": "/ɪnˈsɪst/",
+    "ipa_uk": "/ɪnˈsɪst/",
+    "ipa_source": "oxford",
+    "meaning_vi": "khăng khăng, nhất quyết",
+    "example": "She insisted on paying for the meal.",
+    "collocations": [
+      "insist on doing",
+      "insist that"
+    ],
+    "family": [
+      "n. insistence",
+      "adj. insistent"
+    ],
+    "emoji": "😤"
+  },
+  {
+    "word": "interpret",
+    "pattern": "interpret sth as + N",
+    "ipa_us": "/ɪnˈtɜːrprət/",
+    "ipa_uk": "/ɪnˈtɜːprət/",
+    "ipa_source": "oxford",
+    "meaning_vi": "diễn giải, hiểu là",
+    "example": "It takes years to learn to interpret a scan.",
+    "collocations": [
+      "interpret the results",
+      "interpret data"
+    ],
+    "family": [
+      "n. interpretation",
+      "n. interpreter"
+    ],
+    "emoji": "📖"
+  },
+  {
+    "word": "investigate",
+    "pattern": "investigate + N",
+    "ipa_us": "/ɪnˈvestɪɡeɪt/",
+    "ipa_uk": "/ɪnˈvestɪɡeɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "điều tra, khảo sát",
+    "example": "Police are investigating the cause of the fire.",
+    "collocations": [
+      "investigate a claim",
+      "fully investigate"
+    ],
+    "family": [
+      "n. investigation",
+      "n. investigator"
+    ],
+    "emoji": "🔎"
+  },
+  {
+    "word": "justify",
+    "pattern": "justify + N / V-ing",
+    "ipa_us": "/ˈdʒʌstɪfaɪ/",
+    "ipa_uk": "/ˈdʒʌstɪfaɪ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "biện minh, chứng minh là đúng",
+    "example": "How can you justify spending so much money?",
+    "collocations": [
+      "justify a decision",
+      "justify the cost"
+    ],
+    "family": [
+      "n. justification",
+      "adj. justified"
+    ],
+    "emoji": "🧑‍⚖️"
+  },
+  {
+    "word": "maintain",
+    "pattern": "maintain + N",
+    "ipa_us": "/meɪnˈteɪn/",
+    "ipa_uk": "/meɪnˈteɪn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "duy trì, bảo dưỡng",
+    "example": "Regular exercise helps you maintain a healthy weight.",
+    "collocations": [
+      "maintain a balance",
+      "maintain contact"
+    ],
+    "family": [
+      "n. maintenance"
+    ],
+    "emoji": "🔧"
+  },
+  {
+    "word": "modify",
+    "pattern": "modify + N",
+    "ipa_us": "/ˈmɑːdɪfaɪ/",
+    "ipa_uk": "/ˈmɒdɪfaɪ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "chỉnh sửa, điều chỉnh",
+    "example": "We modified the plan after the first test.",
+    "collocations": [
+      "modify behaviour",
+      "slightly modify"
+    ],
+    "family": [
+      "n. modification"
+    ],
+    "emoji": "✏️"
+  },
+  {
+    "word": "monitor",
+    "pattern": "monitor + N",
+    "ipa_us": "/ˈmɑːnɪtər/",
+    "ipa_uk": "/ˈmɒnɪtə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "theo dõi",
+    "example": "Nurses monitored his heart rate all night.",
+    "collocations": [
+      "monitor progress",
+      "closely monitor"
+    ],
+    "family": [
+      "n. monitor"
+    ],
+    "emoji": "🖥️"
+  },
+  {
+    "word": "neglect",
+    "pattern": "neglect + N / to + V",
+    "ipa_us": "/nɪˈɡlekt/",
+    "ipa_uk": "/nɪˈɡlekt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "bỏ bê, sao nhãng",
+    "example": "Don't neglect your health when you are busy.",
+    "collocations": [
+      "neglect a duty",
+      "neglect to mention"
+    ],
+    "family": [
+      "n. neglect",
+      "n. negligence"
+    ],
+    "emoji": "🥀"
+  },
+  {
+    "word": "obtain",
+    "pattern": "obtain + N",
+    "ipa_us": "/əbˈteɪn/",
+    "ipa_uk": "/əbˈteɪn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "có được, thu được",
+    "example": "You must obtain written permission first.",
+    "collocations": [
+      "obtain information",
+      "obtain consent"
+    ],
+    "family": [
+      "adj. obtainable"
+    ],
+    "emoji": "🏅"
+  },
+  {
+    "word": "occupy",
+    "pattern": "be occupied with + N",
+    "ipa_us": "/ˈɑːkjupaɪ/",
+    "ipa_uk": "/ˈɒkjupaɪ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "chiếm giữ, chiếm (chỗ, thời gian)",
+    "example": "All the beds on the ward are occupied.",
+    "collocations": [
+      "occupy a position",
+      "occupy space"
+    ],
+    "family": [
+      "n. occupation",
+      "n. occupant"
+    ],
+    "emoji": "🪑"
+  },
+  {
+    "word": "overcome",
+    "pattern": "overcome + N",
+    "ipa_us": "/ˌoʊvərˈkʌm/",
+    "ipa_uk": "/ˌəʊvəˈkʌm/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "vượt qua",
+    "example": "He overcame his fear of speaking in public.",
+    "collocations": [
+      "overcome a problem",
+      "overcome fear"
+    ],
+    "emoji": "🧗"
+  },
+  {
+    "word": "participate",
+    "pattern": "participate in + N",
+    "ipa_us": "/pɑːrˈtɪsɪpeɪt/",
+    "ipa_uk": "/pɑːˈtɪsɪpeɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tham gia",
+    "example": "Over 200 patients participated in the trial.",
+    "collocations": [
+      "participate actively",
+      "participate in a study"
+    ],
+    "family": [
+      "n. participation",
+      "n. participant"
+    ],
+    "emoji": "🙋"
+  },
+  {
+    "word": "perceive",
+    "pattern": "perceive sth as + N/adj",
+    "ipa_us": "/pərˈsiːv/",
+    "ipa_uk": "/pəˈsiːv/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nhận thức, cảm nhận",
+    "example": "Many people perceive the job as stressful.",
+    "collocations": [
+      "perceive a difference",
+      "widely perceived"
+    ],
+    "family": [
+      "n. perception"
+    ],
+    "emoji": "👁️"
+  },
+  {
+    "word": "persuade",
+    "pattern": "persuade sb to + V",
+    "ipa_us": "/pərˈsweɪd/",
+    "ipa_uk": "/pəˈsweɪd/",
+    "ipa_source": "oxford",
+    "meaning_vi": "thuyết phục",
+    "example": "I persuaded him to stop smoking.",
+    "collocations": [
+      "persuade a friend",
+      "easily persuaded"
+    ],
+    "family": [
+      "n. persuasion",
+      "adj. persuasive"
+    ],
+    "emoji": "💬"
+  },
+  {
+    "word": "predict",
+    "pattern": "predict + N / that S + V",
+    "ipa_us": "/prɪˈdɪkt/",
+    "ipa_uk": "/prɪˈdɪkt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "dự đoán",
+    "example": "It is difficult to predict the outcome.",
+    "collocations": [
+      "predict the future",
+      "accurately predict"
+    ],
+    "family": [
+      "n. prediction",
+      "adj. predictable"
+    ],
+    "emoji": "🔮"
+  },
+  {
+    "word": "preserve",
+    "pattern": "preserve + N",
+    "ipa_us": "/prɪˈzɜːrv/",
+    "ipa_uk": "/prɪˈzɜːv/",
+    "ipa_source": "oxford",
+    "meaning_vi": "bảo tồn, giữ gìn",
+    "example": "We must preserve these old buildings.",
+    "collocations": [
+      "preserve food",
+      "preserve the environment"
+    ],
+    "family": [
+      "n. preservation",
+      "n. preservative"
+    ],
+    "emoji": "🫙"
+  },
+  {
+    "word": "prohibit",
+    "pattern": "prohibit sb from + V-ing",
+    "ipa_us": "/prəˈhɪbɪt/",
+    "ipa_uk": "/prəˈhɪbɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "cấm",
+    "example": "Smoking is prohibited in the hospital.",
+    "collocations": [
+      "strictly prohibited",
+      "prohibit the use of"
+    ],
+    "family": [
+      "n. prohibition"
+    ],
+    "emoji": "🚭"
+  },
+  {
+    "word": "promote",
+    "pattern": "promote + N",
+    "ipa_us": "/prəˈmoʊt/",
+    "ipa_uk": "/prəˈməʊt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "thúc đẩy; thăng chức",
+    "example": "The campaign promotes healthy eating.",
+    "collocations": [
+      "promote health",
+      "get promoted"
+    ],
+    "family": [
+      "n. promotion"
+    ],
+    "emoji": "📣"
+  },
+  {
+    "word": "propose",
+    "pattern": "propose + V-ing / that S + V",
+    "ipa_us": "/prəˈpoʊz/",
+    "ipa_uk": "/prəˈpəʊz/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "đề xuất",
+    "example": "They proposed changing the opening hours.",
+    "collocations": [
+      "propose a solution",
+      "propose a plan"
+    ],
+    "family": [
+      "n. proposal"
+    ],
+    "emoji": "💡"
+  },
+  {
+    "word": "pursue",
+    "pattern": "pursue + N",
+    "ipa_us": "/pərˈsuː/",
+    "ipa_uk": "/pəˈsjuː/",
+    "ipa_source": "oxford",
+    "meaning_vi": "theo đuổi",
+    "example": "She decided to pursue a career in medicine.",
+    "collocations": [
+      "pursue a career",
+      "pursue a goal"
+    ],
+    "family": [
+      "n. pursuit"
+    ],
+    "emoji": "🏃"
+  },
+  {
+    "word": "regulate",
+    "pattern": "regulate + N",
+    "ipa_us": "/ˈreɡjuleɪt/",
+    "ipa_uk": "/ˈreɡjuleɪt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "điều chỉnh, quản lý",
+    "example": "Hormones regulate many body functions.",
+    "collocations": [
+      "regulate temperature",
+      "strictly regulated"
+    ],
+    "family": [
+      "n. regulation",
+      "n. regulator"
+    ],
+    "emoji": "🌡️"
+  },
+  {
+    "word": "restore",
+    "pattern": "restore + N",
+    "ipa_us": "/rɪˈstɔːr/",
+    "ipa_uk": "/rɪˈstɔː(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "khôi phục",
+    "example": "Surgery restored his sight.",
+    "collocations": [
+      "restore order",
+      "restore confidence"
+    ],
+    "family": [
+      "n. restoration"
+    ],
+    "emoji": "🏛️"
+  },
+  {
+    "word": "restrict",
+    "pattern": "restrict sth to + N",
+    "ipa_us": "/rɪˈstrɪkt/",
+    "ipa_uk": "/rɪˈstrɪkt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hạn chế",
+    "example": "Access is restricted to hospital staff.",
+    "collocations": [
+      "restrict access",
+      "restrict movement"
+    ],
+    "family": [
+      "n. restriction",
+      "adj. restrictive"
+    ],
+    "emoji": "⛔"
+  },
+  {
+    "word": "reveal",
+    "pattern": "reveal + N / that S + V",
+    "ipa_us": "/rɪˈviːl/",
+    "ipa_uk": "/rɪˈviːl/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tiết lộ, cho thấy",
+    "example": "The X-ray revealed a crack in the bone.",
+    "collocations": [
+      "reveal a secret",
+      "reveal the truth"
+    ],
+    "family": [
+      "n. revelation",
+      "adj. revealing"
+    ],
+    "emoji": "🎭"
+  },
+  {
+    "word": "stimulate",
+    "pattern": "stimulate + N",
+    "ipa_us": "/ˈstɪmjuleɪt/",
+    "ipa_uk": "/ˈstɪmjuleɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "kích thích, thúc đẩy",
+    "example": "The light stimulates plant growth.",
+    "collocations": [
+      "stimulate growth",
+      "stimulate interest"
+    ],
+    "family": [
+      "n. stimulation",
+      "n. stimulus"
+    ],
+    "emoji": "⚡"
+  },
+  {
+    "word": "substitute",
+    "pattern": "substitute A for B",
+    "ipa_us": "/ˈsʌbstɪtuːt/",
+    "ipa_uk": "/ˈsʌbstɪtjuːt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "thay thế",
+    "example": "You can substitute oil for butter.",
+    "collocations": [
+      "substitute for",
+      "substitute a player"
+    ],
+    "family": [
+      "n. substitute",
+      "n. substitution"
+    ],
+    "emoji": "🔁"
+  },
+  {
+    "word": "transform",
+    "pattern": "transform sth into + N",
+    "ipa_us": "/trænsˈfɔːrm/",
+    "ipa_uk": "/trænsˈfɔːm/",
+    "ipa_source": "oxford",
+    "meaning_vi": "biến đổi hoàn toàn",
+    "example": "The internet has transformed the way we work.",
+    "collocations": [
+      "transform society",
+      "completely transform"
+    ],
+    "family": [
+      "n. transformation"
+    ],
+    "emoji": "🦋"
   }
 ]

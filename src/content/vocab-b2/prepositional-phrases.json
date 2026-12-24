@@ -94,5 +94,265 @@
       "at risk of infection"
     ],
     "emoji": "⚠️"
+  },
+  {
+    "word": "according to",
+    "pattern": "according to + N",
+    "ipa_us": "/əˈkɔːrdɪŋ tə/",
+    "ipa_uk": "/əˈkɔːdɪŋ tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "theo (nguồn tin, quy định)",
+    "example": "According to the report, sales have increased.",
+    "collocations": [
+      "according to a study",
+      "according to plan"
+    ],
+    "emoji": "📄"
+  },
+  {
+    "word": "ahead of",
+    "pattern": "ahead of + N",
+    "ipa_us": "/əˈhed əv/",
+    "ipa_uk": "/əˈhed əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trước, sớm hơn",
+    "example": "The team finished the work ahead of time.",
+    "collocations": [
+      "ahead of schedule",
+      "ahead of the others"
+    ],
+    "emoji": "⏰"
+  },
+  {
+    "word": "apart from",
+    "pattern": "apart from + N / V-ing",
+    "ipa_us": "/əˈpɑːrt frəm/",
+    "ipa_uk": "/əˈpɑːt frəm/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ngoài ra, ngoại trừ",
+    "example": "Apart from a small cut, he was not hurt.",
+    "collocations": [
+      "apart from this",
+      "quite apart from"
+    ],
+    "emoji": "🩹"
+  },
+  {
+    "word": "as opposed to",
+    "pattern": "as opposed to + N / V-ing",
+    "ipa_us": "/əz əˈpoʊzd tə/",
+    "ipa_uk": "/əz əˈpəʊzd tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trái với, chứ không phải",
+    "example": "We need action, as opposed to words.",
+    "collocations": [
+      "as opposed to doing"
+    ],
+    "emoji": "↔️"
+  },
+  {
+    "word": "as well as",
+    "pattern": "as well as + N / V-ing",
+    "ipa_us": "/əz ˈwel əz/",
+    "ipa_uk": "/əz ˈwel əz/",
+    "ipa_source": "unverified",
+    "meaning_vi": "cũng như",
+    "example": "She speaks French as well as English.",
+    "collocations": [
+      "as well as doing"
+    ],
+    "emoji": "🤝"
+  },
+  {
+    "word": "at the expense of",
+    "pattern": "at the expense of + N",
+    "ipa_us": "/ət ði ɪkˈspens əv/",
+    "ipa_uk": "/ət ði ɪkˈspens əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "đánh đổi bằng, gây hại cho",
+    "example": "He worked hard at the expense of his health.",
+    "collocations": [
+      "at the expense of quality"
+    ],
+    "emoji": "💸"
+  },
+  {
+    "word": "because of",
+    "pattern": "because of + N",
+    "ipa_us": "/bɪˈkɔːz əv/",
+    "ipa_uk": "/bɪˈkɒz əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "bởi vì",
+    "example": "The flight was late because of the snow.",
+    "collocations": [
+      "because of this",
+      "simply because of"
+    ],
+    "emoji": "❄️"
+  },
+  {
+    "word": "by means of",
+    "pattern": "by means of + N",
+    "ipa_us": "/baɪ ˈmiːnz əv/",
+    "ipa_uk": "/baɪ ˈmiːnz əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "bằng cách, nhờ vào",
+    "example": "The stone was removed by means of surgery.",
+    "collocations": [
+      "by means of a test"
+    ],
+    "emoji": "🛠️"
+  },
+  {
+    "word": "due to",
+    "pattern": "due to + N / V-ing",
+    "ipa_us": "/ˈduː tə/",
+    "ipa_uk": "/ˈdjuː tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "do, bởi vì",
+    "example": "The delay was due to a technical problem.",
+    "collocations": [
+      "due to illness",
+      "largely due to"
+    ],
+    "emoji": "🔌"
+  },
+  {
+    "word": "in charge of",
+    "pattern": "in charge of + N / V-ing",
+    "ipa_us": "/ɪn ˈtʃɑːrdʒ əv/",
+    "ipa_uk": "/ɪn ˈtʃɑːdʒ əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "phụ trách",
+    "example": "Who is in charge of the night shift?",
+    "collocations": [
+      "put sb in charge of",
+      "be in charge of"
+    ],
+    "emoji": "🧑‍✈️"
+  },
+  {
+    "word": "in favour of",
+    "pattern": "in favour of + N / V-ing",
+    "ipa_us": "/ɪn ˈfeɪvər əv/",
+    "ipa_uk": "/ɪn ˈfeɪvər əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ủng hộ, tán thành",
+    "example": "Most people were in favour of the change.",
+    "collocations": [
+      "vote in favour of",
+      "strongly in favour of"
+    ],
+    "emoji": "🗳️"
+  },
+  {
+    "word": "in line with",
+    "pattern": "in line with + N",
+    "ipa_us": "/ɪn ˈlaɪn wɪð/",
+    "ipa_uk": "/ɪn ˈlaɪn wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "phù hợp với, theo đúng",
+    "example": "The findings are in line with earlier studies.",
+    "collocations": [
+      "in line with expectations",
+      "in line with policy"
+    ],
+    "emoji": "📏"
+  },
+  {
+    "word": "in response to",
+    "pattern": "in response to + N",
+    "ipa_us": "/ɪn rɪˈspɑːns tə/",
+    "ipa_uk": "/ɪn rɪˈspɒns tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "để đáp lại",
+    "example": "The rules were changed in response to complaints.",
+    "collocations": [
+      "in response to demand",
+      "in response to treatment"
+    ],
+    "emoji": "💬"
+  },
+  {
+    "word": "in spite of",
+    "pattern": "in spite of + N / V-ing",
+    "ipa_us": "/ɪn ˈspaɪt əv/",
+    "ipa_uk": "/ɪn ˈspaɪt əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "mặc dù, bất chấp",
+    "example": "In spite of the pain, he finished the race.",
+    "collocations": [
+      "in spite of this",
+      "in spite of the fact that"
+    ],
+    "emoji": "🏅"
+  },
+  {
+    "word": "in the case of",
+    "pattern": "in the case of + N",
+    "ipa_us": "/ɪn ðə ˈkeɪs əv/",
+    "ipa_uk": "/ɪn ðə ˈkeɪs əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trong trường hợp của",
+    "example": "In the case of children, the dose is lower.",
+    "collocations": [
+      "in the case of emergency"
+    ],
+    "emoji": "🧒"
+  },
+  {
+    "word": "instead of",
+    "pattern": "instead of + N / V-ing",
+    "ipa_us": "/ɪnˈsted əv/",
+    "ipa_uk": "/ɪnˈsted əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "thay vì",
+    "example": "I drink tea instead of coffee.",
+    "collocations": [
+      "instead of going",
+      "instead of that"
+    ],
+    "emoji": "🍵"
+  },
+  {
+    "word": "on account of",
+    "pattern": "on account of + N",
+    "ipa_us": "/ɑːn əˈkaʊnt əv/",
+    "ipa_uk": "/ɒn əˈkaʊnt əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "vì, do",
+    "example": "He stopped playing on account of a knee injury.",
+    "collocations": [
+      "on account of the weather"
+    ],
+    "emoji": "🦵"
+  },
+  {
+    "word": "on top of",
+    "pattern": "on top of + N",
+    "ipa_us": "/ɑːn ˈtɑːp əv/",
+    "ipa_uk": "/ɒn ˈtɒp əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ngoài ra, thêm vào; ở trên",
+    "example": "On top of his job, he studies at night.",
+    "collocations": [
+      "on top of that",
+      "stay on top of"
+    ],
+    "emoji": "🌛"
+  },
+  {
+    "word": "under pressure",
+    "pattern": "under pressure (from sb / to + V)",
+    "ipa_us": "/ˌʌndər ˈpreʃər/",
+    "ipa_uk": "/ˌʌndə ˈpreʃə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "chịu áp lực",
+    "example": "She works well under pressure.",
+    "collocations": [
+      "put sb under pressure",
+      "come under pressure"
+    ],
+    "emoji": "🌋"
   }
 ]

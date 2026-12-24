@@ -96,5 +96,481 @@
       "cut down on smoking"
     ],
     "emoji": "🧂"
+  },
+  {
+    "word": "back up",
+    "pattern": "back sth up / back up + N",
+    "ipa_us": "/ˌbæk ˈʌp/",
+    "ipa_uk": "/ˌbæk ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ủng hộ, chứng minh; sao lưu",
+    "example": "You need evidence to back up your opinion.",
+    "collocations": [
+      "back up a claim",
+      "back up your files"
+    ],
+    "emoji": "💾"
+  },
+  {
+    "word": "break down",
+    "pattern": "break down / break sth down",
+    "ipa_us": "/ˌbreɪk ˈdaʊn/",
+    "ipa_uk": "/ˌbreɪk ˈdaʊn/",
+    "ipa_source": "unverified",
+    "meaning_vi": "hỏng; chia nhỏ",
+    "example": "My car broke down on the way to work.",
+    "collocations": [
+      "break down a task",
+      "negotiations break down"
+    ],
+    "emoji": "🚗"
+  },
+  {
+    "word": "bring about",
+    "pattern": "bring about + N",
+    "ipa_us": "/ˌbrɪŋ əˈbaʊt/",
+    "ipa_uk": "/ˌbrɪŋ əˈbaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "gây ra, mang lại",
+    "example": "The new law brought about many changes.",
+    "collocations": [
+      "bring about change",
+      "bring about a result"
+    ],
+    "emoji": "🌪️"
+  },
+  {
+    "word": "bring up",
+    "pattern": "bring sth up / bring up + N",
+    "ipa_us": "/ˌbrɪŋ ˈʌp/",
+    "ipa_uk": "/ˌbrɪŋ ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "nêu ra (vấn đề); nuôi dạy",
+    "example": "She brought up an important question at the meeting.",
+    "collocations": [
+      "bring up a topic",
+      "bring up children"
+    ],
+    "emoji": "🙋"
+  },
+  {
+    "word": "call off",
+    "pattern": "call sth off / call off + N",
+    "ipa_us": "/ˌkɔːl ˈɔːf/",
+    "ipa_uk": "/ˌkɔːl ˈɒf/",
+    "ipa_source": "unverified",
+    "meaning_vi": "hủy bỏ",
+    "example": "They called off the match because of rain.",
+    "collocations": [
+      "call off a meeting",
+      "call off a search"
+    ],
+    "emoji": "📵"
+  },
+  {
+    "word": "catch up with",
+    "pattern": "catch up with + sb/sth",
+    "ipa_us": "/ˌkætʃ ˈʌp wɪð/",
+    "ipa_uk": "/ˌkætʃ ˈʌp wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "đuổi kịp",
+    "example": "I missed a week, so I have to catch up with the class.",
+    "collocations": [
+      "catch up with friends",
+      "catch up with work"
+    ],
+    "emoji": "🏃"
+  },
+  {
+    "word": "come across",
+    "pattern": "come across + N",
+    "ipa_us": "/ˌkʌm əˈkrɔːs/",
+    "ipa_uk": "/ˌkʌm əˈkrɒs/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tình cờ gặp, bắt gặp",
+    "example": "I came across an interesting article yesterday.",
+    "collocations": [
+      "come across a word",
+      "come across a problem"
+    ],
+    "emoji": "📰"
+  },
+  {
+    "word": "cope with",
+    "pattern": "cope with + N",
+    "ipa_us": "/ˈkoʊp wɪð/",
+    "ipa_uk": "/ˈkəʊp wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "đương đầu, xoay xở với",
+    "example": "How do you cope with stress at work?",
+    "collocations": [
+      "cope with pressure",
+      "cope with change"
+    ],
+    "emoji": "🧘"
+  },
+  {
+    "word": "deal with",
+    "pattern": "deal with + N",
+    "ipa_us": "/ˈdiːl wɪð/",
+    "ipa_uk": "/ˈdiːl wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "giải quyết, xử lý",
+    "example": "Nurses deal with emergencies every day.",
+    "collocations": [
+      "deal with a problem",
+      "deal with patients"
+    ],
+    "emoji": "🧰"
+  },
+  {
+    "word": "end up",
+    "pattern": "end up + V-ing / in + N",
+    "ipa_us": "/ˌend ˈʌp/",
+    "ipa_uk": "/ˌend ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "rốt cuộc, kết cục",
+    "example": "We missed the train and ended up taking a taxi.",
+    "collocations": [
+      "end up in hospital",
+      "end up doing"
+    ],
+    "emoji": "🚕"
+  },
+  {
+    "word": "figure out",
+    "pattern": "figure sth out / figure out wh-",
+    "ipa_us": "/ˌfɪɡjər ˈaʊt/",
+    "ipa_uk": "/ˌfɪɡər ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tìm ra, hiểu ra",
+    "example": "I can't figure out how to use this machine.",
+    "collocations": [
+      "figure out a problem",
+      "figure out why"
+    ],
+    "emoji": "🧩"
+  },
+  {
+    "word": "fill in",
+    "pattern": "fill sth in / fill in + N",
+    "ipa_us": "/ˌfɪl ˈɪn/",
+    "ipa_uk": "/ˌfɪl ˈɪn/",
+    "ipa_source": "unverified",
+    "meaning_vi": "điền vào",
+    "example": "Please fill in this form before the scan.",
+    "collocations": [
+      "fill in a form",
+      "fill in the gaps"
+    ],
+    "emoji": "📝"
+  },
+  {
+    "word": "find out",
+    "pattern": "find out + N / wh- S + V",
+    "ipa_us": "/ˌfaɪnd ˈaʊt/",
+    "ipa_uk": "/ˌfaɪnd ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tìm ra, biết được",
+    "example": "We need to find out what caused the pain.",
+    "collocations": [
+      "find out the truth",
+      "find out more"
+    ],
+    "emoji": "🔎"
+  },
+  {
+    "word": "get over",
+    "pattern": "get over + N",
+    "ipa_us": "/ˌɡet ˈoʊvər/",
+    "ipa_uk": "/ˌɡet ˈəʊvə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "vượt qua, khỏi (bệnh)",
+    "example": "It took me two weeks to get over the flu.",
+    "collocations": [
+      "get over an illness",
+      "get over a shock"
+    ],
+    "emoji": "🤒"
+  },
+  {
+    "word": "give up",
+    "pattern": "give up + N / V-ing",
+    "ipa_us": "/ˌɡɪv ˈʌp/",
+    "ipa_uk": "/ˌɡɪv ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "từ bỏ",
+    "example": "My father gave up smoking ten years ago.",
+    "collocations": [
+      "give up hope",
+      "give up a job"
+    ],
+    "emoji": "🚬"
+  },
+  {
+    "word": "go through",
+    "pattern": "go through + N",
+    "ipa_us": "/ˌɡoʊ ˈθruː/",
+    "ipa_uk": "/ˌɡəʊ ˈθruː/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trải qua; xem kỹ",
+    "example": "She is going through a difficult time.",
+    "collocations": [
+      "go through a process",
+      "go through the details"
+    ],
+    "emoji": "🚇"
+  },
+  {
+    "word": "hand in",
+    "pattern": "hand sth in / hand in + N",
+    "ipa_us": "/ˌhænd ˈɪn/",
+    "ipa_uk": "/ˌhænd ˈɪn/",
+    "ipa_source": "unverified",
+    "meaning_vi": "nộp",
+    "example": "You must hand in your report by Friday.",
+    "collocations": [
+      "hand in homework",
+      "hand in your notice"
+    ],
+    "emoji": "📤"
+  },
+  {
+    "word": "keep up with",
+    "pattern": "keep up with + N",
+    "ipa_us": "/ˌkiːp ˈʌp wɪð/",
+    "ipa_uk": "/ˌkiːp ˈʌp wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "theo kịp",
+    "example": "It's hard to keep up with new research.",
+    "collocations": [
+      "keep up with the news",
+      "keep up with demand"
+    ],
+    "emoji": "📰"
+  },
+  {
+    "word": "lead to",
+    "pattern": "lead to + N / V-ing",
+    "ipa_us": "/ˈliːd tə/",
+    "ipa_uk": "/ˈliːd tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "dẫn đến",
+    "example": "Smoking can lead to lung cancer.",
+    "collocations": [
+      "lead to problems",
+      "lead to a conclusion"
+    ],
+    "emoji": "➡️"
+  },
+  {
+    "word": "leave out",
+    "pattern": "leave sth out / leave out + N",
+    "ipa_us": "/ˌliːv ˈaʊt/",
+    "ipa_uk": "/ˌliːv ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "bỏ sót, bỏ ra",
+    "example": "You left out an important detail in the report.",
+    "collocations": [
+      "leave out a word",
+      "feel left out"
+    ],
+    "emoji": "🙈"
+  },
+  {
+    "word": "look after",
+    "pattern": "look after + sb/sth",
+    "ipa_us": "/ˌlʊk ˈæftər/",
+    "ipa_uk": "/ˌlʊk ˈɑːftə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "chăm sóc",
+    "example": "Who looks after your children when you work?",
+    "collocations": [
+      "look after a patient",
+      "look after yourself"
+    ],
+    "emoji": "👶"
+  },
+  {
+    "word": "look for",
+    "pattern": "look for + N",
+    "ipa_us": "/ˈlʊk fər/",
+    "ipa_uk": "/ˈlʊk fə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tìm kiếm",
+    "example": "I am looking for my glasses.",
+    "collocations": [
+      "look for a job",
+      "look for signs of"
+    ],
+    "emoji": "👓"
+  },
+  {
+    "word": "look forward to",
+    "pattern": "look forward to + N / V-ing",
+    "ipa_us": "/ˌlʊk ˈfɔːrwərd tə/",
+    "ipa_uk": "/ˌlʊk ˈfɔːwəd tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "mong chờ",
+    "example": "I look forward to hearing from you.",
+    "collocations": [
+      "look forward to seeing",
+      "look forward to the weekend"
+    ],
+    "emoji": "🤗"
+  },
+  {
+    "word": "look into",
+    "pattern": "look into + N",
+    "ipa_us": "/ˌlʊk ˈɪntə/",
+    "ipa_uk": "/ˌlʊk ˈɪntə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "xem xét, điều tra",
+    "example": "We will look into the problem right away.",
+    "collocations": [
+      "look into a matter",
+      "look into a complaint"
+    ],
+    "emoji": "🔬"
+  },
+  {
+    "word": "make up",
+    "pattern": "make sth up / make up + N",
+    "ipa_us": "/ˌmeɪk ˈʌp/",
+    "ipa_uk": "/ˌmeɪk ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "bịa ra; chiếm, tạo thành",
+    "example": "Women make up 60 per cent of our staff.",
+    "collocations": [
+      "make up a story",
+      "make up your mind"
+    ],
+    "emoji": "🎭"
+  },
+  {
+    "word": "pick up",
+    "pattern": "pick sth up / pick up + N",
+    "ipa_us": "/ˌpɪk ˈʌp/",
+    "ipa_uk": "/ˌpɪk ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "nhặt, đón; học lỏm được",
+    "example": "I'll pick you up at the airport.",
+    "collocations": [
+      "pick up a language",
+      "pick up the phone"
+    ],
+    "emoji": "🧳"
+  },
+  {
+    "word": "run out of",
+    "pattern": "run out of + N",
+    "ipa_us": "/ˌrʌn ˈaʊt əv/",
+    "ipa_uk": "/ˌrʌn ˈaʊt əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "hết, cạn kiệt",
+    "example": "We have run out of clean gloves.",
+    "collocations": [
+      "run out of time",
+      "run out of money"
+    ],
+    "emoji": "🪫"
+  },
+  {
+    "word": "set up",
+    "pattern": "set sth up / set up + N",
+    "ipa_us": "/ˌset ˈʌp/",
+    "ipa_uk": "/ˌset ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "thiết lập, thành lập",
+    "example": "They set up a new clinic in the village.",
+    "collocations": [
+      "set up a business",
+      "set up a meeting"
+    ],
+    "emoji": "🏗️"
+  },
+  {
+    "word": "sort out",
+    "pattern": "sort sth out / sort out + N",
+    "ipa_us": "/ˌsɔːrt ˈaʊt/",
+    "ipa_uk": "/ˌsɔːt ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "giải quyết, sắp xếp",
+    "example": "I need to sort out my papers.",
+    "collocations": [
+      "sort out a problem",
+      "get sorted out"
+    ],
+    "emoji": "🗃️"
+  },
+  {
+    "word": "stand for",
+    "pattern": "stand for + N",
+    "ipa_us": "/ˈstænd fər/",
+    "ipa_uk": "/ˈstænd fə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "viết tắt của, tượng trưng cho",
+    "example": "What does MRI stand for?",
+    "collocations": [
+      "stand for a principle",
+      "stand for something"
+    ],
+    "emoji": "🔤"
+  },
+  {
+    "word": "take over",
+    "pattern": "take over from sb / take over + N",
+    "ipa_us": "/ˌteɪk ˈoʊvər/",
+    "ipa_uk": "/ˌteɪk ˈəʊvə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tiếp quản",
+    "example": "Dr Minh will take over from me at six.",
+    "collocations": [
+      "take over a company",
+      "take over a role"
+    ],
+    "emoji": "🔄"
+  },
+  {
+    "word": "take up",
+    "pattern": "take up + N / V-ing",
+    "ipa_us": "/ˌteɪk ˈʌp/",
+    "ipa_uk": "/ˌteɪk ˈʌp/",
+    "ipa_source": "unverified",
+    "meaning_vi": "bắt đầu (sở thích); chiếm chỗ",
+    "example": "He took up swimming after his operation.",
+    "collocations": [
+      "take up a hobby",
+      "take up space"
+    ],
+    "emoji": "🏊"
+  },
+  {
+    "word": "turn down",
+    "pattern": "turn sth down / turn down + N",
+    "ipa_us": "/ˌtɜːrn ˈdaʊn/",
+    "ipa_uk": "/ˌtɜːn ˈdaʊn/",
+    "ipa_source": "unverified",
+    "meaning_vi": "từ chối; vặn nhỏ",
+    "example": "She turned down the job because of the salary.",
+    "collocations": [
+      "turn down an offer",
+      "turn down the volume"
+    ],
+    "emoji": "👎"
+  },
+  {
+    "word": "turn out",
+    "pattern": "turn out + adj / to be / that",
+    "ipa_us": "/ˌtɜːrn ˈaʊt/",
+    "ipa_uk": "/ˌtɜːn ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "hóa ra là",
+    "example": "The lump turned out to be harmless.",
+    "collocations": [
+      "turn out well",
+      "turn out to be"
+    ],
+    "emoji": "🎲"
   }
 ]

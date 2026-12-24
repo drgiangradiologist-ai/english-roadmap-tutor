@@ -1,10 +1,12 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Accent } from "@/lib/curriculum/types";
-import { gradeCurrent, isFinished, isLocked, move, shuffleRest, startSession } from "@/lib/flashcards/session";
+import { gradeCurrent, isFinished, isLocked, move, shuffleRest, startSession, type SessionEntry } from "@/lib/flashcards/session";
 import { toDay, type CardGrade, type CardProgress, type ProgressMap } from "@/lib/flashcards/srs";
-import type { VocabCard } from "@/lib/flashcards/types";
+import { GROUP_CONFIG, type VocabCard } from "@/lib/flashcards/types";
 import { Flashcard } from "./Flashcard";
+import { Picture } from "./Picture";
+import { Scenery } from "./Scenery";
 import { useSpeech } from "./useSpeech";
 
 export interface StudySessionProps {
@@ -80,13 +82,16 @@ export function StudySession({ title, deck, progress, accent, onAccent, onGrade,
     const ids = [...new Set(session.entries.map((e) => e.id))];
     const relearned = ids.filter((id) => session.entries.some((e) => e.id === id && e.grade === "again")).length;
     return (
-      <div className="card mx-auto max-w-xl animate-pop space-y-3 text-center">
-        <p aria-hidden className="text-5xl">🎉</p>
-        <h1 className="text-2xl font-extrabold">Xong phiên học!</h1>
-        <p role="status" className="text-slate-700">
-          Bạn đã thuộc {ids.length} thẻ{relearned > 0 && `, trong đó ${relearned} thẻ phải ôn lại trong phiên`}. Lịch ôn kế tiếp đã được lưu.
-        </p>
-        <button className="btn-primary" onClick={onExit}>Về màn hình tổng quan</button>
+      <div data-tone="lilac">
+        <Scenery tone="lilac" />
+        <div className="toy-card mx-auto flex max-w-xl animate-pop flex-col items-center gap-3 p-6 text-center">
+          <Picture emoji="🏆" className="h-32 w-32" />
+          <h1 className="text-3xl font-extrabold">Giỏi lắm! Xong phiên học rồi</h1>
+          <p role="status" className="text-lg text-slate-700">
+            Bạn đã thuộc {ids.length} thẻ{relearned > 0 && `, trong đó ${relearned} thẻ phải ôn lại trong phiên`}. Lịch ôn kế tiếp đã được lưu.
+          </p>
+          <button className="toy-btn tone-fill" onClick={onExit}>Về màn hình tổng quan</button>
+        </div>
       </div>
     );
   }
@@ -94,36 +99,60 @@ export function StudySession({ title, deck, progress, accent, onAccent, onGrade,
 
   const keepFocus = (e: React.MouseEvent) => e.preventDefault();
   const total = session.entries.length;
+  const tone = GROUP_CONFIG[card.group].tone;
+  const prev = () => goTo(move(session, -1));
+  const next = () => goTo(move(session, 1));
+  const atEnd = session.index >= total - 1;
+  const side = "toy-btn hidden h-20 w-20 shrink-0 flex-col gap-0 bg-white px-0 text-sm text-slate-900 md:inline-flex";
   return (
-    <div ref={root} className="mx-auto max-w-xl scroll-mt-20 space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <button className="btn-ghost px-4 py-1.5 text-sm" aria-label="Về tổng quan" onClick={onExit}>←<span className="hidden sm:inline">Tổng quan</span></button>
-        <h1 className="truncate text-base font-bold">{title}</h1>
-        <button className="btn-ghost px-4 py-1.5 text-sm" onMouseDown={keepFocus} onClick={() => setSession((s) => shuffleRest(s))} aria-label="Xáo trộn các thẻ còn lại" title="Xáo trộn các thẻ còn lại">🔀<span className="hidden sm:inline">Xáo trộn</span></button>
+    <div ref={root} data-tone={tone} className="mx-auto max-w-4xl scroll-mt-20 space-y-4">
+      <Scenery tone={tone} />
+      <h1 className="sr-only">{title}</h1>
+      <div className="flex items-center gap-3">
+        <button className="toy-btn bg-white px-4 text-slate-900" aria-label="Về tổng quan" onClick={onExit}>←<span className="hidden sm:inline">Tổng quan</span></button>
+        <div className="min-w-0 flex-1">
+          <p className="text-center text-lg leading-tight font-extrabold tabular-nums">{session.index + 1} / {total}</p>
+          <ProgressDots entries={session.entries} index={session.index} />
+        </div>
+        <button className="toy-btn bg-white px-4 text-slate-900" onMouseDown={keepFocus} onClick={() => setSession((s) => shuffleRest(s))} aria-label="Xáo trộn các thẻ còn lại" title="Xáo trộn các thẻ còn lại">🔀<span className="hidden sm:inline">Xáo trộn</span></button>
       </div>
 
-      <div ref={stage} tabIndex={-1} aria-label={`Thẻ ${session.index + 1} trên ${total}`} role="group" className="rounded-3xl outline-none">
-        <Flashcard key={`${session.index}-${entry.id}`} card={card} flipped={flipped} onFlip={flip} accent={accent} onAccent={onAccent} onSpeak={speak} canSpeak={supported} />
+      <div className="flex items-center gap-5">
+        <button className={side} disabled={session.index === 0} onMouseDown={keepFocus} onClick={prev}><span aria-hidden className="text-2xl leading-none">‹</span>Trước</button>
+        <div ref={stage} tabIndex={-1} aria-label={`Thẻ ${session.index + 1} trên ${total}`} role="group" className="min-w-0 flex-1 rounded-4xl outline-none">
+          <Flashcard key={`${session.index}-${entry.id}`} card={card} flipped={flipped} onFlip={flip} accent={accent} onAccent={onAccent} onSpeak={speak} canSpeak={supported} />
+        </div>
+        <button className={side} disabled={atEnd} onMouseDown={keepFocus} onClick={next}><span aria-hidden className="text-2xl leading-none">›</span>Sau</button>
       </div>
 
-      {!supported && <p role="alert" className="text-center text-sm text-rose-700">Trình duyệt này không hỗ trợ đọc phát âm. Hãy thử Chrome, Edge hoặc Safari.</p>}
-      {missingVoice && <p className="text-center text-sm text-slate-600">Máy chưa cài giọng {accent === "AmE" ? "en-US" : "en-GB"}, nên giọng đọc có thể không đúng vùng bạn chọn.</p>}
+      {!supported && <p role="alert" className="rounded-2xl bg-white p-3 text-center text-sm text-rose-700">Trình duyệt này không hỗ trợ đọc phát âm. Hãy thử Chrome, Edge hoặc Safari.</p>}
+      {missingVoice && <p className="rounded-2xl bg-white p-3 text-center text-sm text-slate-700">Máy chưa cài giọng {accent === "AmE" ? "en-US" : "en-GB"}, nên giọng đọc có thể không đúng vùng bạn chọn.</p>}
 
       {/* On phones the two answers stay in reach above the tab bar, however tall the card is. */}
-      <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 grid grid-cols-2 gap-3 md:static">
-        <button disabled={locked} onMouseDown={keepFocus} onClick={() => grade("again")} className="btn min-h-13 whitespace-nowrap px-2 bg-amber-100 text-amber-950 shadow-md hover:brightness-95">↺ Cần ôn lại</button>
-        <button disabled={locked} onMouseDown={keepFocus} onClick={() => grade("known")} className="btn-primary min-h-13 whitespace-nowrap px-2">✓ Đã thuộc</button>
+      <div className="sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-10 mx-auto grid max-w-xl grid-cols-2 gap-3 md:static">
+        <button disabled={locked} aria-pressed={entry.grade === "again"} onMouseDown={keepFocus} onClick={() => grade("again")} className="toy-btn min-h-14 border-3 border-amber-600 bg-amber-100 px-2 text-lg whitespace-nowrap text-amber-950 aria-pressed:ring-4 aria-pressed:ring-amber-300"><span aria-hidden>↺</span>Cần ôn lại</button>
+        <button disabled={locked} aria-pressed={entry.grade === "known"} onMouseDown={keepFocus} onClick={() => grade("known")} className="toy-btn min-h-14 border-3 border-[#1c7a3c] bg-[#1c7a3c] px-2 text-lg whitespace-nowrap text-white aria-pressed:ring-4 aria-pressed:ring-emerald-300"><span aria-hidden>✓</span>Đã thuộc</button>
       </div>
-      <div className="flex items-center justify-between gap-2">
-        <button className="btn-ghost px-4 py-1.5 text-sm" disabled={session.index === 0} onMouseDown={keepFocus} onClick={() => goTo(move(session, -1))}>‹ Trước</button>
-        <span className="text-center">
-          <span className="block font-bold tabular-nums">{session.index + 1} / {total}</span>
-          {entry.grade && <span className="text-sm text-slate-600">Đã chọn: {entry.grade === "known" ? "Đã thuộc" : "Cần ôn lại"}</span>}
-        </span>
-        <button className="btn-ghost px-4 py-1.5 text-sm" disabled={session.index >= total - 1} onMouseDown={keepFocus} onClick={() => goTo(move(session, 1))}>Sau ›</button>
+      <div className="flex items-center justify-center gap-3">
+        <button className="toy-btn flex-1 bg-white px-3 text-slate-900 md:hidden" disabled={session.index === 0} onMouseDown={keepFocus} onClick={prev}>‹ Trước</button>
+        <button className="toy-btn tone-fill px-4 whitespace-nowrap" onMouseDown={keepFocus} onClick={flip}><span aria-hidden>↻</span>Lật thẻ</button>
+        <button className="toy-btn flex-1 bg-white px-3 text-slate-900 md:hidden" disabled={atEnd} onMouseDown={keepFocus} onClick={next}>Sau ›</button>
       </div>
-      <div className="h-2 rounded-full bg-brand-100"><div className="h-2 rounded-full bg-brand-500 transition-all duration-500" style={{ width: `${(session.entries.filter((e) => e.grade).length / total) * 100}%` }} /></div>
-      <p className="hidden text-center text-sm text-slate-600 md:block">Phím tắt: Space hoặc Enter lật thẻ · 1 hoặc ← cần ôn lại · 2 hoặc → đã thuộc · A nghe phát âm</p>
+      <p className="mx-auto hidden w-fit rounded-full bg-white/80 px-4 py-1 text-center text-sm text-slate-800 md:block">Phím tắt: Space hoặc Enter lật thẻ · 1 hoặc ← cần ôn lại · 2 hoặc → đã thuộc · A nghe phát âm</p>
+    </div>
+  );
+}
+
+const DOT = { known: "bg-[#1c7a3c] dark:bg-emerald-500", again: "bg-[#ffa726]", open: "bg-white" } as const;
+
+/** One segment per card; long decks use a plain bar, where segments would be too thin to see. */
+function ProgressDots({ entries, index }: { entries: SessionEntry[]; index: number }) {
+  if (entries.length > 20) {
+    return <div className="mt-1 h-3 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-[#1c7a3c] transition-all duration-500" style={{ width: `${(entries.filter((e) => e.grade).length / entries.length) * 100}%` }} /></div>;
+  }
+  return (
+    <div aria-hidden className="mt-1 flex gap-1">
+      {entries.map((e, i) => <i key={i} className={`h-3 flex-1 rounded-full transition-colors ${DOT[e.grade ?? "open"]} ${i === index ? "ring-3 ring-slate-900" : ""}`} />)}
     </div>
   );
 }

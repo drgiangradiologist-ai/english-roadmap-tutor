@@ -114,5 +114,1652 @@
       "adj. emphatic"
     ],
     "emoji": "📢"
+  },
+  {
+    "word": "access",
+    "pattern": "access to + N",
+    "ipa_us": "/ˈækses/",
+    "ipa_uk": "/ˈækses/",
+    "ipa_source": "oxford",
+    "meaning_vi": "quyền tiếp cận, lối vào",
+    "example": "Everyone should have access to clean water.",
+    "collocations": [
+      "gain access to",
+      "easy access"
+    ],
+    "family": [
+      "v. access",
+      "adj. accessible"
+    ],
+    "emoji": "🔑"
+  },
+  {
+    "word": "accuracy",
+    "pattern": "accuracy of + N",
+    "ipa_us": "/ˈækjərəsi/",
+    "ipa_uk": "/ˈækjərəsi/",
+    "ipa_source": "oxford",
+    "meaning_vi": "độ chính xác",
+    "example": "The accuracy of the test is very high.",
+    "collocations": [
+      "improve accuracy",
+      "diagnostic accuracy"
+    ],
+    "family": [
+      "adj. accurate",
+      "adv. accurately"
+    ],
+    "emoji": "🎯"
+  },
+  {
+    "word": "adjustment",
+    "pattern": "adjustment to + N",
+    "ipa_us": "/əˈdʒʌstmənt/",
+    "ipa_uk": "/əˈdʒʌstmənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự điều chỉnh",
+    "example": "We made a small adjustment to the schedule.",
+    "collocations": [
+      "make an adjustment",
+      "a minor adjustment"
+    ],
+    "family": [
+      "v. adjust",
+      "adj. adjustable"
+    ],
+    "emoji": "🎛️"
+  },
+  {
+    "word": "advance",
+    "pattern": "advance in + N",
+    "ipa_us": "/ədˈvæns/",
+    "ipa_uk": "/ədˈvɑːns/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự tiến bộ, bước tiến",
+    "example": "There have been major advances in cancer treatment.",
+    "collocations": [
+      "a major advance",
+      "technological advances"
+    ],
+    "family": [
+      "v. advance",
+      "adj. advanced"
+    ],
+    "emoji": "🚀"
+  },
+  {
+    "word": "agency",
+    "ipa_us": "/ˈeɪdʒənsi/",
+    "ipa_uk": "/ˈeɪdʒənsi/",
+    "ipa_source": "oxford",
+    "meaning_vi": "cơ quan, đại lý",
+    "example": "She works for a government agency.",
+    "collocations": [
+      "a travel agency",
+      "a news agency"
+    ],
+    "family": [
+      "n. agent"
+    ],
+    "emoji": "🏢"
+  },
+  {
+    "word": "ambition",
+    "pattern": "ambition to + V",
+    "ipa_us": "/æmˈbɪʃn/",
+    "ipa_uk": "/æmˈbɪʃn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tham vọng, hoài bão",
+    "example": "His ambition is to become a surgeon.",
+    "collocations": [
+      "achieve an ambition",
+      "a lifelong ambition"
+    ],
+    "family": [
+      "adj. ambitious"
+    ],
+    "emoji": "🏆"
+  },
+  {
+    "word": "analysis",
+    "pattern": "analysis of + N",
+    "ipa_us": "/əˈnæləsɪs/",
+    "ipa_uk": "/əˈnæləsɪs/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự phân tích",
+    "example": "A detailed analysis of the data is needed.",
+    "collocations": [
+      "data analysis",
+      "a detailed analysis"
+    ],
+    "family": [
+      "v. analyse",
+      "n. analyst",
+      "adj. analytical"
+    ],
+    "emoji": "📊"
+  },
+  {
+    "word": "anxiety",
+    "pattern": "anxiety about + N",
+    "ipa_us": "/æŋˈzaɪəti/",
+    "ipa_uk": "/æŋˈzaɪəti/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự lo âu",
+    "example": "Many patients feel anxiety about surgery.",
+    "collocations": [
+      "reduce anxiety",
+      "feel anxiety"
+    ],
+    "family": [
+      "adj. anxious",
+      "adv. anxiously"
+    ],
+    "emoji": "😰"
+  },
+  {
+    "word": "appointment",
+    "pattern": "appointment with + sb",
+    "ipa_us": "/əˈpɔɪntmənt/",
+    "ipa_uk": "/əˈpɔɪntmənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cuộc hẹn; sự bổ nhiệm",
+    "example": "I have an appointment with the dentist at ten.",
+    "collocations": [
+      "make an appointment",
+      "cancel an appointment"
+    ],
+    "family": [
+      "v. appoint"
+    ],
+    "emoji": "📅"
+  },
+  {
+    "word": "approach",
+    "pattern": "approach to + N",
+    "ipa_us": "/əˈproʊtʃ/",
+    "ipa_uk": "/əˈprəʊtʃ/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "cách tiếp cận",
+    "example": "We need a new approach to this problem.",
+    "collocations": [
+      "take an approach",
+      "a practical approach"
+    ],
+    "family": [
+      "v. approach",
+      "adj. approachable"
+    ],
+    "emoji": "🧭"
+  },
+  {
+    "word": "approval",
+    "pattern": "approval for + N",
+    "ipa_us": "/əˈpruːvl/",
+    "ipa_uk": "/əˈpruːvl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự chấp thuận",
+    "example": "The project needs approval from the board.",
+    "collocations": [
+      "give approval",
+      "seek approval"
+    ],
+    "family": [
+      "v. approve"
+    ],
+    "emoji": "👍"
+  },
+  {
+    "word": "aspect",
+    "pattern": "aspect of + N",
+    "ipa_us": "/ˈæspekt/",
+    "ipa_uk": "/ˈæspekt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "khía cạnh",
+    "example": "Cost is only one aspect of the problem.",
+    "collocations": [
+      "every aspect of",
+      "an important aspect"
+    ],
+    "emoji": "💎"
+  },
+  {
+    "word": "assumption",
+    "pattern": "assumption that S + V",
+    "ipa_us": "/əˈsʌmpʃn/",
+    "ipa_uk": "/əˈsʌmpʃn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "giả định",
+    "example": "The plan is based on the assumption that prices will fall.",
+    "collocations": [
+      "make an assumption",
+      "a false assumption"
+    ],
+    "family": [
+      "v. assume"
+    ],
+    "emoji": "💭"
+  },
+  {
+    "word": "awareness",
+    "pattern": "awareness of + N",
+    "ipa_us": "/əˈwernəs/",
+    "ipa_uk": "/əˈweənəs/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nhận thức",
+    "example": "The campaign raised awareness of heart disease.",
+    "collocations": [
+      "raise awareness",
+      "public awareness"
+    ],
+    "family": [
+      "adj. aware"
+    ],
+    "emoji": "🎗️"
+  },
+  {
+    "word": "barrier",
+    "pattern": "barrier to + N",
+    "ipa_us": "/ˈbæriər/",
+    "ipa_uk": "/ˈbæriə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "rào cản",
+    "example": "Language can be a barrier to good care.",
+    "collocations": [
+      "a language barrier",
+      "break down barriers"
+    ],
+    "emoji": "🚧"
+  },
+  {
+    "word": "benefit",
+    "pattern": "benefit of + N",
+    "ipa_us": "/ˈbenɪfɪt/",
+    "ipa_uk": "/ˈbenɪfɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "lợi ích",
+    "example": "The benefits of exercise are well known.",
+    "collocations": [
+      "a health benefit",
+      "gain benefit from"
+    ],
+    "family": [
+      "v. benefit",
+      "adj. beneficial"
+    ],
+    "emoji": "🍎"
+  },
+  {
+    "word": "burden",
+    "pattern": "burden on + sb/sth",
+    "ipa_us": "/ˈbɜːrdn/",
+    "ipa_uk": "/ˈbɜːdn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "gánh nặng",
+    "example": "Debt is a heavy burden on young families.",
+    "collocations": [
+      "a heavy burden",
+      "ease the burden"
+    ],
+    "family": [
+      "v. burden"
+    ],
+    "emoji": "🎒"
+  },
+  {
+    "word": "capacity",
+    "pattern": "capacity for / to + V",
+    "ipa_us": "/kəˈpæsəti/",
+    "ipa_uk": "/kəˈpæsəti/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sức chứa; năng lực",
+    "example": "The hall has a seating capacity of 300.",
+    "collocations": [
+      "at full capacity",
+      "lung capacity"
+    ],
+    "emoji": "🔋"
+  },
+  {
+    "word": "circumstance",
+    "pattern": "under … circumstances",
+    "ipa_us": "/ˈsɜːrkəmstæns/",
+    "ipa_uk": "/ˈsɜːkəmstəns/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hoàn cảnh, tình huống",
+    "example": "Under no circumstances should you open this door.",
+    "collocations": [
+      "under the circumstances",
+      "personal circumstances"
+    ],
+    "family": [
+      "adj. circumstantial"
+    ],
+    "emoji": "🌧️"
+  },
+  {
+    "word": "combination",
+    "pattern": "combination of A and B",
+    "ipa_us": "/ˌkɑːmbɪˈneɪʃn/",
+    "ipa_uk": "/ˌkɒmbɪˈneɪʃn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự kết hợp",
+    "example": "The pain is caused by a combination of factors.",
+    "collocations": [
+      "in combination with",
+      "a rare combination"
+    ],
+    "family": [
+      "v. combine"
+    ],
+    "emoji": "🧩"
+  },
+  {
+    "word": "commitment",
+    "pattern": "commitment to + N",
+    "ipa_us": "/kəˈmɪtmənt/",
+    "ipa_uk": "/kəˈmɪtmənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự cam kết, tận tâm",
+    "example": "Her commitment to her patients is impressive.",
+    "collocations": [
+      "make a commitment",
+      "a long-term commitment"
+    ],
+    "family": [
+      "v. commit",
+      "adj. committed"
+    ],
+    "emoji": "🤝"
+  },
+  {
+    "word": "complaint",
+    "pattern": "complaint about + N",
+    "ipa_us": "/kəmˈpleɪnt/",
+    "ipa_uk": "/kəmˈpleɪnt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "lời phàn nàn",
+    "example": "We received a complaint about the noise.",
+    "collocations": [
+      "make a complaint",
+      "a formal complaint"
+    ],
+    "family": [
+      "v. complain"
+    ],
+    "emoji": "😠"
+  },
+  {
+    "word": "complexity",
+    "pattern": "complexity of + N",
+    "ipa_us": "/kəmˈpleksəti/",
+    "ipa_uk": "/kəmˈpleksəti/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự phức tạp",
+    "example": "I was surprised by the complexity of the task.",
+    "collocations": [
+      "the complexity of",
+      "increasing complexity"
+    ],
+    "family": [
+      "adj. complex"
+    ],
+    "emoji": "🕸️"
+  },
+  {
+    "word": "component",
+    "pattern": "component of + N",
+    "ipa_us": "/kəmˈpoʊnənt/",
+    "ipa_uk": "/kəmˈpəʊnənt/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "thành phần, bộ phận",
+    "example": "Trust is a key component of teamwork.",
+    "collocations": [
+      "a key component",
+      "an essential component"
+    ],
+    "emoji": "⚙️"
+  },
+  {
+    "word": "concept",
+    "pattern": "concept of + N",
+    "ipa_us": "/ˈkɑːnsept/",
+    "ipa_uk": "/ˈkɒnsept/",
+    "ipa_source": "cmu",
+    "meaning_vi": "khái niệm",
+    "example": "The concept of time is hard for small children.",
+    "collocations": [
+      "a basic concept",
+      "grasp a concept"
+    ],
+    "family": [
+      "adj. conceptual"
+    ],
+    "emoji": "🧠"
+  },
+  {
+    "word": "concern",
+    "pattern": "concern about + N",
+    "ipa_us": "/kənˈsɜːrn/",
+    "ipa_uk": "/kənˈsɜːn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "mối lo ngại",
+    "example": "There is growing concern about air pollution.",
+    "collocations": [
+      "express concern",
+      "a major concern"
+    ],
+    "family": [
+      "v. concern",
+      "adj. concerned"
+    ],
+    "emoji": "😟"
+  },
+  {
+    "word": "conflict",
+    "pattern": "conflict between A and B",
+    "ipa_us": "/ˈkɑːnflɪkt/",
+    "ipa_uk": "/ˈkɒnflɪkt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "xung đột, mâu thuẫn",
+    "example": "There is often conflict between work and family life.",
+    "collocations": [
+      "resolve a conflict",
+      "a conflict of interest"
+    ],
+    "family": [
+      "v. conflict"
+    ],
+    "emoji": "⚔️"
+  },
+  {
+    "word": "consequence",
+    "pattern": "consequence of + N",
+    "ipa_us": "/ˈkɑːnsɪkwens/",
+    "ipa_uk": "/ˈkɒnsɪkwəns/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hậu quả",
+    "example": "Late treatment can have serious consequences.",
+    "collocations": [
+      "serious consequences",
+      "as a consequence"
+    ],
+    "family": [
+      "adj. consequent",
+      "adv. consequently"
+    ],
+    "emoji": "💥"
+  },
+  {
+    "word": "contribution",
+    "pattern": "contribution to + N",
+    "ipa_us": "/ˌkɑːntrɪˈbjuːʃn/",
+    "ipa_uk": "/ˌkɒntrɪˈbjuːʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự đóng góp",
+    "example": "She made an important contribution to the project.",
+    "collocations": [
+      "make a contribution",
+      "a major contribution"
+    ],
+    "family": [
+      "v. contribute",
+      "n. contributor"
+    ],
+    "emoji": "🎁"
+  },
+  {
+    "word": "controversy",
+    "pattern": "controversy over + N",
+    "ipa_us": "/ˈkɑːntrəvɜːrsi/",
+    "ipa_uk": "/ˈkɒntrəvɜːsi/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự tranh cãi",
+    "example": "The decision caused a lot of controversy.",
+    "collocations": [
+      "cause controversy",
+      "a heated controversy"
+    ],
+    "family": [
+      "adj. controversial"
+    ],
+    "emoji": "🔥"
+  },
+  {
+    "word": "convenience",
+    "pattern": "for convenience",
+    "ipa_us": "/kənˈviːniəns/",
+    "ipa_uk": "/kənˈviːniəns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự tiện lợi",
+    "example": "We provide online booking for your convenience.",
+    "collocations": [
+      "for convenience",
+      "a convenience store"
+    ],
+    "family": [
+      "adj. convenient",
+      "adv. conveniently"
+    ],
+    "emoji": "🛒"
+  },
+  {
+    "word": "decade",
+    "pattern": "for / over a decade",
+    "ipa_us": "/ˈdekeɪd/",
+    "ipa_uk": "/ˈdekeɪd/",
+    "ipa_source": "unverified",
+    "meaning_vi": "thập kỷ",
+    "example": "He has worked here for more than a decade.",
+    "collocations": [
+      "the past decade",
+      "over a decade"
+    ],
+    "emoji": "🗓️"
+  },
+  {
+    "word": "decline",
+    "pattern": "decline in + N",
+    "ipa_us": "/dɪˈklaɪn/",
+    "ipa_uk": "/dɪˈklaɪn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự suy giảm",
+    "example": "There has been a sharp decline in sales.",
+    "collocations": [
+      "a sharp decline",
+      "in decline"
+    ],
+    "family": [
+      "v. decline"
+    ],
+    "emoji": "📉"
+  },
+  {
+    "word": "definition",
+    "pattern": "definition of + N",
+    "ipa_us": "/ˌdefɪˈnɪʃn/",
+    "ipa_uk": "/ˌdefɪˈnɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "định nghĩa",
+    "example": "What is the definition of high blood pressure?",
+    "collocations": [
+      "a clear definition",
+      "by definition"
+    ],
+    "family": [
+      "v. define",
+      "adj. definite"
+    ],
+    "emoji": "📖"
+  },
+  {
+    "word": "delay",
+    "pattern": "delay in + N / V-ing",
+    "ipa_us": "/dɪˈleɪ/",
+    "ipa_uk": "/dɪˈleɪ/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự chậm trễ",
+    "example": "There was a long delay in getting the results.",
+    "collocations": [
+      "without delay",
+      "a slight delay"
+    ],
+    "family": [
+      "v. delay"
+    ],
+    "emoji": "⏳"
+  },
+  {
+    "word": "demand",
+    "pattern": "demand for + N",
+    "ipa_us": "/dɪˈmænd/",
+    "ipa_uk": "/dɪˈmɑːnd/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nhu cầu, yêu cầu",
+    "example": "Demand for home care is rising.",
+    "collocations": [
+      "in demand",
+      "meet a demand"
+    ],
+    "family": [
+      "v. demand",
+      "adj. demanding"
+    ],
+    "emoji": "🛍️"
+  },
+  {
+    "word": "distinction",
+    "pattern": "distinction between A and B",
+    "ipa_us": "/dɪˈstɪŋkʃn/",
+    "ipa_uk": "/dɪˈstɪŋkʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự phân biệt, khác biệt",
+    "example": "There is a clear distinction between the two groups.",
+    "collocations": [
+      "make a distinction",
+      "a clear distinction"
+    ],
+    "family": [
+      "v. distinguish",
+      "adj. distinct"
+    ],
+    "emoji": "⚖️"
+  },
+  {
+    "word": "distribution",
+    "pattern": "distribution of + N",
+    "ipa_us": "/ˌdɪstrɪˈbjuːʃn/",
+    "ipa_uk": "/ˌdɪstrɪˈbjuːʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự phân bố, phân phối",
+    "example": "The map shows the distribution of the disease.",
+    "collocations": [
+      "even distribution",
+      "food distribution"
+    ],
+    "family": [
+      "v. distribute",
+      "n. distributor"
+    ],
+    "emoji": "🗺️"
+  },
+  {
+    "word": "diversity",
+    "pattern": "diversity of + N",
+    "ipa_us": "/daɪˈvɜːrsəti/",
+    "ipa_uk": "/daɪˈvɜːsəti/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự đa dạng",
+    "example": "The city is famous for its cultural diversity.",
+    "collocations": [
+      "cultural diversity",
+      "promote diversity"
+    ],
+    "family": [
+      "adj. diverse",
+      "v. diversify"
+    ],
+    "emoji": "🌈"
+  },
+  {
+    "word": "efficiency",
+    "ipa_us": "/ɪˈfɪʃnsi/",
+    "ipa_uk": "/ɪˈfɪʃnsi/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hiệu suất, tính hiệu quả",
+    "example": "New software improved the efficiency of the clinic.",
+    "collocations": [
+      "improve efficiency",
+      "energy efficiency"
+    ],
+    "family": [
+      "adj. efficient",
+      "adv. efficiently"
+    ],
+    "emoji": "⚡"
+  },
+  {
+    "word": "element",
+    "pattern": "element of + N",
+    "ipa_us": "/ˈelɪmənt/",
+    "ipa_uk": "/ˈelɪmənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "yếu tố",
+    "example": "Practice is a key element of success.",
+    "collocations": [
+      "a key element",
+      "an element of risk"
+    ],
+    "family": [
+      "adj. elementary"
+    ],
+    "emoji": "🧪"
+  },
+  {
+    "word": "emergency",
+    "pattern": "in an emergency",
+    "ipa_us": "/iˈmɜːrdʒənsi/",
+    "ipa_uk": "/iˈmɜːdʒənsi/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tình huống khẩn cấp",
+    "example": "Call this number in an emergency.",
+    "collocations": [
+      "a medical emergency",
+      "the emergency department"
+    ],
+    "emoji": "🚑"
+  },
+  {
+    "word": "encouragement",
+    "pattern": "encouragement to + V",
+    "ipa_us": "/ɪnˈkɜːrɪdʒmənt/",
+    "ipa_uk": "/ɪnˈkʌrɪdʒmənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự động viên",
+    "example": "My parents gave me a lot of encouragement.",
+    "collocations": [
+      "give encouragement",
+      "words of encouragement"
+    ],
+    "family": [
+      "v. encourage",
+      "adj. encouraging"
+    ],
+    "emoji": "📣"
+  },
+  {
+    "word": "enthusiasm",
+    "pattern": "enthusiasm for + N",
+    "ipa_us": "/ɪnˈθuːziæzəm/",
+    "ipa_uk": "/ɪnˈθjuːziæzəm/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự nhiệt tình",
+    "example": "He spoke with great enthusiasm for his work.",
+    "collocations": [
+      "great enthusiasm",
+      "lose enthusiasm"
+    ],
+    "family": [
+      "adj. enthusiastic",
+      "n. enthusiast"
+    ],
+    "emoji": "🤩"
+  },
+  {
+    "word": "estimate",
+    "pattern": "estimate of + N",
+    "ipa_us": "/ˈestɪmət/",
+    "ipa_uk": "/ˈestɪmət/",
+    "ipa_source": "cmu",
+    "meaning_vi": "con số ước tính",
+    "example": "This is only a rough estimate of the cost.",
+    "collocations": [
+      "a rough estimate",
+      "according to estimates"
+    ],
+    "family": [
+      "v. estimate",
+      "n. estimation"
+    ],
+    "emoji": "🧮"
+  },
+  {
+    "word": "evolution",
+    "pattern": "evolution of + N",
+    "ipa_us": "/ˌevəˈluːʃn/",
+    "ipa_uk": "/ˌiːvəˈluːʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự tiến hóa, phát triển",
+    "example": "The book describes the evolution of the computer.",
+    "collocations": [
+      "human evolution",
+      "the theory of evolution"
+    ],
+    "family": [
+      "v. evolve",
+      "adj. evolutionary"
+    ],
+    "emoji": "🐒"
+  },
+  {
+    "word": "expansion",
+    "pattern": "expansion of + N",
+    "ipa_us": "/ɪkˈspænʃn/",
+    "ipa_uk": "/ɪkˈspænʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự mở rộng",
+    "example": "The expansion of the hospital will take two years.",
+    "collocations": [
+      "rapid expansion",
+      "economic expansion"
+    ],
+    "family": [
+      "v. expand"
+    ],
+    "emoji": "🎈"
+  },
+  {
+    "word": "expectation",
+    "pattern": "expectation of / that",
+    "ipa_us": "/ˌekspekˈteɪʃn/",
+    "ipa_uk": "/ˌekspekˈteɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "kỳ vọng",
+    "example": "The results were better than our expectations.",
+    "collocations": [
+      "meet expectations",
+      "high expectations"
+    ],
+    "family": [
+      "v. expect",
+      "adj. expected"
+    ],
+    "emoji": "🌠"
+  },
+  {
+    "word": "expense",
+    "pattern": "at the expense of + N",
+    "ipa_us": "/ɪkˈspens/",
+    "ipa_uk": "/ɪkˈspens/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chi phí",
+    "example": "Rent is my biggest monthly expense.",
+    "collocations": [
+      "at the expense of",
+      "travel expenses"
+    ],
+    "family": [
+      "adj. expensive"
+    ],
+    "emoji": "💸"
+  },
+  {
+    "word": "expertise",
+    "pattern": "expertise in + N",
+    "ipa_us": "/ˌekspɜːrˈtiːz/",
+    "ipa_uk": "/ˌekspɜːˈtiːz/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chuyên môn",
+    "example": "She has expertise in breast imaging.",
+    "collocations": [
+      "technical expertise",
+      "an area of expertise"
+    ],
+    "family": [
+      "n. expert"
+    ],
+    "emoji": "🧑‍🔬"
+  },
+  {
+    "word": "exposure",
+    "pattern": "exposure to + N",
+    "ipa_us": "/ɪkˈspoʊʒər/",
+    "ipa_uk": "/ɪkˈspəʊʒə(r)/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "sự tiếp xúc, phơi nhiễm",
+    "example": "Long exposure to loud noise can damage your hearing.",
+    "collocations": [
+      "radiation exposure",
+      "exposure to sunlight"
+    ],
+    "family": [
+      "v. expose"
+    ],
+    "emoji": "☀️"
+  },
+  {
+    "word": "extent",
+    "pattern": "to some extent",
+    "ipa_us": "/ɪkˈstent/",
+    "ipa_uk": "/ɪkˈstent/",
+    "ipa_source": "cmu",
+    "meaning_vi": "mức độ, phạm vi",
+    "example": "I agree with you to some extent.",
+    "collocations": [
+      "to a large extent",
+      "the extent of the damage"
+    ],
+    "family": [
+      "v. extend",
+      "adj. extensive"
+    ],
+    "emoji": "📐"
+  },
+  {
+    "word": "failure",
+    "pattern": "failure to + V",
+    "ipa_us": "/ˈfeɪljər/",
+    "ipa_uk": "/ˈfeɪljə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự thất bại; suy (cơ quan)",
+    "example": "Failure to follow the rules can be dangerous.",
+    "collocations": [
+      "heart failure",
+      "a complete failure"
+    ],
+    "family": [
+      "v. fail"
+    ],
+    "emoji": "❌"
+  },
+  {
+    "word": "framework",
+    "pattern": "framework for + N",
+    "ipa_us": "/ˈfreɪmwɜːrk/",
+    "ipa_uk": "/ˈfreɪmwɜːk/",
+    "ipa_source": "cmu",
+    "meaning_vi": "khuôn khổ, khung",
+    "example": "The report provides a framework for future research.",
+    "collocations": [
+      "a legal framework",
+      "within a framework"
+    ],
+    "emoji": "🏗️"
+  },
+  {
+    "word": "frequency",
+    "pattern": "frequency of + N",
+    "ipa_us": "/ˈfriːkwənsi/",
+    "ipa_uk": "/ˈfriːkwənsi/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tần suất",
+    "example": "The frequency of his headaches has increased.",
+    "collocations": [
+      "high frequency",
+      "with increasing frequency"
+    ],
+    "family": [
+      "adj. frequent",
+      "adv. frequently"
+    ],
+    "emoji": "📻"
+  },
+  {
+    "word": "guidance",
+    "pattern": "guidance on + N",
+    "ipa_us": "/ˈɡaɪdns/",
+    "ipa_uk": "/ˈɡaɪdns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự hướng dẫn",
+    "example": "The book offers guidance on writing reports.",
+    "collocations": [
+      "under the guidance of",
+      "seek guidance"
+    ],
+    "family": [
+      "v. guide",
+      "n. guideline"
+    ],
+    "emoji": "🧭"
+  },
+  {
+    "word": "hesitation",
+    "pattern": "without hesitation",
+    "ipa_us": "/ˌhezɪˈteɪʃn/",
+    "ipa_uk": "/ˌhezɪˈteɪʃn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự do dự",
+    "example": "She accepted the job without hesitation.",
+    "collocations": [
+      "without hesitation",
+      "a moment's hesitation"
+    ],
+    "family": [
+      "v. hesitate",
+      "adj. hesitant"
+    ],
+    "emoji": "😶"
+  },
+  {
+    "word": "impact",
+    "pattern": "impact on + N",
+    "ipa_us": "/ˈɪmpækt/",
+    "ipa_uk": "/ˈɪmpækt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tác động",
+    "example": "Stress has a big impact on our health.",
+    "collocations": [
+      "have an impact on",
+      "a negative impact"
+    ],
+    "family": [
+      "v. impact"
+    ],
+    "emoji": "☄️"
+  },
+  {
+    "word": "implication",
+    "pattern": "implication for / of + N",
+    "ipa_us": "/ˌɪmplɪˈkeɪʃn/",
+    "ipa_uk": "/ˌɪmplɪˈkeɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hệ quả, hàm ý",
+    "example": "The study has important implications for treatment.",
+    "collocations": [
+      "have implications for",
+      "serious implications"
+    ],
+    "family": [
+      "v. imply",
+      "adj. implicit"
+    ],
+    "emoji": "🔮"
+  },
+  {
+    "word": "improvement",
+    "pattern": "improvement in + N",
+    "ipa_us": "/ɪmˈpruːvmənt/",
+    "ipa_uk": "/ɪmˈpruːvmənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự cải thiện",
+    "example": "There is a clear improvement in his condition.",
+    "collocations": [
+      "a significant improvement",
+      "room for improvement"
+    ],
+    "family": [
+      "v. improve"
+    ],
+    "emoji": "📈"
+  },
+  {
+    "word": "incident",
+    "ipa_us": "/ˈɪnsɪdənt/",
+    "ipa_uk": "/ˈɪnsɪdənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự việc, sự cố",
+    "example": "Please report any incident to the manager.",
+    "collocations": [
+      "an isolated incident",
+      "report an incident"
+    ],
+    "family": [
+      "n. incidence",
+      "adj. incidental"
+    ],
+    "emoji": "🚨"
+  },
+  {
+    "word": "independence",
+    "pattern": "independence from + N",
+    "ipa_us": "/ˌɪndɪˈpendəns/",
+    "ipa_uk": "/ˌɪndɪˈpendəns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự độc lập",
+    "example": "Old people want to keep their independence.",
+    "collocations": [
+      "gain independence",
+      "financial independence"
+    ],
+    "family": [
+      "adj. independent",
+      "adv. independently"
+    ],
+    "emoji": "🗽"
+  },
+  {
+    "word": "indication",
+    "pattern": "indication of / that",
+    "ipa_us": "/ˌɪndɪˈkeɪʃn/",
+    "ipa_uk": "/ˌɪndɪˈkeɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "dấu hiệu; chỉ định (y khoa)",
+    "example": "There is no indication of infection.",
+    "collocations": [
+      "a clear indication",
+      "give an indication"
+    ],
+    "family": [
+      "v. indicate",
+      "n. indicator"
+    ],
+    "emoji": "☝️"
+  },
+  {
+    "word": "infection",
+    "ipa_us": "/ɪnˈfekʃn/",
+    "ipa_uk": "/ɪnˈfekʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự nhiễm trùng",
+    "example": "Wash your hands to prevent infection.",
+    "collocations": [
+      "a chest infection",
+      "spread an infection"
+    ],
+    "family": [
+      "v. infect",
+      "adj. infectious"
+    ],
+    "emoji": "🦠"
+  },
+  {
+    "word": "initiative",
+    "pattern": "take the initiative",
+    "ipa_us": "/ɪˈnɪʃətɪv/",
+    "ipa_uk": "/ɪˈnɪʃətɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sáng kiến; sự chủ động",
+    "example": "She took the initiative and called the family.",
+    "collocations": [
+      "take the initiative",
+      "a new initiative"
+    ],
+    "family": [
+      "v. initiate"
+    ],
+    "emoji": "💡"
+  },
+  {
+    "word": "injury",
+    "pattern": "injury to + N",
+    "ipa_us": "/ˈɪndʒəri/",
+    "ipa_uk": "/ˈɪndʒəri/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chấn thương",
+    "example": "He suffered a serious injury to his knee.",
+    "collocations": [
+      "suffer an injury",
+      "a head injury"
+    ],
+    "family": [
+      "v. injure",
+      "adj. injured"
+    ],
+    "emoji": "🤕"
+  },
+  {
+    "word": "instance",
+    "pattern": "for instance",
+    "ipa_us": "/ˈɪnstəns/",
+    "ipa_uk": "/ˈɪnstəns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "trường hợp, ví dụ",
+    "example": "In this instance, surgery is not necessary.",
+    "collocations": [
+      "for instance",
+      "in most instances"
+    ],
+    "emoji": "🔖"
+  },
+  {
+    "word": "intention",
+    "pattern": "intention of + V-ing",
+    "ipa_us": "/ɪnˈtenʃn/",
+    "ipa_uk": "/ɪnˈtenʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "ý định",
+    "example": "I have no intention of changing my job.",
+    "collocations": [
+      "good intentions",
+      "have no intention of"
+    ],
+    "family": [
+      "v. intend",
+      "adj. intentional"
+    ],
+    "emoji": "🎯"
+  },
+  {
+    "word": "interpretation",
+    "pattern": "interpretation of + N",
+    "ipa_us": "/ɪnˌtɜːrprəˈteɪʃn/",
+    "ipa_uk": "/ɪnˌtɜːprəˈteɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự diễn giải, đọc kết quả",
+    "example": "Two doctors gave different interpretations of the scan.",
+    "collocations": [
+      "image interpretation",
+      "open to interpretation"
+    ],
+    "family": [
+      "v. interpret",
+      "n. interpreter"
+    ],
+    "emoji": "🩻"
+  },
+  {
+    "word": "investigation",
+    "pattern": "investigation into + N",
+    "ipa_us": "/ɪnˌvestɪˈɡeɪʃn/",
+    "ipa_uk": "/ɪnˌvestɪˈɡeɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cuộc điều tra; thăm dò",
+    "example": "An investigation into the accident has begun.",
+    "collocations": [
+      "under investigation",
+      "further investigation"
+    ],
+    "family": [
+      "v. investigate",
+      "n. investigator"
+    ],
+    "emoji": "🔎"
+  },
+  {
+    "word": "limitation",
+    "pattern": "limitation of + N",
+    "ipa_us": "/ˌlɪmɪˈteɪʃn/",
+    "ipa_uk": "/ˌlɪmɪˈteɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hạn chế, giới hạn",
+    "example": "Every method has its limitations.",
+    "collocations": [
+      "a major limitation",
+      "despite its limitations"
+    ],
+    "family": [
+      "v. limit",
+      "adj. limited"
+    ],
+    "emoji": "🚧"
+  },
+  {
+    "word": "measure",
+    "pattern": "take measures to + V",
+    "ipa_us": "/ˈmeʒər/",
+    "ipa_uk": "/ˈmeʒə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "biện pháp",
+    "example": "We must take measures to reduce waste.",
+    "collocations": [
+      "take measures",
+      "safety measures"
+    ],
+    "family": [
+      "v. measure",
+      "n. measurement"
+    ],
+    "emoji": "🦺"
+  },
+  {
+    "word": "mechanism",
+    "pattern": "mechanism for / of + N",
+    "ipa_us": "/ˈmekənɪzəm/",
+    "ipa_uk": "/ˈmekənɪzəm/",
+    "ipa_source": "cmu",
+    "meaning_vi": "cơ chế",
+    "example": "Pain is a defence mechanism of the body.",
+    "collocations": [
+      "a defence mechanism",
+      "the exact mechanism"
+    ],
+    "family": [
+      "adj. mechanical"
+    ],
+    "emoji": "⚙️"
+  },
+  {
+    "word": "negotiation",
+    "pattern": "negotiation with + sb",
+    "ipa_us": "/nɪˌɡoʊʃiˈeɪʃn/",
+    "ipa_uk": "/nɪˌɡəʊʃiˈeɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự đàm phán",
+    "example": "After long negotiations, they signed the contract.",
+    "collocations": [
+      "under negotiation",
+      "peace negotiations"
+    ],
+    "family": [
+      "v. negotiate",
+      "n. negotiator"
+    ],
+    "emoji": "🤝"
+  },
+  {
+    "word": "objective",
+    "ipa_us": "/əbˈdʒektɪv/",
+    "ipa_uk": "/əbˈdʒektɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "mục tiêu",
+    "example": "Our main objective is to reduce waiting times.",
+    "collocations": [
+      "achieve an objective",
+      "the main objective"
+    ],
+    "family": [
+      "adj. objective"
+    ],
+    "emoji": "🥅"
+  },
+  {
+    "word": "obligation",
+    "pattern": "obligation to + V",
+    "ipa_us": "/ˌɑːblɪˈɡeɪʃn/",
+    "ipa_uk": "/ˌɒblɪˈɡeɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "nghĩa vụ",
+    "example": "Doctors have an obligation to protect their patients.",
+    "collocations": [
+      "a legal obligation",
+      "under no obligation"
+    ],
+    "family": [
+      "v. oblige",
+      "adj. obligatory"
+    ],
+    "emoji": "📜"
+  },
+  {
+    "word": "obstacle",
+    "pattern": "obstacle to + N",
+    "ipa_us": "/ˈɑːbstəkl/",
+    "ipa_uk": "/ˈɒbstəkl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "trở ngại",
+    "example": "Lack of money is the main obstacle to progress.",
+    "collocations": [
+      "overcome an obstacle",
+      "a major obstacle"
+    ],
+    "emoji": "🧱"
+  },
+  {
+    "word": "participant",
+    "pattern": "participant in + N",
+    "ipa_us": "/pɑːrˈtɪsɪpənt/",
+    "ipa_uk": "/pɑːˈtɪsɪpənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "người tham gia",
+    "example": "All participants in the study signed a form.",
+    "collocations": [
+      "an active participant",
+      "study participants"
+    ],
+    "family": [
+      "v. participate",
+      "n. participation"
+    ],
+    "emoji": "🙋"
+  },
+  {
+    "word": "perspective",
+    "pattern": "from … perspective",
+    "ipa_us": "/pərˈspektɪv/",
+    "ipa_uk": "/pəˈspektɪv/",
+    "ipa_source": "cmu",
+    "meaning_vi": "quan điểm, góc nhìn",
+    "example": "Try to see it from the patient's perspective.",
+    "collocations": [
+      "from a different perspective",
+      "put into perspective"
+    ],
+    "emoji": "👓"
+  },
+  {
+    "word": "phenomenon",
+    "pattern": "số nhiều: phenomena",
+    "ipa_us": "/fəˈnɑːmɪnən/",
+    "ipa_uk": "/fəˈnɒmɪnən/",
+    "ipa_source": "cmu",
+    "meaning_vi": "hiện tượng",
+    "example": "Lightning is a natural phenomenon.",
+    "collocations": [
+      "a natural phenomenon",
+      "a rare phenomenon"
+    ],
+    "family": [
+      "adj. phenomenal"
+    ],
+    "emoji": "🌋"
+  },
+  {
+    "word": "potential",
+    "pattern": "potential for / to + V",
+    "ipa_us": "/pəˈtenʃl/",
+    "ipa_uk": "/pəˈtenʃl/",
+    "ipa_source": "cmu",
+    "meaning_vi": "tiềm năng",
+    "example": "This drug has the potential to save lives.",
+    "collocations": [
+      "reach your potential",
+      "have great potential"
+    ],
+    "family": [
+      "adj. potential",
+      "adv. potentially"
+    ],
+    "emoji": "🌱"
+  },
+  {
+    "word": "priority",
+    "pattern": "give priority to + N",
+    "ipa_us": "/praɪˈɔːrəti/",
+    "ipa_uk": "/praɪˈɒrəti/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự ưu tiên",
+    "example": "Emergency cases are given priority.",
+    "collocations": [
+      "a top priority",
+      "give priority to"
+    ],
+    "family": [
+      "v. prioritize",
+      "adj. prior"
+    ],
+    "emoji": "🥇"
+  },
+  {
+    "word": "procedure",
+    "pattern": "procedure for + N",
+    "ipa_us": "/prəˈsiːdʒər/",
+    "ipa_uk": "/prəˈsiːdʒə(r)/",
+    "ipa_source": "cmu",
+    "meaning_vi": "quy trình; thủ thuật",
+    "example": "The procedure takes about thirty minutes.",
+    "collocations": [
+      "a surgical procedure",
+      "follow a procedure"
+    ],
+    "family": [
+      "v. proceed",
+      "adj. procedural"
+    ],
+    "emoji": "📋"
+  },
+  {
+    "word": "reaction",
+    "pattern": "reaction to + N",
+    "ipa_us": "/riˈækʃn/",
+    "ipa_uk": "/riˈækʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "phản ứng",
+    "example": "She had an allergic reaction to the contrast agent.",
+    "collocations": [
+      "an allergic reaction",
+      "a chain reaction"
+    ],
+    "family": [
+      "v. react",
+      "adj. reactive"
+    ],
+    "emoji": "😲"
+  },
+  {
+    "word": "recognition",
+    "pattern": "recognition of / for + N",
+    "ipa_us": "/ˌrekəɡˈnɪʃn/",
+    "ipa_uk": "/ˌrekəɡˈnɪʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự công nhận, nhận ra",
+    "example": "He received an award in recognition of his work.",
+    "collocations": [
+      "in recognition of",
+      "gain recognition"
+    ],
+    "family": [
+      "v. recognize",
+      "adj. recognizable"
+    ],
+    "emoji": "🏅"
+  },
+  {
+    "word": "reduction",
+    "pattern": "reduction in + N",
+    "ipa_us": "/rɪˈdʌkʃn/",
+    "ipa_uk": "/rɪˈdʌkʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự giảm bớt",
+    "example": "There was a reduction in the size of the tumour.",
+    "collocations": [
+      "a significant reduction",
+      "cost reduction"
+    ],
+    "family": [
+      "v. reduce"
+    ],
+    "emoji": "🔻"
+  },
+  {
+    "word": "reluctance",
+    "pattern": "reluctance to + V",
+    "ipa_us": "/rɪˈlʌktəns/",
+    "ipa_uk": "/rɪˈlʌktəns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự miễn cưỡng",
+    "example": "I understand his reluctance to have surgery.",
+    "collocations": [
+      "show reluctance",
+      "with great reluctance"
+    ],
+    "family": [
+      "adj. reluctant",
+      "adv. reluctantly"
+    ],
+    "emoji": "🐌"
+  },
+  {
+    "word": "requirement",
+    "pattern": "requirement for + N",
+    "ipa_us": "/rɪˈkwaɪərmənt/",
+    "ipa_uk": "/rɪˈkwaɪəmənt/",
+    "ipa_source": "cmu",
+    "meaning_vi": "yêu cầu, điều kiện",
+    "example": "A degree is a requirement for this job.",
+    "collocations": [
+      "meet the requirements",
+      "a legal requirement"
+    ],
+    "family": [
+      "v. require"
+    ],
+    "emoji": "📝"
+  },
+  {
+    "word": "resistance",
+    "pattern": "resistance to + N",
+    "ipa_us": "/rɪˈzɪstəns/",
+    "ipa_uk": "/rɪˈzɪstəns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự kháng cự, đề kháng",
+    "example": "Some bacteria develop resistance to antibiotics.",
+    "collocations": [
+      "antibiotic resistance",
+      "meet with resistance"
+    ],
+    "family": [
+      "v. resist",
+      "adj. resistant"
+    ],
+    "emoji": "🛡️"
+  },
+  {
+    "word": "responsibility",
+    "pattern": "responsibility for + N",
+    "ipa_us": "/rɪˌspɑːnsəˈbɪləti/",
+    "ipa_uk": "/rɪˌspɒnsəˈbɪləti/",
+    "ipa_source": "cmu",
+    "meaning_vi": "trách nhiệm",
+    "example": "Who has responsibility for patient safety?",
+    "collocations": [
+      "take responsibility for",
+      "a shared responsibility"
+    ],
+    "family": [
+      "adj. responsible",
+      "adv. responsibly"
+    ],
+    "emoji": "🫡"
+  },
+  {
+    "word": "restriction",
+    "pattern": "restriction on + N",
+    "ipa_us": "/rɪˈstrɪkʃn/",
+    "ipa_uk": "/rɪˈstrɪkʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự hạn chế",
+    "example": "There are restrictions on visiting hours.",
+    "collocations": [
+      "impose restrictions",
+      "travel restrictions"
+    ],
+    "family": [
+      "v. restrict",
+      "adj. restrictive"
+    ],
+    "emoji": "⛔"
+  },
+  {
+    "word": "session",
+    "ipa_us": "/ˈseʃn/",
+    "ipa_uk": "/ˈseʃn/",
+    "ipa_source": "cmu",
+    "meaning_vi": "buổi, phiên",
+    "example": "The training session lasts two hours.",
+    "collocations": [
+      "a training session",
+      "in session"
+    ],
+    "emoji": "🕒"
+  },
+  {
+    "word": "strategy",
+    "pattern": "strategy for + N / V-ing",
+    "ipa_us": "/ˈstrætədʒi/",
+    "ipa_uk": "/ˈstrætədʒi/",
+    "ipa_source": "cmu",
+    "meaning_vi": "chiến lược",
+    "example": "We need a clear strategy for learning new words.",
+    "collocations": [
+      "develop a strategy",
+      "a long-term strategy"
+    ],
+    "family": [
+      "adj. strategic",
+      "n. strategist"
+    ],
+    "emoji": "🗺️"
+  },
+  {
+    "word": "tendency",
+    "pattern": "tendency to + V",
+    "ipa_us": "/ˈtendənsi/",
+    "ipa_uk": "/ˈtendənsi/",
+    "ipa_source": "cmu",
+    "meaning_vi": "xu hướng",
+    "example": "He has a tendency to work too late.",
+    "collocations": [
+      "have a tendency to",
+      "a natural tendency"
+    ],
+    "family": [
+      "v. tend"
+    ],
+    "emoji": "🧲"
+  },
+  {
+    "word": "tolerance",
+    "pattern": "tolerance of / for + N",
+    "ipa_us": "/ˈtɑːlərəns/",
+    "ipa_uk": "/ˈtɒlərəns/",
+    "ipa_source": "cmu",
+    "meaning_vi": "sự khoan dung; khả năng chịu đựng",
+    "example": "Some people have a low tolerance for pain.",
+    "collocations": [
+      "a low tolerance",
+      "religious tolerance"
+    ],
+    "family": [
+      "v. tolerate",
+      "adj. tolerant"
+    ],
+    "emoji": "☮️"
+  },
+  {
+    "word": "trend",
+    "pattern": "trend towards + N",
+    "ipa_us": "/trend/",
+    "ipa_uk": "/trend/",
+    "ipa_source": "cmu",
+    "meaning_vi": "xu hướng",
+    "example": "There is a trend towards working from home.",
+    "collocations": [
+      "a growing trend",
+      "follow a trend"
+    ],
+    "family": [
+      "adj. trendy"
+    ],
+    "emoji": "📈"
   }
 ]
