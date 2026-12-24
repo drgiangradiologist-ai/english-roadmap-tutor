@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { AppNav } from "@/components/AppNav";
 import { LocalApiProvider } from "@demo/lib/LocalApiProvider";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,8 +15,9 @@ const font = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`h-full antialiased ${font.variable}`}>
+    <html lang="vi" suppressHydrationWarning className={`h-full antialiased ${font.variable}`}>
       <body className="flex min-h-full flex-col text-slate-900">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <LocalApiProvider>
           <div className="bg-lemon px-4 py-2 text-center text-sm font-medium text-amber-950">
             Bản demo: tutor chấm theo quy tắc (chưa có AI thật), tiến độ chỉ lưu trong trình duyệt này.

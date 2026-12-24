@@ -4,8 +4,13 @@
  * Bright, friendly theme: pastel surfaces, strong text contrast (slate-900 on white/pastel ≥ 12:1,
  * brand-700 on white ≥ 7:1), big rounded corners, 17px base text, gentle motion.
  */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --font-sans: var(--font-be), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+/* Not inline: dark mode redefines these variables. */
+@theme {
   --font-ipa: "Charis SIL", "Doulos SIL", "Gentium Plus", "Noto Sans", "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
   --color-brand-50: #f1f0ff;
   --color-brand-100: #e3e1ff;
@@ -46,6 +51,9 @@
   }
 }
 
+:root {
+  --page-bg: #fbfaff;
+}
 html {
   font-size: 106.25%; /* 17px base */
 }
@@ -55,7 +63,7 @@ body {
   background:
     radial-gradient(1200px 500px at 0% -10%, var(--color-lilac), transparent 60%),
     radial-gradient(900px 400px at 100% 0%, var(--color-mint), transparent 55%),
-    #fbfaff;
+    var(--page-bg);
   background-attachment: fixed;
 }
 
@@ -66,6 +74,80 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-brand-500);
   outline-offset: 2px;
+}
+
+/*
+ * Dark mode (opt-in through the header button; light stays the default).
+ * The palette variables are redefined instead of adding dark: classes everywhere: surfaces go dark,
+ * ink goes light. Solid buttons keep their light-mode fill with white text.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #12111d;
+  --color-white: #1d1b2e;
+  --color-slate-50: #232136;
+  --color-slate-100: #2c2a42;
+  --color-slate-200: #3b3856;
+  --color-slate-600: #b9b6d3;
+  --color-slate-700: #cfcde3;
+  --color-slate-800: #e2e0f0;
+  --color-slate-900: #f3f2fb;
+  --color-brand-50: #28244a;
+  --color-brand-100: #332d61;
+  --color-brand-200: #463d86;
+  --color-mint: #17382e;
+  --color-peach: #42291b;
+  --color-sky: #17304a;
+  --color-lemon: #3d3413;
+  --color-lilac: #2c2650;
+  --color-rosy: #45202f;
+  --color-amber-50: #362a10;
+  --color-amber-100: #453614;
+  --color-amber-300: #8a6a1c;
+  --color-amber-800: #fcd980;
+  --color-amber-900: #fde5a6;
+  --color-amber-950: #fdebb8;
+  --color-emerald-50: #12332a;
+  --color-emerald-100: #174236;
+  --color-emerald-700: #6fe0b2;
+  --color-emerald-900: #b4f2d8;
+  --color-green-50: #12331f;
+  --color-green-700: #7fe0a0;
+  --color-green-800: #a4ebbd;
+  --color-green-900: #c4f3d4;
+  --color-red-50: #3d1a1f;
+  --color-red-700: #ffa3a3;
+  --color-rose-50: #3d1a27;
+  --color-rose-100: #4d2030;
+  --color-rose-300: #96405a;
+  --color-rose-800: #ffc0cd;
+  --color-rose-900: #ffd3dc;
+  --color-sky-50: #14293d;
+  --color-sky-100: #193650;
+  --color-sky-200: #2a5377;
+  --color-sky-800: #a5d8ff;
+  --color-sky-900: #bfe3ff;
+  --color-sky-950: #d6edff;
+}
+/* Colours used both as a fill and as ink: only the ink changes. */
+[data-theme="dark"] :is(.text-white, .btn-primary) {
+  color: #fff;
+}
+[data-theme="dark"] :is(.text-brand-600, .text-brand-700, .text-brand-800, .hover\:text-brand-700:hover) {
+  color: #c4bcff;
+}
+[data-theme="dark"] .text-rose-700 {
+  color: #ff9fb3;
+}
+[data-theme="dark"] .bg-white\/25 {
+  background-color: rgb(255 255 255 / 0.25);
+}
+[data-theme="dark"] .bg-slate-900\/40 {
+  background-color: rgb(0 0 0 / 0.6);
+}
+[data-theme="dark"] .border-white\/70,
+[data-theme="dark"] .card {
+  border-color: rgb(255 255 255 / 0.08);
 }
 
 @utility card {

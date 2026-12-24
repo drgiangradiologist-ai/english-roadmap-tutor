@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const NAV = [
   { href: "/roadmap", label: "Lộ trình", short: "Lộ trình", icon: "🗺️", match: ["/roadmap", "/lesson", "/onboarding"] },
+  { href: "/grammar", label: "Ngữ pháp", short: "Ngữ pháp", icon: "🧩", match: ["/grammar"] },
   { href: "/speaking", label: "Luyện nói", short: "Nói", icon: "🎙️", match: ["/speaking"] },
   { href: "/writing", label: "Luyện viết", short: "Viết", icon: "✍️", match: ["/writing"] },
   { href: "/review", label: "Ôn tập & Sổ lỗi", short: "Ôn tập", icon: "🔁", match: ["/review"] },
@@ -39,22 +41,24 @@ export function AppNavBar({ homeHref = "/", right, pathname }: { homeHref?: stri
                   key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-2xl px-4 py-2 font-semibold transition ${active ? "bg-brand-600 text-white shadow-md shadow-brand-500/25" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"}`}
+                  className={`whitespace-nowrap rounded-2xl px-2.5 py-2 text-sm font-semibold transition lg:px-4 lg:text-base ${active ? "bg-brand-600 text-white shadow-md shadow-brand-500/25" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"}`}
                 >
-                  <span aria-hidden className="mr-1.5">{n.icon}</span>
-                  {n.label}
+                  {/* Five sections only fit a tablet with the short names and no icons. */}
+                  <span aria-hidden className="mr-1.5 hidden lg:inline">{n.icon}</span>
+                  <span className="lg:hidden">{n.short}</span>
+                  <span className="hidden lg:inline">{n.label}</span>
                 </Link>
               );
             })}
           </nav>
-          <div className="ml-auto">{right}</div>
+          <div className="ml-auto flex items-center gap-2"><ThemeToggle />{right}</div>
         </div>
       </header>
       <nav
         aria-label="Mục chính (di động)"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       >
-        <ul className="mx-auto grid max-w-md grid-cols-4">
+        <ul className="mx-auto grid max-w-md grid-cols-5">
           {NAV.map((n) => {
             const active = isActive(pathname, n.match);
             return (
@@ -62,7 +66,7 @@ export function AppNavBar({ homeHref = "/", right, pathname }: { homeHref?: stri
                 <Link
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`mx-1 my-1.5 flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-sm font-semibold transition ${active ? "bg-brand-100 text-brand-800" : "text-slate-600"}`}
+                  className={`mx-0.5 my-1.5 flex flex-col items-center gap-0.5 whitespace-nowrap rounded-2xl py-1.5 text-xs font-semibold transition ${active ? "bg-brand-100 text-brand-800" : "text-slate-600"}`}
                 >
                   <span aria-hidden className={`text-xl transition-transform ${active ? "scale-110" : ""}`}>{n.icon}</span>
                   {n.short}

@@ -9,6 +9,10 @@ import { toOriginalIndex } from "@/lib/placement/questions";
 import { scorePlacement } from "@/lib/placement/scoring";
 import { computeSkillMastery } from "@/lib/progress/unlock";
 import { reviewCard, type ReviewGrade } from "@/lib/srs/sm2";
+import { getGrammarLesson } from "@/content/grammar";
+import { applyScore, applyStatus, gradeQuickCheck } from "@/lib/grammar/progress";
+import { mockGrammarTurn } from "@/lib/grammar/tutor";
+import type { GrammarProgressRow } from "@/lib/grammar/types";
 import { addCard, lessons, load, recordErrors, save, units, vocab } from "./store";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -42,10 +46,38 @@ const handlers: Record<string, Handler> = {
   "/api/tutor": (body) => {
     const state = load();
     const lesson = lessons.find((l) => l.id === body.lessonId);
-    const turn = enforceTutorLimits(mockTutorTurn(body.message ?? "", lesson?.objective ?? "luyện tập tự do"));
+    const grammar = body.grammarId ? getGrammarLesson(body.grammarId) : undefined;
+    const message: string = body.message ?? "";
+    const turn = enforceTutorLimits(grammar ? mockGrammarTurn(message, grammar) : mockTutorTurn(message, lesson?.objective ?? "luyện tập tự do"));
     recordErrors(state, turn.corrections, body.mode === "roleplay" ? "speaking" : "tutor");
     save(state);
     return { fallback: false, turn, model: "demo" };
+  },
+
+  "/api/grammar": (body) => {
+    const state = load();
+    const rows = (state.grammar ??= []);
+    if (body.action === "list") return { progress: rows };
+    const lesson = getGrammarLesson(body.topicId);
+    if (!lesson) return json({ error: "lesson_not_available" }, 409);
+    const prev = rows.find((r) => r.topic_id === lesson.id);
+    const now = new Date().toISOString();
+    const store = (row: GrammarProgressRow) => {
+      state.grammar = [...rows.filter((r) => r.topic_id !== lesson.id), row];
+    };
+    if (body.action === "set_status") {
+      const row = applyStatus(prev, lesson.id, body.status, now);
+      store(row);
+      save(state);
+      return { row };
+    }
+    const grade = gradeQuickCheck(lesson, body.answers ?? []);
+    if (!grade.ok) return json({ error: "incomplete" }, 422);
+    const row = applyScore(prev, lesson.id, grade.score, now);
+    store(row);
+    recordErrors(state, grade.mistakes, "grammar");
+    save(state);
+    return { row, score: grade.score, passed: grade.passed, mistakes: grade.mistakes.length };
   },
 
   "/api/writing": (body) => {

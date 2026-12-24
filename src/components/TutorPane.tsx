@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { TutorTurn } from "@/lib/ai/schemas";
 import type { Stage } from "@/lib/curriculum/types";
 import { CorrectionList } from "./CorrectionList";
@@ -18,15 +18,32 @@ const GREETING: Record<Stage, string> = {
   C1_C2: "Hello. Work through the material, then draft your response; I'll comment on the points with the biggest impact on precision and register.",
 };
 
-export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage }: { lessonId: string | null; hasRoleplay: boolean; roleplayGoal: string | null; stage: Stage }) {
+interface TutorPaneProps {
+  lessonId: string | null;
+  hasRoleplay: boolean;
+  roleplayGoal: string | null;
+  stage: Stage;
+  /** Grammar lesson the learner is reading; the tutor answers within it. */
+  grammarId?: string;
+  greeting?: string;
+  /** One-tap questions shown above the input. */
+  suggestions?: readonly string[];
+  /** Lets a page open the drawer itself; leave out to keep the pane self-managed. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage, grammarId, greeting, suggestions, open: openProp, onOpenChange }: TutorPaneProps) {
   const [mode, setMode] = useState<"lesson" | "roleplay">("lesson");
-  const [messages, setMessages] = useState<Msg[]>([{ role: "tutor", content: GREETING[stage] }]);
+  const [messages, setMessages] = useState<Msg[]>([{ role: "tutor", content: greeting ?? GREETING[stage] }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   // Phones: the tutor is a bottom drawer. Desktop (lg+): it is a sticky side panel.
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = openProp ?? ownOpen;
+  const setOpen = useCallback((v: boolean) => (onOpenChange ?? setOwnOpen)(v), [onOpenChange]);
   const corrections = messages.filter((m) => m.turn).length;
 
   useEffect(() => {
@@ -34,13 +51,12 @@ export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage }: { less
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, setOpen]);
 
-  async function send(e: React.FormEvent) {
-    e.preventDefault();
-    const text = input.trim();
+  async function send(raw: string) {
+    const text = raw.trim();
     if (!text || busy) return;
-    const history = messages.slice(1).map((m) => ({ role: m.role, content: m.content }));
+    const history = messages.slice(1).slice(-20).map((m) => ({ role: m.role, content: m.content.slice(0, 1200) }));
     setMessages((m) => [...m, { role: "learner", content: text }]);
     setInput("");
     setBusy(true);
@@ -49,7 +65,7 @@ export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage }: { less
       const res = await fetch("/api/tutor", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lessonId, mode, message: text, history }),
+        body: JSON.stringify({ lessonId, grammarId, mode, message: text, history }),
       });
       if (res.status === 429) {
         const j = await res.json();
@@ -115,8 +131,15 @@ export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage }: { less
         {busy && <p className="text-sm text-slate-600">Tutor đang trả lời…</p>}
       </div>
       {notice && <p className="text-sm text-amber-800">{notice}</p>}
-      <form onSubmit={send} className="flex gap-2">
-        <input className="input" value={input} maxLength={1000} onChange={(e) => setInput(e.target.value)} placeholder={mode === "roleplay" ? "Lời thoại của bạn…" : "Viết câu trả lời bằng tiếng Anh…"} />
+      {suggestions && (
+        <div className="flex flex-wrap gap-1.5">
+          {suggestions.map((s) => (
+            <button key={s} type="button" disabled={busy} onClick={() => void send(s)} className="rounded-full border-2 border-brand-100 bg-white px-3 py-1 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 disabled:opacity-50">{s}</button>
+          ))}
+        </div>
+      )}
+      <form onSubmit={(e) => { e.preventDefault(); void send(input); }} className="flex gap-2">
+        <input id="tutor-input" aria-label="Tin nhắn cho Tutor" className="input" value={input} maxLength={1000} onChange={(e) => setInput(e.target.value)} placeholder={mode === "roleplay" ? "Lời thoại của bạn…" : grammarId ? "Hỏi về bài, hoặc viết một câu tiếng Anh…" : "Viết câu trả lời bằng tiếng Anh…"} />
         <button className="btn-primary" disabled={busy || !input.trim()}>Gửi</button>
       </form>
     </aside>

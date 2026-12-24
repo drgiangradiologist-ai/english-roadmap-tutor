@@ -12,7 +12,7 @@ export default function ReviewPage() {
   const [type, setType] = useState<ErrorType | null>(null);
   const [showResolved, setShowResolved] = useState(false);
   if (!state) return null;
-  if (!state.profile) return <NeedsProfile />;
+  if (!state.profile && !state.cards.length) return <NeedsProfile />;
   const now = new Date();
   const due: DeckCard[] = state.cards
     .filter((c) => new Date(c.due_at) <= now)

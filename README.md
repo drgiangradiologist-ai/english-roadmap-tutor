@@ -24,7 +24,7 @@ npm run dev                          # http://localhost:3000
 | Lệnh | Việc |
 |---|---|
 | `npm run dev` / `build` / `start` | Phát triển / build / chạy production |
-| `npm test` | 17 unit test: SRS, xếp lớp, mở khoá lộ trình, guardrail AI, seed, TTS hash |
+| `npm test` | Unit test: SRS, xếp lớp, mở khoá lộ trình, guardrail AI, seed, TTS hash, ngữ pháp |
 | `npm run typecheck` · `npm run lint` | Kiểm tra kiểu · ESLint |
 | `npm run seed:generate` | Validate `src/content/seed-data.ts` bằng Zod rồi sinh `supabase/seed.sql` |
 
@@ -108,6 +108,14 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 - Kiểu bài "Nghe rồi chọn từ" (`listen_choose`) và bảng âm (`ipa_chart`) trong `LessonContent`.
 - Trạng thái IPA ở `ipa_source`: `oxford` (đã đối chiếu Oxford Learner's Dictionaries cả BrE và NAmE), `oxford-bre` (mới đối chiếu BrE), `unverified` (chưa đối chiếu, giao diện ghi "IPA chưa kiểm chứng").
 - Sau khi sửa nội dung: `npm run seed:generate`, rồi chạy `supabase/migrations/0002_vocab_collocation.sql` (thêm cột `collocation`) và `supabase/seed.sql`.
+
+### Phân hệ Ngữ pháp A1–C1
+
+- **Nội dung** ở `src/content/grammar/`: `topics.ts` (danh mục đủ chủ điểm), `lessons-foundation.ts`, `lessons-intermediate.ts`, `lessons-advanced.ts` (bài soạn đủ 8 phần), `cheat-sheets.ts`. Chủ điểm chưa có bài tự hiện nhãn "Sắp có".
+- **Thêm bài:** thêm một mục có `id` trùng với `topics.ts` vào file bài của tầng tương ứng rồi chạy `npm test`. Schema ở `src/lib/grammar/types.ts` bắt buộc đủ 8 phần và 3–5 câu Quick Check; bài về thì phải có trục thời gian. Không cần chạy `seed:generate`.
+- **Tiến độ:** Quick Check đúng từ 70% thì chuyển sang "Đã nắm", thấp hơn thì "Đang ôn"; người học cũng tự đổi được. Câu sai vào Sổ lỗi và thẻ SRS. Bản demo lưu ở trường `grammar` trong khóa `ert-demo-v1`; bản đầy đủ dùng bảng `grammar_progress` (chạy `supabase/migrations/0003_grammar_progress.sql`).
+- **Hỏi trợ lý:** `TutorPane` gửi `grammarId`, server tự tra nội dung bài để đưa vào ngữ cảnh. Khi không có AI, trợ lý chỉ trích nội dung bài và nói rõ giới hạn đó.
+- **Giao diện tối:** nút ở thanh trên cùng, lưu ở khóa riêng `ert-theme`; mặc định là sáng. Bảng màu tối định nghĩa trong `src/app/globals.css`.
 
 ## 6. Giới hạn hiện tại của MVP
 

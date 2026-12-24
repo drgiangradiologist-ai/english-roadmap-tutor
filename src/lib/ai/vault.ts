@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Correction } from "./schemas";
 
-type Source = "tutor" | "writing" | "speaking" | "placement";
+type Source = "tutor" | "writing" | "speaking" | "placement" | "grammar";
 
 /**
  * Persists validated corrections into the Error Vault (incrementing repeats via the

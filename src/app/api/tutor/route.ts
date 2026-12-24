@@ -8,11 +8,15 @@ import { ROLEPLAY_ADDENDUM, TUTOR_SYSTEM_PROMPT } from "@/lib/ai/prompts";
 import { TutorTurnSchema, enforceTutorLimits } from "@/lib/ai/schemas";
 import { saveCorrections } from "@/lib/ai/vault";
 import { env } from "@/lib/env";
+import { getGrammarLesson } from "@/content/grammar";
+import { mockGrammarTurn, renderGrammarContext, stageOfGrammarLevel } from "@/lib/grammar/tutor";
 
 const MAX_HISTORY_TURNS = 6;
 
 const BodySchema = z.object({
   lessonId: z.string().max(100).nullable().optional(),
+  /** Set when the learner asks from a grammar lesson. */
+  grammarId: z.string().max(100).nullable().optional(),
   mode: z.enum(["lesson", "roleplay"]).default("lesson"),
   message: z.string().trim().min(1).max(1000),
   history: z
@@ -29,6 +33,11 @@ export async function POST(req: Request) {
   const ctx = await loadLearnerContext(supabase, user.id, body.lessonId);
   if (!ctx) return jsonError(409, "onboarding_required");
 
+  const grammar = body.grammarId ? getGrammarLesson(body.grammarId) : undefined;
+  if (body.grammarId && !grammar) return jsonError(404, "grammar_lesson_not_found");
+  // Explanations follow the level of the grammar lesson, not the roadmap unit.
+  if (grammar) ctx.stage = stageOfGrammarLevel(grammar.level);
+
   const e = env();
   const model = tutorModelFor(ctx.stage, { light: e.AI_MODEL_LIGHT, main: e.AI_MODEL_MAIN });
   const roleplay = body.mode === "roleplay" ? ctx.lesson?.content.roleplay : undefined;
@@ -38,7 +47,7 @@ export async function POST(req: Request) {
 
   const userContent = [
     renderLearnerState(ctx),
-    renderLessonData(ctx),
+    grammar ? renderGrammarContext(grammar) : renderLessonData(ctx),
     roleplay ? `ROLEPLAY: scenario="${roleplay.scenario}"; you are ${roleplay.tutor_role}; learner goal: ${roleplay.learner_goal}\n${ROLEPLAY_ADDENDUM}` : "",
     recent ? `RECENT TURNS:\n${recent}` : "",
     `LEARNER MESSAGE:\n<<<\n${body.message}\n>>>`,
@@ -57,7 +66,7 @@ export async function POST(req: Request) {
     supabase,
     userId: user.id,
     lessonId: ctx.lesson?.id ?? null,
-    mock: () => mockTutorTurn(body.message, ctx.lesson?.objective ?? "luyện tập tự do"),
+    mock: () => grammar ? mockGrammarTurn(body.message, grammar) : mockTutorTurn(body.message, ctx.lesson?.objective ?? "luyện tập tự do"),
     summarize: (t) => `${t.corrections.length} corrections; next: ${t.next_task.instruction}`,
   });
 

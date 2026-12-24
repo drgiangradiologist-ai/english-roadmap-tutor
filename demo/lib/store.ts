@@ -3,6 +3,7 @@ import { lessons as seedLessons, units as seedUnits, vocab as seedVocab } from "
 import { vocabKey } from "@/content/vocab-key";
 import type { Correction } from "@/lib/ai/schemas";
 import type { LearnerProfileRow, LessonRow, ProgressRow, UnitRow, VocabRow } from "@/lib/curriculum/types";
+import { GRAMMAR_STATUSES, type GrammarProgressRow } from "@/lib/grammar/types";
 import { NEW_CARD_STATE, type SrsState } from "@/lib/srs/sm2";
 import { LEGACY_VOCAB_KEYS } from "./legacy-vocab";
 
@@ -34,6 +35,8 @@ export interface DemoState {
   progress: ProgressRow[];
   cards: DemoCard[];
   errors: DemoError[];
+  /** Grammar module progress. Missing on data saved before the module existed. */
+  grammar?: GrammarProgressRow[];
 }
 
 /** Storage key stays the same forever so saved progress is never lost; the shape is versioned instead. */
@@ -44,11 +47,11 @@ export const units = seedUnits as unknown as UnitRow[];
 export const lessons = seedLessons as unknown as LessonRow[];
 export const vocab: VocabRow[] = seedVocab.map((v) => ({ ...v, ipa_source: v.ipa_source ?? "unverified", id: vocabKey(v) }));
 
-const empty = (): DemoState => ({ version: STATE_VERSION, profile: null, progress: [], cards: [], errors: [] });
+const empty = (): DemoState => ({ version: STATE_VERSION, profile: null, progress: [], cards: [], errors: [], grammar: [] });
 
 /** Upgrades saved data in place. Version 1 cards pointed at vocab by array index ("v12"). */
 export function migrate(raw: DemoState): DemoState {
-  const state: DemoState = { ...empty(), ...raw, cards: raw.cards ?? [], progress: raw.progress ?? [], errors: raw.errors ?? [] };
+  const state: DemoState = { ...empty(), ...raw, cards: raw.cards ?? [], progress: raw.progress ?? [], errors: raw.errors ?? [], grammar: raw.grammar ?? [] };
   if ((raw.version ?? 1) < 2) {
     state.cards = state.cards.map((c) => {
       const m = c.card_type === "vocab" ? /^v(\d+)$/.exec(c.ref) : null;
@@ -102,6 +105,7 @@ export function parseImport(text: string): DemoState {
   if (s.profile !== null && (typeof s.profile !== "object" || !s.profile || typeof (s.profile as { stage?: unknown }).stage !== "string")) throw new Error("Hồ sơ người học trong tệp không hợp lệ.");
   if (!s.progress.every((p) => p && typeof p.lesson_id === "string" && typeof p.status === "string")) throw new Error("Dữ liệu tiến độ bài học không hợp lệ.");
   if (!s.cards.every((c) => c && typeof c.ref === "string" && typeof c.due_at === "string")) throw new Error("Dữ liệu thẻ ôn không hợp lệ.");
+  if (s.grammar !== undefined && !(Array.isArray(s.grammar) && s.grammar.every((g) => g && typeof g.topic_id === "string" && (GRAMMAR_STATUSES as readonly string[]).includes(g.status)))) throw new Error("Dữ liệu tiến độ ngữ pháp không hợp lệ.");
   return migrate(s as DemoState);
 }
 

@@ -35,7 +35,7 @@ export default function Home() {
           );
         })}
       </section>
-      {state && <DataTools hasData={started || state.progress.length > 0 || state.cards.length > 0} onChange={refresh} />}
+      {state && <DataTools hasData={started || state.progress.length > 0 || state.cards.length > 0 || !!state.grammar?.length} onChange={refresh} />}
       <p className="text-sm text-slate-600">Mẹo: phần nói dùng nhận diện giọng nói của trình duyệt, chạy tốt nhất trên Chrome hoặc Edge.</p>
     </div>
   );
