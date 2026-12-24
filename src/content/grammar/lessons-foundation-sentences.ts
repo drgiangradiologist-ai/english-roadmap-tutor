@@ -276,7 +276,7 @@ export const foundationSentenceLessons: GrammarLessonInput[] = [
       ] },
     ],
     exceptions: [
-      { level: "A2", title: "Danh sách: theo danh từ đứng gần nhất", detail: "There is a bed and two chairs. Động từ thường hòa hợp với danh từ đứng ngay sau nó (a bed).", examTrap: true },
+      { level: "A2", title: "Khi liệt kê nhiều thứ", detail: "Khi nói, người ta thường dùng There is / There's nếu vật đầu tiên là số ít: There is a bed and two chairs. Văn viết trang trọng có thể dùng There are." },
       { level: "A1", title: "Danh từ không đếm được đi với is", detail: "There is some water. There is a lot of information.", examTrap: true },
       { level: "A2", title: "no thay cho not any", detail: "There are no seats = There aren't any seats. Không dùng not và no cùng lúc." },
     ],

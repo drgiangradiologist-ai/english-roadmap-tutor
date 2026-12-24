@@ -9,6 +9,7 @@ import { GRAMMAR_STATUSES, STATUS_LABEL, TIER_CONFIG, type GrammarLesson } from 
 import { LevelBadge, RegisterBadge } from "./badges";
 import { MindMap } from "./MindMap";
 import { QuickCheck } from "./QuickCheck";
+import { ReviewNote } from "./ReviewNote";
 import { Timeline } from "./Timeline";
 import { useGrammarProgress } from "./useGrammarProgress";
 
@@ -170,6 +171,8 @@ function LessonBody({ lesson }: { lesson: GrammarLesson }) {
           </Part>
 
           <Part n={8}><QuickCheck lesson={lesson} onSaved={put} /></Part>
+
+          <ReviewNote lessonId={lesson.id} />
 
           <section className="card space-y-3 bg-lilac">
             <button type="button" className="btn-primary w-full sm:w-auto" onClick={askTutor}>💬 Hỏi trợ lý sâu hơn về bài này</button>

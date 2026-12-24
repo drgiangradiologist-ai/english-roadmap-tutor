@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { cheatSheets, getGrammarLesson, grammarLessons, grammarTopics } from "@/content/grammar";
+import { grammarReviews } from "@/content/grammar/sources";
 import { validateGrammar } from "@/content/grammar/validate";
 import { TutorTurnSchema } from "@/lib/ai/schemas";
 import { applyScore, applyStatus, gradeQuickCheck, isCorrect, type QuickAnswer } from "@/lib/grammar/progress";
@@ -17,6 +18,14 @@ describe("grammar content", () => {
   });
   it("has a full lesson for every topic in the catalogue", () => {
     expect(grammarTopics.filter((t) => !getGrammarLesson(t.id)).map((t) => t.id)).toEqual([]);
+  });
+  it("says for every lesson which sources it was compared with", () => {
+    expect(Object.keys(grammarReviews).sort()).toEqual(grammarTopics.map((t) => t.id).sort());
+    for (const [id, r] of Object.entries(grammarReviews)) {
+      expect(r.sources.length, id).toBeGreaterThan(0);
+      expect(r.sources.every((s) => URL.canParse(s.url)), id).toBe(true);
+      if (r.status === "partial") expect(r.unconfirmed.length, id).toBeGreaterThan(0);
+    }
   });
   it("has module-wide sheets for irregular verbs and prepositions", () => {
     expect(cheatSheets.filter((c) => c.scope === "ALL").map((c) => c.id)).toEqual(["irregular-verbs", "adj-prep", "verb-prep"]);

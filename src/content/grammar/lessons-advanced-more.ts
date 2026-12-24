@@ -37,8 +37,8 @@ export const advancedMoreLessons: GrammarLessonInput[] = [
       ] },
     ],
     exceptions: [
-      { level: "C1", title: "Động từ sau who/that theo phần được nhấn", detail: "It is the images that are unclear (không phải is). Nhưng to be sau It luôn là is/was.", examTrap: true },
-      { level: "C1", title: "Không dùng when/where thay that", detail: "It was in 2020 that we met. Dùng when ở đây không tự nhiên trong văn trang trọng.", examTrap: true },
+      { level: "C1", title: "Động từ sau who/that theo phần được nhấn", detail: "It is the images that are unclear (không phải is). Nhưng to be ngay sau It luôn ở số ít.", examTrap: true },
+      { level: "C1", title: "that hay when, where", detail: "It was in 2020 that we met. Khi nhấn thời gian hoặc nơi chốn, người bản xứ cũng dùng when, where; trong bài viết và bài thi, that là lựa chọn an toàn." },
       { level: "C1", title: "Đại từ được nhấn", detail: "Trang trọng: It was I who called. Khi nói: It was me who called." },
     ],
     contrasts: [
@@ -103,7 +103,7 @@ export const advancedMoreLessons: GrammarLessonInput[] = [
       ] },
     ],
     exceptions: [
-      { level: "C1", title: "Có thể thêm should", detail: "Anh–Anh hay nói We recommend that she should see… hoặc dùng thì thường. Anh–Mỹ và văn trang trọng ưu tiên nguyên mẫu." },
+      { level: "C1", title: "Không phải lúc nào cũng bắt buộc", detail: "Sau recommend, insist vẫn gặp động từ chia bình thường (that she sees), và tiếng Anh–Anh hay thêm should (that she should see). Văn trang trọng ưu tiên nguyên mẫu." },
       { level: "C1", title: "suggest, insist có hai nghĩa", detail: "Đề nghị: He suggested that she rest. Cho thấy, khẳng định sự thật: The scan suggests that she has pneumonia (chia thì bình thường).", examTrap: true },
       { level: "B2", title: "hope không phải wish", detail: "Điều có thể xảy ra dùng hope: I hope you feel better soon, không dùng wish.", examTrap: true },
     ],
@@ -113,7 +113,7 @@ export const advancedMoreLessons: GrammarLessonInput[] = [
     ],
     tips: ["Sau recommend that…, hình dung có chữ should bị ẩn: that he (should) be.", "wish luôn 'lùi một bước' so với sự thật."],
     vietlishWarnings: [
-      { wrong: "I recommend that he sees a doctor.", correct: "I recommend that he see a doctor.", why: "Trong văn trang trọng, sau recommend that dùng động từ nguyên mẫu. (Anh–Anh thân mật vẫn có người dùng sees.)" },
+      { wrong: "I recommend that he to see a doctor.", correct: "I recommend that he see a doctor.", why: "Sau recommend that + chủ ngữ là động từ nguyên mẫu, không có to." },
       { wrong: "I wish I can help you.", correct: "I wish I could help you.", why: "wish cần lùi thì: can → could.", vietlish: "'Ước gì tôi có thể giúp' không có dấu hiệu lùi thì." },
       { wrong: "I wish you will be better soon.", correct: "I hope you will be better soon.", why: "Điều có thể xảy ra dùng hope.", vietlish: "'Chúc' và 'mong' đều bị dịch thành wish." },
       { wrong: "The report suggests that he have a fracture.", correct: "The report suggests that he has a fracture.", why: "suggest nghĩa là 'cho thấy' thì chia bình thường." },
@@ -123,7 +123,7 @@ export const advancedMoreLessons: GrammarLessonInput[] = [
       { type: "choice", prompt: "I wish I ___ you yesterday.", options: ["called", "had called", "would call"], answerIndex: 1, explanation: "Trái với quá khứ: had + V3." },
       { type: "choice", prompt: "It's high time we ___ the old machine.", options: ["replace", "replaced", "will replace"], answerIndex: 1, explanation: "It's (high) time + S + quá khứ đơn." },
       { type: "choice", prompt: "The CT suggests that the patient ___ appendicitis.", options: ["have", "has", "had had"], answerIndex: 1, explanation: "suggest ở đây nghĩa là 'cho thấy' nên chia thì bình thường." },
-      { type: "choice", prompt: "The doctor insisted that he ___ alcohol.", options: ["not drink", "doesn't drink", "not to drink"], answerIndex: 0, explanation: "Yêu cầu, phủ định: that + S + not + V nguyên mẫu." },
+      { type: "choice", prompt: "The doctor insisted that he ___ alcohol.", options: ["not drink", "not drinks", "not to drink"], answerIndex: 0, explanation: "Yêu cầu, phủ định: that + S + not + V nguyên mẫu." },
     ],
   },
   {
@@ -320,7 +320,7 @@ export const advancedMoreLessons: GrammarLessonInput[] = [
       { title: "Tỉnh lược", level: "B2", rows: [
         { kind: "Cấu trúc", pattern: "trợ động từ, bỏ phần sau", example: "I haven't finished, but she has." },
         { kind: "Cấu trúc", pattern: "to, bỏ động từ", example: "You can leave if you want to." },
-        { kind: "Cấu trúc", pattern: "bỏ chủ ngữ và be sau when/if/although", example: "Take one tablet when (it is) needed." },
+        { kind: "Cấu trúc", pattern: "cụm rút gọn: when/if + V3 hoặc tính từ", example: "Take one tablet when needed. Call me if necessary." },
       ] },
       { title: "Thay thế danh từ", level: "B2", rows: [
         { kind: "Cấu trúc", pattern: "a/the/this + (tính từ) + one(s)", example: "This image is clearer than the old one." },
