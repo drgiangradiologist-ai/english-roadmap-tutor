@@ -21,7 +21,7 @@ export default function WritingPage() {
       <div className="flex flex-wrap gap-2">
         {tasks.map((l) => <button key={l.id} onClick={() => setPick(l.id)} className={l.id === selected?.id ? "btn-primary px-3 py-1" : "btn-ghost px-3 py-1"}>{l.title}</button>)}
       </div>
-      {selected?.content.writing_task ? <WritingCoach key={selected.id} lessonId={selected.id} task={selected.content.writing_task} /> : <p className="text-sm text-slate-500">Chưa có bài viết nào được mở khoá.</p>}
+      {selected?.content.writing_task ? <WritingCoach key={selected.id} lessonId={selected.id} task={selected.content.writing_task} /> : <p className="text-sm text-slate-600">Chưa có bài viết nào được mở khoá.</p>}
     </div>
   );
 }

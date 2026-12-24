@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { TutorTurn } from "@/lib/ai/schemas";
 import type { Stage } from "@/lib/curriculum/types";
 import { CorrectionList } from "./CorrectionList";
@@ -25,6 +25,16 @@ export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage }: { less
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // Phones: the tutor is a bottom drawer. Desktop (lg+): it is a sticky side panel.
+  const [open, setOpen] = useState(false);
+  const corrections = messages.filter((m) => m.turn).length;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -61,37 +71,55 @@ export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage }: { less
   }
 
   return (
-    <aside className="card flex h-[70vh] flex-col gap-3 lg:sticky lg:top-20">
-      <div className="flex items-center justify-between">
-        <h2 className="font-semibold">AI Tutor</h2>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-expanded={open}
+        aria-controls="tutor-pane"
+        className="btn-primary fixed right-4 bottom-24 z-30 rounded-full px-5 py-3 text-base shadow-xl lg:hidden"
+      >
+        💬 Hỏi Tutor{corrections > 0 && <span className="rounded-full bg-white/25 px-2 text-sm">{corrections}</span>}
+      </button>
+      {open && <div aria-hidden className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[2px] lg:hidden" onClick={() => setOpen(false)} />}
+    <aside
+      id="tutor-pane"
+      aria-label="AI Tutor"
+      className={`card flex flex-col gap-3 ${open ? "fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] animate-sheet rounded-b-none pb-[max(1rem,env(safe-area-inset-bottom))]" : "hidden"} lg:sticky lg:top-24 lg:z-auto lg:flex lg:h-[75vh] lg:animate-none lg:rounded-3xl`}
+    >
+      <div aria-hidden className="mx-auto -mt-2 h-1.5 w-12 rounded-full bg-slate-200 lg:hidden" />
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="whitespace-nowrap text-lg font-bold">💬 AI Tutor</h2>
         {hasRoleplay && (
-          <div className="flex gap-1 text-xs">
-            <button className={mode === "lesson" ? "btn-primary px-2 py-1" : "btn-ghost px-2 py-1"} onClick={() => setMode("lesson")}>Hướng dẫn</button>
-            <button className={mode === "roleplay" ? "btn-primary px-2 py-1" : "btn-ghost px-2 py-1"} onClick={() => setMode("roleplay")}>Đóng vai</button>
+          <div className="ml-auto flex gap-1 text-sm">
+            <button aria-pressed={mode === "lesson"} className={`${mode === "lesson" ? "btn-primary" : "btn-ghost"} min-h-9 whitespace-nowrap px-3 py-1 text-sm`} onClick={() => setMode("lesson")}>Hướng dẫn</button>
+            <button aria-pressed={mode === "roleplay"} className={`${mode === "roleplay" ? "btn-primary" : "btn-ghost"} min-h-9 whitespace-nowrap px-3 py-1 text-sm`} onClick={() => setMode("roleplay")}>Đóng vai</button>
           </div>
         )}
+        <button type="button" onClick={() => setOpen(false)} className="btn-ghost min-h-9 px-3 py-1 text-sm lg:hidden" aria-label="Đóng Tutor">✕</button>
       </div>
-      {mode === "roleplay" && roleplayGoal && <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900">🎭 Nhiệm vụ: {roleplayGoal}</p>}
+      {mode === "roleplay" && roleplayGoal && <p className="rounded-2xl bg-lemon p-3 text-sm text-amber-950">🎭 Nhiệm vụ: {roleplayGoal}</p>}
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto pr-1">
         {messages.map((m, i) => (
-          <div key={i} className={m.role === "learner" ? "ml-8 rounded-2xl bg-brand-600 p-3 text-sm text-white" : `mr-4 space-y-2 rounded-2xl p-3 text-sm ${m.fallback ? "bg-amber-50 text-amber-900" : "bg-slate-100"}`}>
+          <div key={i} className={m.role === "learner" ? "ml-8 animate-rise rounded-3xl rounded-br-lg bg-brand-600 p-3 text-white" : `mr-4 animate-rise space-y-2 rounded-3xl rounded-bl-lg p-3 ${m.fallback ? "bg-lemon text-amber-950" : "bg-lilac text-slate-900"}`}>
             <p className="whitespace-pre-wrap">{m.content}</p>
             {m.turn && (
               <>
                 <CorrectionList corrections={m.turn.corrections} />
-                {m.turn.accent_note && <p className="rounded-lg bg-white p-2 text-xs text-slate-600">🇬🇧/🇺🇸 {m.turn.accent_note}</p>}
-                <p className="rounded-lg border border-brand-100 bg-white p-2 text-xs"><strong>Việc tiếp theo:</strong> {m.turn.next_task.instruction}</p>
+                {m.turn.accent_note && <p className="rounded-2xl bg-white p-2 text-sm text-slate-700">🇬🇧/🇺🇸 {m.turn.accent_note}</p>}
+                <p className="rounded-2xl border-2 border-brand-200 bg-white p-2 text-sm"><strong>👉 Việc tiếp theo:</strong> {m.turn.next_task.instruction}</p>
               </>
             )}
           </div>
         ))}
-        {busy && <p className="text-xs text-slate-500">Tutor đang trả lời…</p>}
+        {busy && <p className="text-sm text-slate-600">Tutor đang trả lời…</p>}
       </div>
-      {notice && <p className="text-xs text-amber-700">{notice}</p>}
+      {notice && <p className="text-sm text-amber-800">{notice}</p>}
       <form onSubmit={send} className="flex gap-2">
         <input className="input" value={input} maxLength={1000} onChange={(e) => setInput(e.target.value)} placeholder={mode === "roleplay" ? "Lời thoại của bạn…" : "Viết câu trả lời bằng tiếng Anh…"} />
         <button className="btn-primary" disabled={busy || !input.trim()}>Gửi</button>
       </form>
     </aside>
+    </>
   );
 }

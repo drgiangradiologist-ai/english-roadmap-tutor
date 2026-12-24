@@ -161,7 +161,7 @@ export function PlacementFlow({ items: baseItems, availableDomains }: { items: P
         <p className="text-6xl font-extrabold text-brand-700">{result.placement.level}</p>
         <div className="grid grid-cols-2 gap-2 text-left sm:grid-cols-4">
           {Object.entries(s).map(([k, v]) => (
-            <div key={k} className="rounded-2xl bg-slate-50 p-3">
+            <div key={k} className="rounded-2xl bg-brand-50/60 p-3">
               <p className="text-sm text-slate-600">{SECTION_LABEL[k as keyof typeof SECTION_LABEL]}</p>
               <p className="text-lg font-bold">{v === null ? "Chưa đánh giá" : `${Math.round(v * 100)}%`}</p>
             </div>

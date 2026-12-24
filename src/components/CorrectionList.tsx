@@ -12,9 +12,9 @@ export function CorrectionList({ corrections }: { corrections: Correction[] }) {
   return (
     <ul className="space-y-2">
       {corrections.map((c, i) => (
-        <li key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-sm">
+        <li key={i} className="rounded-2xl border border-slate-200 bg-brand-50/60 p-2 text-sm">
           <span className={`chip mr-2 ${TYPE_STYLE[c.error_type]}`}>{c.error_type}</span>
-          <s className="text-red-600">{c.original}</s> → <strong className="text-green-700">{c.correction}</strong>
+          <s className="text-rose-700">{c.original}</s> → <strong className="text-green-700">{c.correction}</strong>
           <p className="mt-1 text-slate-600">{c.explanation}</p>
         </li>
       ))}

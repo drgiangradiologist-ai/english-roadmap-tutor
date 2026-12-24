@@ -33,7 +33,7 @@ export default function ReviewPage() {
         <div className="flex flex-wrap gap-2 text-sm">
           <button onClick={() => setType(null)} className={!type ? "btn-primary px-3 py-1" : "btn-ghost px-3 py-1"}>Tất cả</button>
           {ERROR_TYPES.map((t) => <button key={t} onClick={() => setType(t)} className={type === t ? "btn-primary px-3 py-1" : "btn-ghost px-3 py-1"}>{TYPE_VI[t]}</button>)}
-          <button onClick={() => setShowResolved((s) => !s)} className="ml-auto text-slate-500 underline">{showResolved ? "Ẩn lỗi đã khắc phục" : "Hiện cả lỗi đã khắc phục"}</button>
+          <button onClick={() => setShowResolved((s) => !s)} className="ml-auto text-slate-600 underline">{showResolved ? "Ẩn lỗi đã khắc phục" : "Hiện cả lỗi đã khắc phục"}</button>
         </div>
         {errors.length ? (
           <ul className="space-y-2">
@@ -41,15 +41,15 @@ export default function ReviewPage() {
               <li key={e.id} className={`card text-sm ${e.resolved ? "opacity-60" : ""}`}>
                 <div className="flex items-center justify-between">
                   <span className="chip bg-slate-100 text-slate-700">{TYPE_VI[e.error_type]}</span>
-                  <span className="text-xs text-slate-500">lặp {e.occurrences}× · {e.source}{e.resolved && " · đã khắc phục"}</span>
+                  <span className="text-sm text-slate-600">lặp {e.occurrences}× · {e.source}{e.resolved && " · đã khắc phục"}</span>
                 </div>
-                <p className="mt-1"><s className="text-red-600">{e.original}</s> → <strong className="text-green-700">{e.correction}</strong></p>
+                <p className="mt-1"><s className="text-rose-700">{e.original}</s> → <strong className="text-green-700">{e.correction}</strong></p>
                 <p className="text-slate-600">{e.explanation}</p>
-                {e.rule && <p className="text-xs text-slate-500">Quy tắc: {e.rule}</p>}
+                {e.rule && <p className="text-sm text-slate-600">Quy tắc: {e.rule}</p>}
               </li>
             ))}
           </ul>
-        ) : <p className="text-sm text-slate-500">Chưa có lỗi nào. Lỗi từ AI Tutor, Writing Coach và Speaking Lab sẽ tự động xuất hiện ở đây.</p>}
+        ) : <p className="text-sm text-slate-600">Chưa có lỗi nào. Lỗi từ AI Tutor, Writing Coach và Speaking Lab sẽ tự động xuất hiện ở đây.</p>}
       </section>
     </div>
   );

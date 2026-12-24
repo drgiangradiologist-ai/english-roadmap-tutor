@@ -7,7 +7,7 @@ async function LoginBody({ searchParams }: { searchParams: PageProps<"/login">["
   const error = typeof params.error === "string" ? params.error : null;
   return (
     <>
-      {error && <p className="rounded-lg bg-red-50 p-2 text-sm text-red-700">Liên kết không hợp lệ hoặc đã hết hạn. Hãy thử lại.</p>}
+      {error && <p className="rounded-xl bg-red-50 p-2 text-sm text-red-700">Liên kết không hợp lệ hoặc đã hết hạn. Hãy thử lại.</p>}
       <LoginForm next={next} />
     </>
   );

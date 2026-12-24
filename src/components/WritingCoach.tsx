@@ -49,15 +49,15 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
       <ul className="flex flex-wrap gap-1">{task.criteria.map((c) => <li key={c} className="chip bg-slate-100 text-slate-600">{c}</li>)}</ul>
       <textarea className="input min-h-40" value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} placeholder="Tự viết trước — Coach chỉ chấm và gợi ý sau khi bạn đã thử." />
       <div className="flex items-center justify-between text-sm">
-        <span className={words < task.min_words ? "text-slate-500" : "text-green-700"}>{words}/{task.min_words} từ</span>
+        <span className={words < task.min_words ? "text-slate-600" : "text-green-700"}>{words}/{task.min_words} từ</span>
         <button className="btn-primary" disabled={busy || words === 0} onClick={submit}>{busy ? "Đang chấm…" : "Chấm bài"}</button>
       </div>
-      {message && <p className="rounded-lg bg-amber-50 p-2 text-sm text-amber-900">{message}</p>}
+      {message && <p className="rounded-xl bg-amber-50 p-2 text-sm text-amber-900">{message}</p>}
       {check && (
         <div className="space-y-3">
           <ul className="space-y-1.5">
             {check.checklist.map((c) => (
-              <li key={c.id} className={`flex items-start gap-2 rounded-xl p-2 text-sm ${c.ok ? "bg-green-50 text-green-900" : "bg-rose-50 text-rose-900"}`}>
+              <li key={c.id} className={`flex items-start gap-2 rounded-2xl p-2 text-sm ${c.ok ? "bg-green-50 text-green-900" : "bg-rose-50 text-rose-900"}`}>
                 <span aria-hidden>{c.ok ? "✅" : "⬜"}</span>
                 <span><strong>{c.label}</strong> · {c.detail}</span>
               </li>
@@ -65,16 +65,16 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
           </ul>
           <p className="text-sm text-slate-700">{check.summary}</p>
           <CorrectionList corrections={check.corrections} />
-          <p className="rounded-lg border border-brand-100 p-2 text-sm"><strong>Việc tiếp theo:</strong> {check.next_task.instruction}</p>
-          {check.corrections.length > 0 && <p className="text-xs text-slate-500">Các lỗi trên đã được lưu vào Sổ lỗi và sẽ quay lại trong phần Ôn tập.</p>}
+          <p className="rounded-xl border border-brand-100 p-2 text-sm"><strong>Việc tiếp theo:</strong> {check.next_task.instruction}</p>
+          {check.corrections.length > 0 && <p className="text-sm text-slate-600">Các lỗi trên đã được lưu vào Sổ lỗi và sẽ quay lại trong phần Ôn tập.</p>}
         </div>
       )}
       {feedback && (
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {(Object.keys(CRITERIA_VI) as (keyof WritingFeedback["scores"])[]).map((k) => (
-              <div key={k} className="rounded-xl bg-slate-50 p-2 text-sm">
-                <p className="text-slate-500">{CRITERIA_VI[k]}</p>
+              <div key={k} className="rounded-2xl bg-brand-50/60 p-2 text-sm">
+                <p className="text-slate-600">{CRITERIA_VI[k]}</p>
                 <p className="text-lg font-semibold">{feedback.scores[k]}/5</p>
               </div>
             ))}
@@ -82,14 +82,14 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
           <p className="text-sm">{feedback.summary}</p>
           <CorrectionList corrections={feedback.corrections} />
           <div className="space-y-2">
-            <div className="flex gap-1 text-xs">
+            <div className="flex gap-1 text-sm">
               <button className={view === "natural" ? "btn-primary px-2 py-1" : "btn-ghost px-2 py-1"} onClick={() => setView("natural")}>Bản tự nhiên</button>
               <button className={view === "formal" ? "btn-primary px-2 py-1" : "btn-ghost px-2 py-1"} onClick={() => setView("formal")}>Bản trang trọng</button>
             </div>
-            <p className="whitespace-pre-wrap rounded-xl border border-slate-200 p-3 text-sm">{view === "natural" ? feedback.rewrite_natural : feedback.rewrite_formal}</p>
+            <p className="whitespace-pre-wrap rounded-2xl border border-slate-200 p-3 text-sm">{view === "natural" ? feedback.rewrite_natural : feedback.rewrite_formal}</p>
           </div>
-          <p className="rounded-lg border border-brand-100 p-2 text-sm"><strong>Việc tiếp theo:</strong> {feedback.next_task.instruction}</p>
-          <p className="text-xs text-slate-500">Các lỗi trên đã được lưu vào Sổ lỗi và sẽ quay lại trong phần Ôn tập.</p>
+          <p className="rounded-xl border border-brand-100 p-2 text-sm"><strong>Việc tiếp theo:</strong> {feedback.next_task.instruction}</p>
+          <p className="text-sm text-slate-600">Các lỗi trên đã được lưu vào Sổ lỗi và sẽ quay lại trong phần Ôn tập.</p>
         </div>
       )}
     </section>

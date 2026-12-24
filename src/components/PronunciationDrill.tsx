@@ -50,15 +50,15 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
   }
 
   return (
-    <div className={`space-y-2 rounded-xl border border-slate-200 ${compact ? "p-3" : "p-4"}`}>
+    <div className={`space-y-2 rounded-2xl border border-slate-200 ${compact ? "p-3" : "p-4"}`}>
       <p className={compact ? "text-sm font-medium" : "text-lg font-medium"}>{target}</p>
       {isPlaceholder ? (
-        <p className="text-xs text-slate-500">Câu mở — hãy trả lời trong khung AI Tutor (chế độ Đóng vai) thay vì chấm phát âm.</p>
+        <p className="text-sm text-slate-600">Câu mở — hãy trả lời trong khung AI Tutor (chế độ Đóng vai) thay vì chấm phát âm.</p>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
             <button className="btn-ghost px-2 py-1" onClick={() => playTts(target, accent, speed)}>🔊 Nghe mẫu</button>
-            <span className="text-slate-500">Tốc độ shadowing:</span>
+            <span className="text-slate-600">Tốc độ shadowing:</span>
             {SPEEDS.map((s) => (
               <button key={s} onClick={() => setSpeed(s)} className={`rounded px-2 py-0.5 ${speed === s ? "bg-brand-600 text-white" : "bg-slate-100"}`}>{s}×</button>
             ))}
@@ -78,11 +78,11 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
           ) : (
             <p className="text-sm text-amber-800">Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome hoặc Edge). Bạn vẫn có thể nghe mẫu và nói theo.</p>
           )}
-          {sr.error && <p className="text-xs text-red-600">{sr.error}</p>}
+          {sr.error && <p className="text-sm text-rose-700">{sr.error}</p>}
           {result && (
-            <div className="space-y-2 rounded-lg bg-slate-50 p-2">
+            <div className="space-y-2 rounded-xl bg-brand-50/60 p-2">
               {result.diff.length > 0 && <DiffView diff={result.diff} />}
-              {result.diff.length > 0 && <p className="text-xs text-slate-600">Máy nhận ra đúng {Math.round(result.accuracy * 100)}% số từ. Đây là độ nhận diện của trình duyệt, không phải điểm phát âm của giáo viên.</p>}
+              {result.diff.length > 0 && <p className="text-sm text-slate-600">Máy nhận ra đúng {Math.round(result.accuracy * 100)}% số từ. Đây là độ nhận diện của trình duyệt, không phải điểm phát âm của giáo viên.</p>}
               {result.feedback && (
                 <>
                   <p className="text-sm">{result.feedback.summary}</p>
@@ -91,7 +91,7 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
                       <li key={k}><strong>{i.word}</strong>{i.heard_as && <> (nghe thành “{i.heard_as}”)</>}: {i.tip}</li>
                     ))}
                   </ul>
-                  <p className="text-xs"><strong>Việc tiếp theo:</strong> {result.feedback.next_task.instruction}</p>
+                  <p className="text-sm"><strong>Việc tiếp theo:</strong> {result.feedback.next_task.instruction}</p>
                 </>
               )}
               {result.message && <p className="text-sm text-amber-800">{result.message}</p>}

@@ -27,7 +27,7 @@ export default async function WritingPage({ searchParams }: PageProps<"/writing"
       {selected?.content.writing_task ? (
         <WritingCoach key={selected.id} lessonId={selected.id} task={selected.content.writing_task} />
       ) : (
-        <p className="text-sm text-slate-500">Chưa có bài viết nào được mở khoá.</p>
+        <p className="text-sm text-slate-600">Chưa có bài viết nào được mở khoá.</p>
       )}
     </div>
   );

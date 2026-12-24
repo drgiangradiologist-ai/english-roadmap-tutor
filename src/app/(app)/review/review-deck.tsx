@@ -29,7 +29,7 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
     return (
       <div className="card space-y-2 text-center">
         <p className="text-lg font-semibold">{cards.length ? "Xong phiên ôn tập! 🎉" : "Không có thẻ nào đến hạn."}</p>
-        <p className="text-sm text-slate-500">Thẻ mới được thêm khi bạn mở bài học và khi AI ghi nhận lỗi.</p>
+        <p className="text-sm text-slate-600">Thẻ mới được thêm khi bạn mở bài học và khi AI ghi nhận lỗi.</p>
         <button className="btn-ghost" onClick={() => router.refresh()}>Tải lại</button>
       </div>
     );
@@ -45,14 +45,14 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
 
   return (
     <div className="card space-y-4">
-      <div className="flex justify-between text-xs text-slate-500">
+      <div className="flex justify-between text-sm text-slate-600">
         <span>{card.card_type === "vocab" ? "Từ vựng" : "Lỗi cần sửa"}</span>
         <span>{index + 1}/{cards.length}</span>
       </div>
       <p className="min-h-16 whitespace-pre-wrap text-center text-xl font-semibold">{card.front}</p>
       {flipped ? (
         <>
-          <p className="ipa whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-center text-sm">{card.back}</p>
+          <p className="ipa whitespace-pre-wrap rounded-2xl bg-brand-50/60 p-3 text-center text-sm">{card.back}</p>
           <div className="grid grid-cols-4 gap-2">
             {GRADES.map((x) => (
               <button key={x.g} disabled={busy} onClick={() => grade(x.g)} className={`btn text-white ${x.cls}`}>{x.l}</button>

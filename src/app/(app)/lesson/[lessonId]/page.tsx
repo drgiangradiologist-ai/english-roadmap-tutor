@@ -32,7 +32,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[lessonI
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <Link href="/roadmap" className="text-sm text-slate-500 hover:underline">← {unit.title_vi}</Link>
+          <Link href="/roadmap" className="text-sm text-slate-600 hover:underline">← {unit.title_vi}</Link>
           <h1 className="text-2xl font-bold">{lesson.title}</h1>
           <p className="text-sm text-slate-600">🎯 {lesson.objective}</p>
         </div>

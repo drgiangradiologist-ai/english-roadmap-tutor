@@ -49,7 +49,7 @@ export function AudioButton({ text, accent, speed = 1, label }: { text: string; 
     <button
       type="button"
       aria-label={`Nghe: ${text}`}
-      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-xs text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+      className="inline-flex min-h-9 items-center gap-1 whitespace-nowrap rounded-full border-2 border-brand-100 bg-white px-3 py-1 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 active:scale-95 disabled:opacity-50"
       disabled={busy}
       onClick={async () => {
         setBusy(true);

@@ -6,11 +6,13 @@ import { buildRoadmap, nextLessonFrom, type LessonState } from "@/lib/progress/u
 
 const SKILL_VI: Record<Skill, string> = { listening: "Nghe", speaking: "Nói", reading: "Đọc", writing: "Viết" };
 const STATE_STYLE: Record<LessonState, string> = {
-  locked: "border-slate-200 bg-slate-50 text-slate-400",
-  available: "border-brand-500 bg-white text-slate-900 hover:bg-brand-50",
+  locked: "border-transparent bg-white/60 text-slate-600",
+  available: "border-brand-500 bg-white text-slate-900 shadow-sm hover:-translate-y-0.5 hover:shadow-md",
   in_progress: "border-amber-400 bg-amber-50 text-slate-900 hover:bg-amber-100",
-  completed: "border-green-400 bg-green-50 text-slate-900 hover:bg-green-100",
+  completed: "border-emerald-400 bg-emerald-50 text-slate-900 hover:bg-emerald-100",
 };
+const STAGE_BG: Record<string, string> = { A1_A2: "bg-mint", B1: "bg-sky", B2: "bg-peach", C1_C2: "bg-lilac" };
+
 const STATE_ICON: Record<LessonState, string> = { locked: "🔒", available: "▶", in_progress: "◐", completed: "✓" };
 
 export default async function RoadmapPage() {
@@ -30,8 +32,8 @@ export default async function RoadmapPage() {
       <section className="grid gap-4 md:grid-cols-[2fr_1fr]">
         <div className="card flex flex-col justify-between gap-4">
           <div>
-            <p className="text-sm text-slate-500">Trình độ hiện tại · {profile.daily_minutes} phút/ngày</p>
-            <h1 className="text-2xl font-bold">{profile.level} · {STAGE_CONFIG[profile.stage!].label_vi}</h1>
+            <p className="text-sm text-slate-600">Trình độ hiện tại · {profile.daily_minutes} phút/ngày</p>
+            <h1 className="text-3xl font-extrabold">{profile.level} · {STAGE_CONFIG[profile.stage!].label_vi}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
             {next ? (
@@ -47,7 +49,7 @@ export default async function RoadmapPage() {
           {SKILLS.map((s) => (
             <div key={s} className="text-sm">
               <div className="flex justify-between"><span>{SKILL_VI[s]}</span><span>{profile.skill_mastery?.[s] ?? 0}%</span></div>
-              <div className="h-1.5 rounded bg-slate-100"><div className="h-1.5 rounded bg-brand-500" style={{ width: `${profile.skill_mastery?.[s] ?? 0}%` }} /></div>
+              <div className="h-2.5 rounded-full bg-brand-100"><div className="h-2.5 rounded-full bg-brand-500 transition-all duration-700" style={{ width: `${profile.skill_mastery?.[s] ?? 0}%` }} /></div>
             </div>
           ))}
         </div>
@@ -57,33 +59,33 @@ export default async function RoadmapPage() {
         {roadmap.map((stage) => {
           const cfg = STAGE_CONFIG[stage.stage];
           return (
-            <div key={stage.stage} className={`card space-y-3 ${stage.unlocked ? "" : "opacity-60"}`}>
+            <div key={stage.stage} className={`card space-y-3 ${STAGE_BG[stage.stage]} ${stage.unlocked ? "" : "opacity-70"}`}>
               <div>
-                <p className="text-xs font-semibold text-brand-600">{cfg.levels.join("–")} {stage.unlocked ? "" : "· 🔒"}</p>
-                <h2 className="font-semibold">{stage.label_vi}</h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm font-bold text-brand-700">{cfg.levels.join("–")} {stage.unlocked ? "" : "· 🔒"}</p>
+                <h2 className="text-lg font-bold">{stage.label_vi}</h2>
+                <p className="text-sm text-slate-600">
                   Nghe {cfg.weights.listening}% · Nói {cfg.weights.speaking}% · Đọc {cfg.weights.reading}% · Viết {cfg.weights.writing}%
                 </p>
-                {!stage.unlocked && <p className="mt-1 text-xs text-slate-500">Mở khoá khi đạt ≥80% bài ở chặng trước.</p>}
+                {!stage.unlocked && <p className="mt-1 text-sm text-slate-600">Mở khoá khi đạt ≥80% bài ở chặng trước.</p>}
               </div>
               {stage.units.map((u) => (
                 <div key={u.id} className="space-y-2">
-                  <p className="text-sm font-medium">{u.title_vi}</p>
+                  <p className="font-semibold">{u.title_vi}</p>
                   <ol className="space-y-1.5">
                     {u.lessons.map((l) => {
                       const inner = (
                         <>
-                          <span className="w-4 text-center">{STATE_ICON[l.state]}</span>
-                          <span className="flex-1 truncate">{l.title}</span>
-                          {l.score !== null && <span className="text-xs text-slate-500">{Math.round(l.score * 100)}%</span>}
+                          <span aria-hidden className="w-5 text-center">{STATE_ICON[l.state]}</span>
+                          <span className="flex-1">{l.title}</span>
+                          {l.score !== null && <span className="text-sm text-slate-600">{Math.round(l.score * 100)}%</span>}
                         </>
                       );
                       return (
                         <li key={l.id}>
                           {l.state === "locked" ? (
-                            <div className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-sm ${STATE_STYLE[l.state]}`}>{inner}</div>
+                            <div className={`flex items-center gap-2 rounded-xl border px-2 py-1.5 text-sm ${STATE_STYLE[l.state]}`}>{inner}</div>
                           ) : (
-                            <Link href={`/lesson/${l.id}`} className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-sm ${STATE_STYLE[l.state]}`}>{inner}</Link>
+                            <Link href={`/lesson/${l.id}`} className={`flex items-center gap-2 rounded-xl border px-2 py-1.5 text-sm ${STATE_STYLE[l.state]}`}>{inner}</Link>
                           )}
                         </li>
                       );
@@ -95,7 +97,7 @@ export default async function RoadmapPage() {
           );
         })}
       </section>
-      <p className="text-xs text-slate-500">
+      <p className="text-sm text-slate-600">
         <Link href="/onboarding" className="underline">Làm lại bài xếp lớp</Link>
       </p>
     </div>

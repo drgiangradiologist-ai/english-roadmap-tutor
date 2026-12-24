@@ -17,13 +17,13 @@ export function LoginForm({ next }: { next: string }) {
     setState(error ? "error" : "sent");
   }
 
-  if (state === "sent") return <p className="rounded-lg bg-green-50 p-3 text-sm text-green-800">Đã gửi! Hãy mở email và bấm vào liên kết để tiếp tục.</p>;
+  if (state === "sent") return <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">Đã gửi! Hãy mở email và bấm vào liên kết để tiếp tục.</p>;
 
   return (
     <form onSubmit={submit} className="space-y-3">
       <input type="email" required className="input" placeholder="ban@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       <button className="btn-primary w-full" disabled={state === "sending"}>{state === "sending" ? "Đang gửi…" : "Gửi liên kết đăng nhập"}</button>
-      {state === "error" && <p className="text-sm text-red-600">Không gửi được email. Kiểm tra địa chỉ và thử lại.</p>}
+      {state === "error" && <p className="text-sm text-rose-700">Không gửi được email. Kiểm tra địa chỉ và thử lại.</p>}
     </form>
   );
 }

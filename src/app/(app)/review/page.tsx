@@ -42,7 +42,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/review">)
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-3">
-        <h1 className="text-2xl font-bold">Ôn tập ngắt quãng {quick && <span className="text-base font-normal text-slate-500">(nhanh · 10 thẻ)</span>}</h1>
+        <h1 className="text-2xl font-bold">Ôn tập ngắt quãng {quick && <span className="text-base font-normal text-slate-600">(nhanh · 10 thẻ)</span>}</h1>
         <ReviewDeck cards={(cards ?? []) as DeckCard[]} />
       </section>
       <section className="space-y-3">
@@ -52,7 +52,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/review">)
           {ERROR_TYPES.map((t) => (
             <Link key={t} href={filterHref(t)} className={typeFilter === t ? "btn-primary px-3 py-1" : "btn-ghost px-3 py-1"}>{TYPE_VI[t]}</Link>
           ))}
-          <Link href={`/review?${new URLSearchParams({ ...(typeFilter ? { type: typeFilter } : {}), ...(showResolved ? {} : { resolved: "1" }) }).toString()}`} className="ml-auto text-slate-500 underline">
+          <Link href={`/review?${new URLSearchParams({ ...(typeFilter ? { type: typeFilter } : {}), ...(showResolved ? {} : { resolved: "1" }) }).toString()}`} className="ml-auto text-slate-600 underline">
             {showResolved ? "Ẩn lỗi đã khắc phục" : "Hiện cả lỗi đã khắc phục"}
           </Link>
         </div>
@@ -62,16 +62,16 @@ export default async function ReviewPage({ searchParams }: PageProps<"/review">)
               <li key={e.id} className={`card text-sm ${e.resolved ? "opacity-60" : ""}`}>
                 <div className="flex items-center justify-between">
                   <span className="chip bg-slate-100 text-slate-700">{TYPE_VI[e.error_type as ErrorType]}</span>
-                  <span className="text-xs text-slate-500">lặp {e.occurrences}× · {e.source}{e.resolved && " · đã khắc phục"}</span>
+                  <span className="text-sm text-slate-600">lặp {e.occurrences}× · {e.source}{e.resolved && " · đã khắc phục"}</span>
                 </div>
-                <p className="mt-1"><s className="text-red-600">{e.original}</s> → <strong className="text-green-700">{e.correction}</strong></p>
+                <p className="mt-1"><s className="text-rose-700">{e.original}</s> → <strong className="text-green-700">{e.correction}</strong></p>
                 <p className="text-slate-600">{e.explanation}</p>
-                {e.rule && <p className="text-xs text-slate-500">Quy tắc: {e.rule}</p>}
+                {e.rule && <p className="text-sm text-slate-600">Quy tắc: {e.rule}</p>}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-slate-500">Chưa có lỗi nào ở mục này. Lỗi từ AI Tutor, Writing Coach và Speaking Lab sẽ tự động xuất hiện ở đây.</p>
+          <p className="text-sm text-slate-600">Chưa có lỗi nào ở mục này. Lỗi từ AI Tutor, Writing Coach và Speaking Lab sẽ tự động xuất hiện ở đây.</p>
         )}
       </section>
     </div>

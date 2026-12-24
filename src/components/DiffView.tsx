@@ -12,7 +12,7 @@ export function DiffView({ diff }: { diff: DiffOp[] }) {
             </span>
           );
         if (d.op === "missing") return <span key={i} className="rounded bg-red-50 px-1 text-red-700 underline decoration-dotted" title="Thiếu">{d.target}</span>;
-        return <span key={i} className="rounded bg-slate-100 px-1 text-slate-500 line-through" title="Thừa">{d.actual}</span>;
+        return <span key={i} className="rounded bg-slate-100 px-1 text-slate-600 line-through" title="Thừa">{d.actual}</span>;
       })}
     </p>
   );

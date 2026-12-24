@@ -10,7 +10,7 @@ import { PronunciationDrill } from "./PronunciationDrill";
 import { WritingCoach } from "./WritingCoach";
 
 function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
-  if (!v.ipa_bre || !v.ipa_ame) return <span className="text-xs italic text-slate-400">Chưa có IPA đã kiểm chứng</span>;
+  if (!v.ipa_bre || !v.ipa_ame) return <span className="text-sm italic text-slate-600">Chưa có IPA đã kiểm chứng</span>;
   if (v.ipa_bre === v.ipa_ame) return <span className="ipa text-slate-700">{v.ipa_bre}</span>;
   const order: Accent[] = accent === "BrE" ? ["BrE", "AmE"] : ["AmE", "BrE"];
   return (
@@ -91,7 +91,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
             </div>
           </div>
           <p className="whitespace-pre-wrap leading-7">{c.input.text}</p>
-          {c.input.context && <p className="text-sm text-slate-500">💡 {c.input.context}</p>}
+          {c.input.context && <p className="text-sm text-slate-600">💡 {c.input.context}</p>}
           {c.input.translation_vi && (
             <button className="text-sm text-brand-600 underline" onClick={() => setShowVi((s) => !s)}>{showVi ? "Ẩn bản dịch" : "Xem bản dịch (sau khi đã thử hiểu)"}</button>
           )}
@@ -104,10 +104,10 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
           <h3 className="font-semibold">Từ vựng</h3>
           <ul className="grid gap-2 sm:grid-cols-2">
             {vocab.map((v) => (
-              <li key={v.id} className="rounded-xl border border-slate-200 p-3 text-sm">
+              <li key={v.id} className="rounded-2xl border border-slate-200 p-3 text-sm">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold">{v.headword} <span className="text-xs font-normal text-slate-500">{v.pos}</span>{v.domain && <span className="chip ml-1 bg-rose-50 text-rose-700">{v.domain}</span>}</p>
+                    <p className="font-semibold">{v.headword} <span className="text-sm font-normal text-slate-600">{v.pos}</span>{v.domain && <span className="chip ml-1 bg-rose-50 text-rose-700">{v.domain}</span>}</p>
                     <IpaLine v={v} accent={accent} />
                   </div>
                   <div className="flex gap-1">
@@ -116,7 +116,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
                   </div>
                 </div>
                 <p className="mt-1 text-slate-600">{v.meaning_vi}</p>
-                <p className="mt-1 italic">“{v.example_en}” <button className="text-xs not-italic text-brand-600" onClick={() => playTts(v.example_en, accent)}>🔊</button></p>
+                <p className="mt-1 italic">“{v.example_en}” <button className="text-sm not-italic text-brand-600" onClick={() => playTts(v.example_en, accent)}>🔊</button></p>
               </li>
             ))}
           </ul>
@@ -127,7 +127,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
         <section className="card space-y-2">
           <h3 className="font-semibold">Cặp âm dễ nhầm</h3>
           {c.minimal_pairs.map((p, i) => (
-            <div key={i} className="flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 p-2 text-sm">
+            <div key={i} className="flex flex-wrap items-center gap-3 rounded-2xl bg-brand-50/60 p-2 text-sm">
               <span><strong>{p.a}</strong> <span className="ipa">{p.ipa_a}</span> <AudioButton text={p.a} accent={accent} label="" /></span>
               <span>vs</span>
               <span><strong>{p.b}</strong> <span className="ipa">{p.ipa_b}</span> <AudioButton text={p.b} accent={accent} label="" /></span>
@@ -165,13 +165,13 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
             const picked = listenAnswers[i];
             return (
               <div key={i} className="flex flex-wrap items-center gap-2">
-                <span className="w-6 font-semibold text-slate-500">{i + 1}.</span>
+                <span className="w-6 font-semibold text-slate-600">{i + 1}.</span>
                 <AudioButton text={q.audio_text} accent={accent} label="Nghe" />
                 {q.options.map((o, j) => {
                   const style = picked === null ? "border-slate-200 hover:border-brand-400" : j === q.answer_index ? "border-emerald-500 bg-emerald-50" : picked === j ? "border-rose-400 bg-rose-50" : "border-slate-200 opacity-60";
                   return (
-                    <button key={j} disabled={picked !== null} onClick={() => setListenAnswers((a) => a.map((x, k) => (k === i ? j : x)))} className={`rounded-xl border-2 px-4 py-2 font-medium ${style}`}>
-                      {o}{picked !== null && q.ipa?.[j] && <span className="ipa ml-1 text-sm text-slate-500">{q.ipa[j]}</span>}
+                    <button key={j} disabled={picked !== null} onClick={() => setListenAnswers((a) => a.map((x, k) => (k === i ? j : x)))} className={`rounded-2xl border-2 px-4 py-2 font-medium ${style}`}>
+                      {o}{picked !== null && q.ipa?.[j] && <span className="ipa ml-1 text-sm text-slate-600">{q.ipa[j]}</span>}
                     </button>
                   );
                 })}
@@ -192,7 +192,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
                   const selected = answers[i] === j;
                   const style = checked ? (j === q.answer_index ? "border-green-500 bg-green-50" : selected ? "border-red-400 bg-red-50" : "border-slate-200") : selected ? "border-brand-500 bg-brand-50" : "border-slate-200";
                   return (
-                    <button key={j} disabled={checked} onClick={() => setAnswers((a) => a.map((x, k) => (k === i ? j : x)))} className={`rounded-lg border px-3 py-1 ${style}`}>{o}</button>
+                    <button key={j} disabled={checked} onClick={() => setAnswers((a) => a.map((x, k) => (k === i ? j : x)))} className={`rounded-xl border px-3 py-1 ${style}`}>{o}</button>
                   );
                 })}
               </div>
@@ -215,7 +215,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
               {dictationChecked[i] ? (
                 <div className="text-sm">
                   <DiffView diff={alignWords(sentence, dictation[i])} />
-                  <p className="text-slate-500">Chính xác {Math.round(wordAccuracy(sentence, dictation[i]) * 100)}% · Đáp án: {sentence}</p>
+                  <p className="text-slate-600">Chính xác {Math.round(wordAccuracy(sentence, dictation[i]) * 100)}% · Đáp án: {sentence}</p>
                 </div>
               ) : (
                 <button className="text-sm text-brand-600 underline" disabled={!dictation[i].trim()} onClick={() => setDictationChecked((d) => d.map((x, k) => (k === i ? true : x)))}>Kiểm tra</button>
@@ -232,7 +232,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
             <PronunciationDrill key={i} target={p} lessonId={lesson.id} accent={accent} compact onScore={(s) => setSpeakingScores((x) => ({ ...x, [p]: s }))} onMicUnavailable={() => setMicUnavailable(true)} />
           ))}
           {scorable.length > 0 && (micUnavailable || speakingSkipped) && (
-            <div className="rounded-xl border-2 border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+            <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
               {speakingSkipped ? (
                 <p>⏭ Đã bỏ qua phần luyện nói vì không dùng được micro. Phần này <strong>không được tính điểm</strong> và sẽ được ghi là &quot;bỏ qua&quot;.</p>
               ) : (
@@ -276,14 +276,14 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
                 ))}
                 {parts.length === 0 && <li className="text-slate-600">Bài này chỉ có phần đọc/nghe tham khảo.</li>}
               </ul>
-              <p className="mt-1 text-xs text-slate-500">Đạt từ {Math.round(PASS_MARK * 100)}% mới được tính là hoàn thành.</p>
+              <p className="mt-1 text-sm text-slate-600">Đạt từ {Math.round(PASS_MARK * 100)}% mới được tính là hoàn thành.</p>
             </div>
             <button className="btn-primary w-full sm:w-auto" disabled={saving || missing.length > 0} onClick={complete}>
               {saving ? "Đang lưu…" : missing.length > 0 ? `Còn ${missing.length} phần chưa làm` : alreadyCompleted ? "Nộp lại để cải thiện điểm" : "Hoàn thành bài"}
             </button>
           </>
         )}
-        {error && <p className="w-full text-sm text-red-600">{error}</p>}
+        {error && <p className="w-full text-sm text-rose-700">{error}</p>}
       </section>
     </div>
   );
