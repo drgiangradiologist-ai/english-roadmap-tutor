@@ -4,12 +4,9 @@ import { useMemo, useState } from "react";
 import { getGrammarLesson, grammarLessons, grammarTopics } from "@/content/grammar";
 import { filterTopics } from "@/lib/grammar/search";
 import { GRAMMAR_STATUSES, STATUS_LABEL, THEMES, THEME_LABEL, TIERS, TIER_CONFIG, type GrammarStatus, type GrammarTopic, type Tier } from "@/lib/grammar/types";
+import { Chip } from "../Chip";
 import { LevelBadge, StatusBadge } from "./badges";
 import { useGrammarProgress } from "./useGrammarProgress";
-
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" aria-pressed={on} onClick={onClick} className={`min-h-10 whitespace-nowrap rounded-full border-2 px-3.5 text-sm font-semibold transition ${on ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-brand-200"}`}>{children}</button>;
-}
 
 function TopicCard({ topic, status, score }: { topic: GrammarTopic; status: GrammarStatus; score: number | null }) {
   const ready = !!getGrammarLesson(topic.id);

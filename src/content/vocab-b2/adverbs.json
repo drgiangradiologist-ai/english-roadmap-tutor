@@ -1,0 +1,113 @@
+[
+  {
+    "word": "considerably",
+    "ipa_us": "/kənˈsɪdərəbli/",
+    "ipa_uk": "/kənˈsɪdərəbli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đáng kể, nhiều (chỉ mức độ)",
+    "example": "Prices have risen considerably this year.",
+    "collocations": [
+      "considerably higher",
+      "vary considerably"
+    ],
+    "family": [
+      "adj. considerable"
+    ],
+    "emoji": "📈"
+  },
+  {
+    "word": "apparently",
+    "ipa_us": "/əˈpærəntli/",
+    "ipa_uk": "/əˈpærəntli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nghe nói, có vẻ như",
+    "example": "Apparently, the clinic is closed on Mondays.",
+    "collocations": [
+      "apparently not",
+      "apparently healthy"
+    ],
+    "family": [
+      "adj. apparent"
+    ],
+    "emoji": "🤔"
+  },
+  {
+    "word": "relatively",
+    "ipa_us": "/ˈrelətɪvli/",
+    "ipa_uk": "/ˈrelətɪvli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tương đối, khá",
+    "example": "The test is relatively easy to use.",
+    "collocations": [
+      "relatively small",
+      "relatively few"
+    ],
+    "family": [
+      "adj. relative",
+      "n. relativity"
+    ],
+    "emoji": "⚖️"
+  },
+  {
+    "word": "largely",
+    "ipa_us": "/ˈlɑːrdʒli/",
+    "ipa_uk": "/ˈlɑːdʒli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "phần lớn, chủ yếu",
+    "example": "His success was largely due to hard work.",
+    "collocations": [
+      "largely because of",
+      "largely responsible for"
+    ],
+    "family": [
+      "adj. large"
+    ],
+    "emoji": "🏔️"
+  },
+  {
+    "word": "somewhat",
+    "ipa_us": "/ˈsʌmwʌt/",
+    "ipa_uk": "/ˈsʌmwɒt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hơi, phần nào",
+    "example": "I was somewhat surprised by the result.",
+    "collocations": [
+      "somewhat different",
+      "somewhat limited"
+    ],
+    "emoji": "🌡️"
+  },
+  {
+    "word": "presumably",
+    "ipa_us": "/prɪˈzuːməbli/",
+    "ipa_uk": "/prɪˈzjuːməbli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "có lẽ, chắc là (suy đoán hợp lý)",
+    "example": "He's not answering, so he's presumably in a meeting.",
+    "collocations": [
+      "presumably because",
+      "presumably due to"
+    ],
+    "family": [
+      "v. presume",
+      "n. presumption"
+    ],
+    "emoji": "🔮"
+  },
+  {
+    "word": "virtually",
+    "ipa_us": "/ˈvɜːrtʃuəli/",
+    "ipa_uk": "/ˈvɜːtʃuəli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "gần như, hầu như",
+    "example": "It is virtually impossible to park here at noon.",
+    "collocations": [
+      "virtually impossible",
+      "virtually identical"
+    ],
+    "family": [
+      "adj. virtual"
+    ],
+    "emoji": "💯"
+  }
+]

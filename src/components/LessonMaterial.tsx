@@ -6,14 +6,9 @@ import { alignWords, wordAccuracy } from "@/lib/curriculum/text-diff";
 import type { Accent, LessonRow, VocabRow } from "@/lib/curriculum/types";
 import { AudioButton, playTts } from "./AudioButton";
 import { DiffView } from "./DiffView";
+import { IpaStatus } from "./IpaStatus";
 import { PronunciationDrill } from "./PronunciationDrill";
 import { WritingCoach } from "./WritingCoach";
-
-function IpaStatus({ source }: { source: string }) {
-  if (source === "oxford") return <span className="chip mt-1 whitespace-nowrap bg-mint px-2 py-0.5 text-xs text-emerald-900" title="Đã đối chiếu Oxford Learner's Dictionaries">✓ Oxford</span>;
-  if (source === "oxford-bre") return <span className="chip mt-1 whitespace-nowrap bg-lemon px-2 py-0.5 text-xs text-amber-950" title="BrE đã đối chiếu Oxford; AmE chưa đối chiếu">BrE ✓ · AmE chưa đối chiếu</span>;
-  return <span className="chip mt-1 whitespace-nowrap bg-slate-100 px-2 py-0.5 text-xs text-slate-700" title="IPA chưa được đối chiếu với từ điển">IPA chưa kiểm chứng</span>;
-}
 
 function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
   if (!v.ipa_bre || !v.ipa_ame) return <span className="text-sm italic text-slate-600">Chưa có IPA (cụm từ: nghe mẫu bên cạnh)</span>;

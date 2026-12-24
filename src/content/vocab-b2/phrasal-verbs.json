@@ -1,0 +1,100 @@
+[
+  {
+    "word": "rule out",
+    "pattern": "rule sth out / rule out + N",
+    "ipa_us": "/ˌruːl ˈaʊt/",
+    "ipa_uk": "/ˌruːl ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "loại trừ (khả năng)",
+    "example": "The X-ray helped us rule out a fracture.",
+    "collocations": [
+      "rule out a diagnosis",
+      "rule out the possibility"
+    ],
+    "emoji": "❌"
+  },
+  {
+    "word": "account for",
+    "pattern": "account for + N",
+    "ipa_us": "/əˈkaʊnt fər/",
+    "ipa_uk": "/əˈkaʊnt fə(r)/",
+    "ipa_source": "unverified",
+    "meaning_vi": "giải thích cho; chiếm (tỷ lệ)",
+    "example": "Older adults account for half of all admissions.",
+    "collocations": [
+      "account for the difference",
+      "account for 20% of"
+    ],
+    "emoji": "🧮"
+  },
+  {
+    "word": "carry out",
+    "pattern": "carry out + N",
+    "ipa_us": "/ˌkæri ˈaʊt/",
+    "ipa_uk": "/ˌkæri ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "tiến hành, thực hiện",
+    "example": "Researchers carried out a survey of 500 patients.",
+    "collocations": [
+      "carry out a study",
+      "carry out an examination"
+    ],
+    "emoji": "🛠️"
+  },
+  {
+    "word": "point out",
+    "pattern": "point out + N / that S + V",
+    "ipa_us": "/ˌpɔɪnt ˈaʊt/",
+    "ipa_uk": "/ˌpɔɪnt ˈaʊt/",
+    "ipa_source": "unverified",
+    "meaning_vi": "chỉ ra, lưu ý",
+    "example": "She pointed out a mistake in my report.",
+    "collocations": [
+      "point out a problem",
+      "point out that"
+    ],
+    "emoji": "👉"
+  },
+  {
+    "word": "come up with",
+    "pattern": "come up with + N",
+    "ipa_us": "/ˌkʌm ˈʌp wɪð/",
+    "ipa_uk": "/ˌkʌm ˈʌp wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "nghĩ ra, đưa ra (ý tưởng)",
+    "example": "We need to come up with a better plan.",
+    "collocations": [
+      "come up with an idea",
+      "come up with a solution"
+    ],
+    "emoji": "🧠"
+  },
+  {
+    "word": "put off",
+    "pattern": "put off + N / V-ing",
+    "ipa_us": "/ˌpʊt ˈɔːf/",
+    "ipa_uk": "/ˌpʊt ˈɒf/",
+    "ipa_source": "unverified",
+    "meaning_vi": "trì hoãn",
+    "example": "Don't put off seeing a doctor if the pain continues.",
+    "collocations": [
+      "put off a decision",
+      "put off a meeting"
+    ],
+    "emoji": "🕒"
+  },
+  {
+    "word": "cut down on",
+    "pattern": "cut down on + N / V-ing",
+    "ipa_us": "/ˌkʌt ˈdaʊn ɑːn/",
+    "ipa_uk": "/ˌkʌt ˈdaʊn ɒn/",
+    "ipa_source": "unverified",
+    "meaning_vi": "cắt giảm (lượng dùng)",
+    "example": "My doctor told me to cut down on salt.",
+    "collocations": [
+      "cut down on sugar",
+      "cut down on smoking"
+    ],
+    "emoji": "🧂"
+  }
+]

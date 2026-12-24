@@ -1,0 +1,127 @@
+[
+  {
+    "word": "significant",
+    "ipa_us": "/sɪɡˈnɪfɪkənt/",
+    "ipa_uk": "/sɪɡˈnɪfɪkənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đáng kể, có ý nghĩa quan trọng",
+    "example": "There has been a significant improvement in her health.",
+    "collocations": [
+      "a significant difference",
+      "statistically significant"
+    ],
+    "family": [
+      "n. significance",
+      "adv. significantly",
+      "v. signify"
+    ],
+    "emoji": "⭐"
+  },
+  {
+    "word": "consistent",
+    "pattern": "consistent with + N",
+    "ipa_us": "/kənˈsɪstənt/",
+    "ipa_uk": "/kənˈsɪstənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nhất quán; phù hợp với",
+    "example": "The scan findings are consistent with pneumonia.",
+    "collocations": [
+      "consistent with the results",
+      "a consistent approach"
+    ],
+    "family": [
+      "n. consistency",
+      "adv. consistently",
+      "adj. inconsistent"
+    ],
+    "emoji": "📊"
+  },
+  {
+    "word": "severe",
+    "ipa_us": "/sɪˈvɪr/",
+    "ipa_uk": "/sɪˈvɪə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "nghiêm trọng, dữ dội",
+    "example": "He went to hospital with severe chest pain.",
+    "collocations": [
+      "severe pain",
+      "severe weather"
+    ],
+    "family": [
+      "n. severity",
+      "adv. severely"
+    ],
+    "emoji": "🚨"
+  },
+  {
+    "word": "subsequent",
+    "pattern": "subsequent to + N",
+    "ipa_us": "/ˈsʌbsɪkwənt/",
+    "ipa_uk": "/ˈsʌbsɪkwənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tiếp theo, sau đó",
+    "example": "Subsequent scans showed that the lesion had disappeared.",
+    "collocations": [
+      "subsequent events",
+      "in subsequent years"
+    ],
+    "family": [
+      "adv. subsequently"
+    ],
+    "emoji": "⏭️"
+  },
+  {
+    "word": "reluctant",
+    "pattern": "reluctant to + V",
+    "ipa_us": "/rɪˈlʌktənt/",
+    "ipa_uk": "/rɪˈlʌktənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "miễn cưỡng, ngần ngại",
+    "example": "She was reluctant to talk about her problems.",
+    "collocations": [
+      "reluctant to admit",
+      "reluctant to accept"
+    ],
+    "family": [
+      "n. reluctance",
+      "adv. reluctantly"
+    ],
+    "emoji": "🙈"
+  },
+  {
+    "word": "accurate",
+    "ipa_us": "/ˈækjərət/",
+    "ipa_uk": "/ˈækjərət/",
+    "ipa_source": "oxford",
+    "meaning_vi": "chính xác",
+    "example": "We need accurate information to make a decision.",
+    "collocations": [
+      "an accurate diagnosis",
+      "highly accurate"
+    ],
+    "family": [
+      "n. accuracy",
+      "adv. accurately",
+      "adj. inaccurate"
+    ],
+    "emoji": "📐"
+  },
+  {
+    "word": "relevant",
+    "pattern": "relevant to + N",
+    "ipa_us": "/ˈreləvənt/",
+    "ipa_uk": "/ˈreləvənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "có liên quan, thích hợp",
+    "example": "Please bring any relevant documents to the interview.",
+    "collocations": [
+      "relevant information",
+      "directly relevant to"
+    ],
+    "family": [
+      "n. relevance",
+      "adj. irrelevant"
+    ],
+    "emoji": "🔗"
+  }
+]

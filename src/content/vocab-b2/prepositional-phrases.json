@@ -1,0 +1,98 @@
+[
+  {
+    "word": "in terms of",
+    "pattern": "in terms of + N / V-ing",
+    "ipa_us": "/ɪn ˈtɜːrmz əv/",
+    "ipa_uk": "/ɪn ˈtɜːmz əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "xét về mặt",
+    "example": "In terms of cost, ultrasound is the best option.",
+    "collocations": [
+      "in terms of quality",
+      "in terms of time"
+    ],
+    "emoji": "🗂️"
+  },
+  {
+    "word": "with regard to",
+    "pattern": "with regard to + N",
+    "ipa_us": "/wɪð rɪˈɡɑːrd tə/",
+    "ipa_uk": "/wɪð rɪˈɡɑːd tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "về việc, liên quan đến (trang trọng)",
+    "example": "I am writing with regard to your recent application.",
+    "collocations": [
+      "with regard to safety"
+    ],
+    "emoji": "📌"
+  },
+  {
+    "word": "on behalf of",
+    "pattern": "on behalf of + sb",
+    "ipa_us": "/ɑːn bɪˈhæf əv/",
+    "ipa_uk": "/ɒn bɪˈhɑːf əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "thay mặt cho",
+    "example": "On behalf of the whole team, I'd like to thank you.",
+    "collocations": [
+      "speak on behalf of",
+      "sign on behalf of"
+    ],
+    "emoji": "📬"
+  },
+  {
+    "word": "in addition to",
+    "pattern": "in addition to + N / V-ing",
+    "ipa_us": "/ɪn əˈdɪʃn tə/",
+    "ipa_uk": "/ɪn əˈdɪʃn tə/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ngoài … ra, thêm vào",
+    "example": "In addition to teaching, she writes medical books.",
+    "collocations": [
+      "in addition to this"
+    ],
+    "emoji": "🎁"
+  },
+  {
+    "word": "regardless of",
+    "pattern": "regardless of + N / wh-",
+    "ipa_us": "/rɪˈɡɑːrdləs əv/",
+    "ipa_uk": "/rɪˈɡɑːdləs əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "bất kể, bất chấp",
+    "example": "Everyone is welcome, regardless of age.",
+    "collocations": [
+      "regardless of the cost",
+      "regardless of whether"
+    ],
+    "emoji": "☔"
+  },
+  {
+    "word": "in accordance with",
+    "pattern": "in accordance with + N",
+    "ipa_us": "/ɪn əˈkɔːrdns wɪð/",
+    "ipa_uk": "/ɪn əˈkɔːdns wɪð/",
+    "ipa_source": "unverified",
+    "meaning_vi": "theo đúng, phù hợp với (quy định)",
+    "example": "All tests were done in accordance with hospital rules.",
+    "collocations": [
+      "in accordance with the law",
+      "in accordance with guidelines"
+    ],
+    "emoji": "📜"
+  },
+  {
+    "word": "at risk of",
+    "pattern": "at risk of + N / V-ing",
+    "ipa_us": "/ət ˈrɪsk əv/",
+    "ipa_uk": "/ət ˈrɪsk əv/",
+    "ipa_source": "unverified",
+    "meaning_vi": "có nguy cơ",
+    "example": "Smokers are at risk of developing lung disease.",
+    "collocations": [
+      "at high risk of",
+      "at risk of infection"
+    ],
+    "emoji": "⚠️"
+  }
+]

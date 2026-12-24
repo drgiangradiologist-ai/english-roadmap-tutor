@@ -1,0 +1,127 @@
+[
+  {
+    "word": "assess",
+    "ipa_us": "/əˈses/",
+    "ipa_uk": "/əˈses/",
+    "ipa_source": "oxford",
+    "meaning_vi": "đánh giá, thẩm định",
+    "example": "The team assessed the patient's condition before surgery.",
+    "collocations": [
+      "assess the risk",
+      "assess the damage"
+    ],
+    "family": [
+      "n. assessment",
+      "n. assessor"
+    ],
+    "emoji": "📝"
+  },
+  {
+    "word": "distinguish",
+    "pattern": "distinguish A from B / between A and B",
+    "ipa_us": "/dɪˈstɪŋɡwɪʃ/",
+    "ipa_uk": "/dɪˈstɪŋɡwɪʃ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "phân biệt",
+    "example": "It can be hard to distinguish a cold from the flu.",
+    "collocations": [
+      "distinguish clearly",
+      "distinguish between fact and opinion"
+    ],
+    "family": [
+      "n. distinction",
+      "adj. distinguishable",
+      "adj. distinct"
+    ],
+    "emoji": "👀"
+  },
+  {
+    "word": "contribute",
+    "pattern": "contribute to + N / V-ing",
+    "ipa_us": "/kənˈtrɪbjuːt/",
+    "ipa_uk": "/kənˈtrɪbjuːt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "góp phần, đóng góp",
+    "example": "Lack of sleep contributes to poor concentration.",
+    "collocations": [
+      "contribute to a problem",
+      "contribute ideas"
+    ],
+    "family": [
+      "n. contribution",
+      "n. contributor",
+      "adj. contributory"
+    ],
+    "emoji": "🤝"
+  },
+  {
+    "word": "rely",
+    "pattern": "rely on + N / V-ing",
+    "ipa_us": "/rɪˈlaɪ/",
+    "ipa_uk": "/rɪˈlaɪ/",
+    "ipa_source": "oxford",
+    "meaning_vi": "dựa vào, tin cậy vào",
+    "example": "Many older people rely on public transport.",
+    "collocations": [
+      "rely heavily on",
+      "rely on evidence"
+    ],
+    "family": [
+      "n. reliance",
+      "n. reliability",
+      "adj. reliable"
+    ],
+    "emoji": "🧗"
+  },
+  {
+    "word": "undergo",
+    "pattern": "undergo + N",
+    "ipa_us": "/ˌʌndərˈɡoʊ/",
+    "ipa_uk": "/ˌʌndəˈɡəʊ/",
+    "ipa_source": "oxford-bre",
+    "meaning_vi": "trải qua (điều trị, thay đổi)",
+    "example": "She underwent surgery on her knee last month.",
+    "collocations": [
+      "undergo treatment",
+      "undergo a major change"
+    ],
+    "emoji": "🏥"
+  },
+  {
+    "word": "exclude",
+    "pattern": "exclude sb/sth from + N",
+    "ipa_us": "/ɪkˈskluːd/",
+    "ipa_uk": "/ɪkˈskluːd/",
+    "ipa_source": "oxford",
+    "meaning_vi": "loại trừ, không bao gồm",
+    "example": "Two patients were excluded from the study.",
+    "collocations": [
+      "exclude a possibility",
+      "exclude from the analysis"
+    ],
+    "family": [
+      "n. exclusion",
+      "adj. exclusive",
+      "prep. excluding"
+    ],
+    "emoji": "🚫"
+  },
+  {
+    "word": "recover",
+    "pattern": "recover from + N",
+    "ipa_us": "/rɪˈkʌvər/",
+    "ipa_uk": "/rɪˈkʌvə(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hồi phục, bình phục",
+    "example": "He is still recovering from a serious illness.",
+    "collocations": [
+      "recover fully",
+      "recover from an injury"
+    ],
+    "family": [
+      "n. recovery",
+      "adj. recoverable"
+    ],
+    "emoji": "💪"
+  }
+]

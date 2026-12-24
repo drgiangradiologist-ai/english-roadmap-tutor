@@ -1,0 +1,118 @@
+[
+  {
+    "word": "outcome",
+    "ipa_us": "/ˈaʊtkʌm/",
+    "ipa_uk": "/ˈaʊtkʌm/",
+    "ipa_source": "oxford",
+    "meaning_vi": "kết quả, kết cục",
+    "example": "We were pleased with the outcome of the meeting.",
+    "collocations": [
+      "a positive outcome",
+      "the final outcome"
+    ],
+    "emoji": "🎯"
+  },
+  {
+    "word": "proportion",
+    "pattern": "a proportion of + N",
+    "ipa_us": "/prəˈpɔːrʃn/",
+    "ipa_uk": "/prəˈpɔːʃn/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tỷ lệ, phần",
+    "example": "A large proportion of students work part-time.",
+    "collocations": [
+      "a high proportion of",
+      "in proportion to"
+    ],
+    "family": [
+      "adj. proportional",
+      "adj. proportionate"
+    ],
+    "emoji": "🥧"
+  },
+  {
+    "word": "recovery",
+    "pattern": "recovery from + N",
+    "ipa_us": "/rɪˈkʌvəri/",
+    "ipa_uk": "/rɪˈkʌvəri/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự hồi phục",
+    "example": "She made a full recovery from the operation.",
+    "collocations": [
+      "make a full recovery",
+      "economic recovery"
+    ],
+    "family": [
+      "v. recover",
+      "adj. recoverable"
+    ],
+    "emoji": "🌱"
+  },
+  {
+    "word": "criterion",
+    "pattern": "criterion for + N (số nhiều: criteria)",
+    "ipa_us": "/kraɪˈtɪriən/",
+    "ipa_uk": "/kraɪˈtɪəriən/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tiêu chí, tiêu chuẩn",
+    "example": "Cost was the main criterion for choosing the scanner.",
+    "collocations": [
+      "meet the criteria",
+      "selection criteria"
+    ],
+    "emoji": "📏"
+  },
+  {
+    "word": "insight",
+    "pattern": "insight into + N",
+    "ipa_us": "/ˈɪnsaɪt/",
+    "ipa_uk": "/ˈɪnsaɪt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự hiểu biết sâu sắc",
+    "example": "The book gives us a real insight into village life.",
+    "collocations": [
+      "gain an insight into",
+      "a valuable insight"
+    ],
+    "family": [
+      "adj. insightful"
+    ],
+    "emoji": "💡"
+  },
+  {
+    "word": "assessment",
+    "pattern": "assessment of + N",
+    "ipa_us": "/əˈsesmənt/",
+    "ipa_uk": "/əˈsesmənt/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự đánh giá, bài đánh giá",
+    "example": "The doctor made a quick assessment of the injury.",
+    "collocations": [
+      "risk assessment",
+      "carry out an assessment"
+    ],
+    "family": [
+      "v. assess",
+      "n. assessor"
+    ],
+    "emoji": "📋"
+  },
+  {
+    "word": "emphasis",
+    "pattern": "emphasis on + N",
+    "ipa_us": "/ˈemfəsɪs/",
+    "ipa_uk": "/ˈemfəsɪs/",
+    "ipa_source": "oxford",
+    "meaning_vi": "sự nhấn mạnh, sự chú trọng",
+    "example": "The course puts great emphasis on speaking skills.",
+    "collocations": [
+      "place emphasis on",
+      "a strong emphasis"
+    ],
+    "family": [
+      "v. emphasize",
+      "adj. emphatic"
+    ],
+    "emoji": "📢"
+  }
+]

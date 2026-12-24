@@ -118,6 +118,38 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 - **Hỏi trợ lý:** `TutorPane` gửi `grammarId`, server tự tra nội dung bài để đưa vào ngữ cảnh. Khi không có AI, trợ lý chỉ trích nội dung bài và nói rõ giới hạn đó.
 - **Giao diện tối:** nút ở thanh trên cùng, lưu ở khóa riêng `ert-theme`; mặc định là sáng. Bảng màu tối định nghĩa trong `src/app/globals.css`.
 
+### Flashcard từ vựng B2 (trang `/vocabulary`)
+
+Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một tệp: `verbs`, `nouns`, `adjectives`, `adverbs`, `connectors`, `phrasal-verbs`, `prepositional-phrases`.
+
+**Thêm từ:** mở tệp của nhóm, thêm một mục vào cuối danh sách (nhớ dấu phẩy sau mục trước), rồi chạy `npm test`. Test báo đúng tệp và mục nào sai.
+
+```json
+{
+  "word": "alleviate",
+  "pattern": "alleviate + N",
+  "ipa_us": "/əˈliːvieɪt/",
+  "ipa_uk": "/əˈliːvieɪt/",
+  "meaning_vi": "làm giảm bớt",
+  "example": "This drug helps to alleviate pain.",
+  "collocations": ["alleviate symptoms"],
+  "family": ["n. alleviation"],
+  "emoji": "💊"
+}
+```
+
+| Trường | Ghi chú |
+|---|---|
+| `word`, `ipa_us`, `ipa_uk`, `meaning_vi`, `example` | Bắt buộc. IPA nằm giữa hai dấu `/`. |
+| `pattern`, `collocations`, `family` | Tuỳ chọn. `family` viết dạng `"n. recovery"` (n / v / adj / adv / prep). Bỏ trống thì thẻ tự ẩn phần đó. |
+| `ipa_source` | Ghi `"oxford"` khi đã đối chiếu cả hai giọng với Oxford Learner's Dictionaries. Bỏ trống thì thẻ ghi "IPA chưa kiểm chứng". |
+| `emoji`, `image` | `image` là địa chỉ ảnh `https://…` và được ưu tiên; ảnh lỗi thì thẻ dùng `emoji`. Emoji có trong `illustrations.ts` hiện bản 3D, còn lại hiện emoji thường. |
+| `id` | Chỉ cần khi sửa chính tả `word` mà muốn giữ tiến độ cũ: ghi id cũ, ví dụ `"verbs:alleviate"`. |
+
+- **Nhịp ôn** (`src/lib/flashcards/srs.ts`): "Đã thuộc" tăng mốc 1, 3, 7, 14, 30 ngày; "Cần ôn lại" đưa về đầu và xếp thẻ vào cuối phiên. Thẻ chưa đến hạn mà bấm "Đã thuộc" thì giữ nguyên lịch.
+- **Lưu tiến độ:** bản demo lưu ở trường `flashcards` trong khóa `ert-demo-v1` (xuất/nhập JSON có kèm); bản đầy đủ hiện lưu trong trình duyệt ở khóa `ert-flashcards-v1`, chưa đồng bộ Supabase.
+- Ảnh 3D: Microsoft Fluent Emoji (giấy phép MIT).
+
 ## 6. Giới hạn hiện tại của MVP
 
 - Chấm phát âm dựa trên văn bản STT của trình duyệt (Chrome/Edge), không phân tích âm vị từ audio; được trình bày là "gợi ý".

@@ -4,6 +4,7 @@ import { vocabKey } from "@/content/vocab-key";
 import type { Correction } from "@/lib/ai/schemas";
 import type { LearnerProfileRow, LessonRow, ProgressRow, UnitRow, VocabRow } from "@/lib/curriculum/types";
 import { GRAMMAR_STATUSES, type GrammarProgressRow } from "@/lib/grammar/types";
+import { emptyFlashcards, FlashcardStateSchema, type FlashcardState, type FlashcardStore } from "@/lib/flashcards/storage";
 import { NEW_CARD_STATE, type SrsState } from "@/lib/srs/sm2";
 import { LEGACY_VOCAB_KEYS } from "./legacy-vocab";
 
@@ -37,6 +38,8 @@ export interface DemoState {
   errors: DemoError[];
   /** Grammar module progress. Missing on data saved before the module existed. */
   grammar?: GrammarProgressRow[];
+  /** B2 flashcard progress. Missing until the learner first uses that page. */
+  flashcards?: FlashcardState;
 }
 
 /** Storage key stays the same forever so saved progress is never lost; the shape is versioned instead. */
@@ -106,12 +109,25 @@ export function parseImport(text: string): DemoState {
   if (!s.progress.every((p) => p && typeof p.lesson_id === "string" && typeof p.status === "string")) throw new Error("Dữ liệu tiến độ bài học không hợp lệ.");
   if (!s.cards.every((c) => c && typeof c.ref === "string" && typeof c.due_at === "string")) throw new Error("Dữ liệu thẻ ôn không hợp lệ.");
   if (s.grammar !== undefined && !(Array.isArray(s.grammar) && s.grammar.every((g) => g && typeof g.topic_id === "string" && (GRAMMAR_STATUSES as readonly string[]).includes(g.status)))) throw new Error("Dữ liệu tiến độ ngữ pháp không hợp lệ.");
+  if (s.flashcards !== undefined && !FlashcardStateSchema.safeParse(s.flashcards).success) throw new Error("Dữ liệu flashcard từ vựng không hợp lệ.");
   return migrate(s as DemoState);
 }
 
 export function importState(state: DemoState) {
   save(migrate(state));
 }
+
+/** Flashcard progress inside the demo state, so backup, restore and delete include it. */
+export const demoFlashcardStore: FlashcardStore = {
+  load() {
+    const state = load();
+    const parsed = FlashcardStateSchema.safeParse(state.flashcards);
+    return parsed.success ? parsed.data : emptyFlashcards(state.profile?.accent);
+  },
+  save(flashcards) {
+    save({ ...load(), flashcards });
+  },
+};
 
 let counter = 0;
 export function uid(prefix: string) {

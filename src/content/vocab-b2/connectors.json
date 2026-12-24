@@ -1,0 +1,79 @@
+[
+  {
+    "word": "nevertheless",
+    "pattern": "S + V. Nevertheless, S + V",
+    "ipa_us": "/ˌnevərðəˈles/",
+    "ipa_uk": "/ˌnevəðəˈles/",
+    "ipa_source": "oxford",
+    "meaning_vi": "tuy nhiên, dù vậy",
+    "example": "The task was difficult. Nevertheless, we finished on time.",
+    "emoji": "🌦️"
+  },
+  {
+    "word": "whereas",
+    "pattern": "S + V, whereas S + V",
+    "ipa_us": "/ˌwerˈæz/",
+    "ipa_uk": "/ˌweərˈæz/",
+    "ipa_source": "oxford",
+    "meaning_vi": "trong khi (chỉ sự tương phản)",
+    "example": "I like tea, whereas my sister prefers coffee.",
+    "emoji": "↔️"
+  },
+  {
+    "word": "consequently",
+    "pattern": "S + V. Consequently, S + V",
+    "ipa_us": "/ˈkɑːnsɪkwentli/",
+    "ipa_uk": "/ˈkɒnsɪkwəntli/",
+    "ipa_source": "oxford",
+    "meaning_vi": "do đó, vì vậy",
+    "example": "The scanner broke down. Consequently, several appointments were cancelled.",
+    "family": [
+      "n. consequence",
+      "adj. consequent"
+    ],
+    "emoji": "➡️"
+  },
+  {
+    "word": "furthermore",
+    "pattern": "S + V. Furthermore, S + V",
+    "ipa_us": "/ˌfɜːrðərˈmɔːr/",
+    "ipa_uk": "/ˌfɜːðəˈmɔː(r)/",
+    "ipa_source": "oxford",
+    "meaning_vi": "hơn nữa, ngoài ra",
+    "example": "The drug is cheap. Furthermore, it has few side effects.",
+    "emoji": "📚"
+  },
+  {
+    "word": "provided that",
+    "pattern": "S + V, provided that S + V",
+    "ipa_us": "/prəˈvaɪdɪd ðət/",
+    "ipa_uk": "/prəˈvaɪdɪd ðət/",
+    "ipa_source": "unverified",
+    "meaning_vi": "miễn là, với điều kiện là",
+    "example": "You can go home, provided that you rest.",
+    "emoji": "🔑"
+  },
+  {
+    "word": "in contrast",
+    "pattern": "In contrast, S + V / in contrast to + N",
+    "ipa_us": "/ɪn ˈkɑːntræst/",
+    "ipa_uk": "/ɪn ˈkɒntrɑːst/",
+    "ipa_source": "unverified",
+    "meaning_vi": "ngược lại, trái lại",
+    "example": "The north is cold. In contrast, the south is warm all year.",
+    "collocations": [
+      "in stark contrast"
+    ],
+    "emoji": "🌗"
+  },
+  {
+    "word": "on the other hand",
+    "pattern": "On the other hand, S + V",
+    "ipa_us": "/ɑːn ði ˈʌðər hænd/",
+    "ipa_uk": "/ɒn ði ˈʌðə hænd/",
+    "ipa_source": "unverified",
+    "meaning_vi": "mặt khác",
+    "example": "City life is exciting. On the other hand, it can be stressful.",
+    "emoji": "👐"
+  }
+]
