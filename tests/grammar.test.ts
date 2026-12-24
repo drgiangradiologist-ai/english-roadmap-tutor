@@ -15,8 +15,8 @@ describe("grammar content", () => {
   it("matches the schema and is internally consistent", () => {
     expect(validateGrammar()).toEqual([]);
   });
-  it("covers every A1–A2 topic", () => {
-    expect(grammarTopics.filter((t) => t.tier === "A1_A2" && !getGrammarLesson(t.id)).map((t) => t.id)).toEqual([]);
+  it("has a full lesson for every topic in the catalogue", () => {
+    expect(grammarTopics.filter((t) => !getGrammarLesson(t.id)).map((t) => t.id)).toEqual([]);
   });
   it("has module-wide sheets for irregular verbs and prepositions", () => {
     expect(cheatSheets.filter((c) => c.scope === "ALL").map((c) => c.id)).toEqual(["irregular-verbs", "adj-prep", "verb-prep"]);
