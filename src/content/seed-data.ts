@@ -105,7 +105,7 @@ const coreLessons: SeedLesson[] = [
     order_index: 1,
     kind: "ipa",
     title: "/ɪ/ vs /iː/: ship or sheep?",
-    objective: "Nghe và phát âm phân biệt được /ɪ/ (ngắn) và /iː/ (dài) trong 6 cặp từ.",
+    objective: "Nghe và phát âm phân biệt được /ɪ/ (lỏng, ngắn) và /iː/ (căng, dài) trong 6 cặp từ.",
     primary_skill: "listening",
     est_minutes: 10,
     content: {
@@ -114,12 +114,12 @@ const coreLessons: SeedLesson[] = [
         translation_vi: "Tôi sống ở một thành phố lớn. Tôi rời nhà lúc tám giờ. Tôi thấy một con tàu, không phải con cừu!",
       },
       minimal_pairs: [
-        { a: "ship", b: "sheep", ipa_a: "/ʃɪp/", ipa_b: "/ʃiːp/", tip_vi: "/ɪ/ ngắn, miệng thả lỏng; /iː/ dài, kéo môi sang hai bên như đang cười." },
+        { a: "ship", b: "sheep", ipa_a: "/ʃɪp/", ipa_b: "/ʃiːp/", tip_vi: "/ɪ/: lưỡi thấp hơn và chùng, miệng thả lỏng. /iː/: lưỡi nâng cao ra trước, căng, môi kéo nhẹ sang hai bên." },
         { a: "live", b: "leave", ipa_a: "/lɪv/", ipa_b: "/liːv/", tip_vi: "Giữ âm cuối /v/: chạm răng trên vào môi dưới, đừng bỏ âm." },
         { a: "sit", b: "seat", ipa_a: "/sɪt/", ipa_b: "/siːt/", tip_vi: "Âm cuối /t/ phải bật nhẹ hoặc giữ, không nuốt mất." },
-        { a: "fill", b: "feel", ipa_a: "/fɪl/", ipa_b: "/fiːl/", tip_vi: "/iː/ dài gần gấp đôi /ɪ/." },
-        { a: "bit", b: "beat", ipa_a: "/bɪt/", ipa_b: "/biːt/", tip_vi: "Cùng âm cuối /t/; chỉ khác độ dài và độ căng của nguyên âm." },
-        { a: "hit", b: "heat", ipa_a: "/hɪt/", ipa_b: "/hiːt/", tip_vi: "/h/ chỉ là hơi thở nhẹ; /iː/ trong heat kéo dài." },
+        { a: "fill", b: "feel", ipa_a: "/fɪl/", ipa_b: "/fiːl/", tip_vi: "Khác nhau ở vị trí lưỡi và độ căng, không chỉ ở độ dài. Cuối từ, đầu lưỡi chạm lợi cho /l/." },
+        { a: "bit", b: "beat", ipa_a: "/bɪt/", ipa_b: "/biːt/", tip_vi: "Cùng âm cuối /t/; nguyên âm khác nhau ở vị trí lưỡi, độ căng, rồi mới tới độ dài." },
+        { a: "hit", b: "heat", ipa_a: "/hɪt/", ipa_b: "/hiːt/", tip_vi: "/h/ chỉ là hơi thở nhẹ; /iː/ trong heat căng và dài hơn." },
       ],
       listen_choose: [
         { audio_text: "sheep", options: ["ship", "sheep"], answer_index: 1, ipa: ["/ʃɪp/", "/ʃiːp/"] },
@@ -131,7 +131,7 @@ const coreLessons: SeedLesson[] = [
       ],
       dictation: ["I live in a big city.", "I see a ship.", "Please take a seat."],
       speaking_prompts: ["I live in a big city.", "I leave home at eight.", "This is a ship. That is a sheep."],
-      accent_notes: ["City: AmE thường đọc /t/ thành âm vỗ nhẹ [ɾ] (nghe gần như 'xi-đi'); BrE giữ /t/ rõ hơn."],
+      accent_notes: ["City: giọng Mỹ thường đọc /t/ thành âm vỗ [ɾ]: [ˈsɪɾi], đầu lưỡi gõ một lần rất nhanh vào lợi. RP giữ /t/ rõ."],
     },
   },
   {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lessons, units, vocab } from "@/content/seed-data";
-import { CONSONANTS, DIPHTHONGS, MONOPHTHONGS } from "@/content/ipa-module";
+import { CONSONANTS, DIPHTHONGS, soundLessons, VOWELS } from "@/content/ipa-module";
 import { radiologyLessons, radiologyVocab } from "@/content/radiology-pack";
 import { validateSeed } from "@/content/validate";
 
@@ -8,12 +8,19 @@ describe("seed content", () => {
   it("passes validation", () => {
     expect(validateSeed()).toEqual([]);
   });
-  it("covers all 44 sounds exactly once", () => {
-    const all = [...MONOPHTHONGS, ...DIPHTHONGS, ...CONSONANTS];
-    expect(MONOPHTHONGS).toHaveLength(12);
-    expect(DIPHTHONGS).toHaveLength(8);
+  it("covers all 41 General American sounds exactly once", () => {
+    const all = [...VOWELS, ...DIPHTHONGS, ...CONSONANTS];
+    expect(VOWELS).toHaveLength(12);
+    expect(DIPHTHONGS).toHaveLength(5);
     expect(CONSONANTS).toHaveLength(24);
-    expect(new Set(all.map((s) => s.symbol)).size).toBe(44);
+    expect(new Set(all.map((s) => s.symbol)).size).toBe(41);
+  });
+  it("sound lessons use General American and never respell English with Vietnamese letters", () => {
+    const text = JSON.stringify([...soundLessons, lessons.find((l) => l.id === "a1-u1-l1-ship-sheep")]);
+    expect(text).not.toMatch(/nghe (gần )?như '|giống '|như '|≈|a-napple|xi-đi|ge-dit|loo-ka|tur-ni/i);
+    // British-only symbols may appear in RP notes, never in the transcription a learner is asked to follow.
+    const main = [...VOWELS, ...DIPHTHONGS, ...CONSONANTS].map((s) => s.example_ipa).concat(soundLessons.flatMap((l) => l.content.listen_choose?.flatMap((q) => q.ipa ?? []) ?? []));
+    expect(main.filter((ipa) => /ɒ|əʊ|\(r\)/.test(ipa))).toEqual([]);
   });
   it("has stress, final sounds/linking and a listening lesson", () => {
     const ids = lessons.map((l) => l.id);

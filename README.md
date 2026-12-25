@@ -103,7 +103,7 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 
 ### Nội dung hiện có (24/12/2026)
 
-- `src/content/ipa-module.ts`: unit "Âm tiếng Anh và bảng IPA" gồm đủ 44 âm (12 nguyên âm đơn, 8 nguyên âm đôi, 24 phụ âm), trọng âm từ, âm cuối và nối âm, bài nghe hội thoại.
+- `src/content/ipa-module.ts`: unit "Âm tiếng Anh và bảng IPA" theo giọng Mỹ, gồm đủ 41 âm (12 nguyên âm, 5 nguyên âm đôi, 24 phụ âm; bảng âm lấy từ `src/content/pronunciation/sounds.ts`), trọng âm từ, âm cuối và nối âm, bài nghe hội thoại.
 - `src/content/radiology-pack.ts`: bộ chẩn đoán hình ảnh (chỉ hiện khi bật chuyên ngành Y khoa): 139 thuật ngữ có IPA, nghĩa, collocation, ví dụ; 6 bài gồm mẫu câu X-quang/CT/MRI/siêu âm, báo cáo Findings/Impression, hội chẩn, tóm tắt bài báo. Mọi ca bệnh đều hư cấu.
 - Kiểu bài "Nghe rồi chọn từ" (`listen_choose`) và bảng âm (`ipa_chart`) trong `LessonContent`.
 - Trạng thái IPA ở `ipa_source`: `oxford` (đã đối chiếu Oxford Learner's Dictionaries cả BrE và NAmE), `oxford-bre` (mới đối chiếu BrE), `unverified` (chưa đối chiếu, giao diện ghi "IPA chưa kiểm chứng").
@@ -157,7 +157,7 @@ Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một t�
 - **Tài liệu:** `docs/pronunciation/README.md` (ma trận chương trình, schema, dữ liệu mẫu, đặc tả giao diện). Các bảng trong đó, `schema.json` và `seed.json` sinh bằng `npm run pron:docs`, không sửa tay.
 - **Nội dung** ở `src/content/pronunciation/`: `topics.ts` (danh mục 5 tầng), `sounds.ts` (41 âm giọng Mỹ), `lessons-*.ts` (bài học), `packs/` (gói chuyên ngành). Chủ điểm chưa có bài tự hiện nhãn "Sắp có".
 - **Thêm bài:** thêm một mục có `id` trùng với `topics.ts` rồi chạy `npm test`. **Thêm gói chuyên ngành:** tạo file trong `packs/` và đăng ký ở `pronPacks` trong `index.ts`.
-- **Đối chiếu IPA:** `npm run ipa:check -- <đường dẫn cmudict.dict>` so từng từ của `ipa_ga` với từ điển CMU. Dạng tự nhiên `[ ]` và ghi chú RP không nằm trong phép so này.
+- **Đối chiếu IPA:** `npm run ipa:check -- <đường dẫn cmudict.dict>` so từng từ của `ipa_ga`, và IPA trong các bài âm của Lộ trình, với từ điển CMU. Dạng tự nhiên `[ ]` và ghi chú RP không nằm trong phép so này.
 - **Lưu tiến độ:** bản demo lưu ở trường `pronunciation` trong khóa `ert-demo-v1`; bản đầy đủ lưu trong trình duyệt ở khóa `ert-pronunciation-v1`, chưa đồng bộ Supabase. Bản ghi âm chỉ nằm trong bộ nhớ của trang.
 
 ## 6. Giới hạn hiện tại của MVP

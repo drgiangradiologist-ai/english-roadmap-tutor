@@ -12,8 +12,11 @@ export function MinimalPairBox({ pair, layers, onSpeak, canSpeak }: { pair: Mini
   const [secret, setSecret] = useState<"a" | "b" | null>(null);
   const [guess, setGuess] = useState<"a" | "b" | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0 });
-  // Pairs that sound the same cannot be told apart by ear.
-  const testable = pair.a.ipa_ga !== pair.b.ipa_ga;
+  // Pairs that sound the same, at least in natural speech, cannot be told apart by ear.
+  const heard = (e: PronExample) => e.ipa_ga_natural ?? e.ipa_ga;
+  const testable = heard(pair.a) !== heard(pair.b);
+  // Long single words do not fit half a phone screen.
+  const long = [pair.a, pair.b].some((e) => e.word_or_phrase.split(" ").some((w) => w.length > 8));
   const asking = secret !== null && guess === null;
 
   function play() {
@@ -30,7 +33,7 @@ export function MinimalPairBox({ pair, layers, onSpeak, canSpeak }: { pair: Mini
   return (
     <article className="space-y-3 rounded-2xl border-2 border-slate-200 bg-white p-4">
       <h3 className="font-semibold">{pair.contrast}</h3>
-      <div className="grid grid-cols-2 gap-2">
+      <div className={`grid gap-2 ${long ? "min-[430px]:grid-cols-2" : "grid-cols-2"}`}>
         {(["a", "b"] as const).map((side) => (
           <div key={side} className={`min-w-0 space-y-1 rounded-2xl p-3 text-center ${side === "a" ? "bg-sky" : "bg-peach"}`}>
             <p className="text-2xl font-bold"><AnnotatedText mark={pair[side].stress_or_linking_mark} layers={layers} /></p>

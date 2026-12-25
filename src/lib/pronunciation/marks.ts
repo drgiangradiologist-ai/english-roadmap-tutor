@@ -58,6 +58,9 @@ export function segments(mark: string, on: Pick<Layers, "stress" | "linking" | "
       if (on.intonation) push(ch, "tone");
     } else if (ch === "|") {
       if (on.intonation) push(ch, "pause");
+    } else if (ch === "-") {
+      stressed = weak = false;
+      push(ch, "text");
     } else push(ch, elided && on.linking ? "elided" : stressed && on.stress ? "stressed" : weak && on.linking ? "weak" : "text");
   }
   return out;

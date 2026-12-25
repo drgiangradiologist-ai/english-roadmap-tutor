@@ -11,13 +11,13 @@ const STYLE: Record<SegmentKind, string> = {
   pause: "mx-0.5 font-bold text-rose-700",
 };
 
-/** Groups the pieces of each word, so a line never breaks at a syllable sign. */
+/** Groups the pieces of each word, so a line never breaks at a syllable sign. Hyphenated words may break after a hyphen. */
 function words(list: Segment[]): Segment[][] {
   const out: Segment[][] = [[]];
   for (const s of list) {
-    for (const part of s.text.split(/(?<=[ ‿])/)) {
+    for (const part of s.text.split(/(?<=[ ‿-])/)) {
       out[out.length - 1].push({ ...s, text: part });
-      if (/[ ‿]$/.test(part)) out.push([]);
+      if (/[ ‿-]$/.test(part)) out.push([]);
     }
   }
   return out.filter((w) => w.length);

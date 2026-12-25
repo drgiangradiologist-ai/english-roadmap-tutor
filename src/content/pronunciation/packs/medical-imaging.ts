@@ -44,5 +44,36 @@ export const medicalImagingPack: PronPack = {
       self_check: ["Tôi nhấn đúng năm thuật ngữ trong bài mà không nhìn chú thích.", "Người nghe luôn nhận ra no trong câu kết luận.", "Tôi giữ được âm cuối trong nodule, lesion, findings."],
       sources: [src.SUFFIX_STRESS, src.VN_FINALS],
     },
+    {
+      id: "p-med-conference",
+      intro_vi: "Ca minh họa dưới đây là hư cấu. Trình bày ca theo năm bước: người bệnh, dấu hiệu chính, chẩn đoán nghĩ tới nhiều nhất, điều chưa loại trừ được, câu hỏi cho hội chẩn.",
+      sounds: [],
+      rules: [
+        { title: "Mỗi câu một thông tin chính", detail_vi: "Nhấn từ mang dấu hiệu hoặc kết luận. Tuổi, vị trí, kích thước là các cụm ý ngắn, nghỉ nhẹ ở giữa." },
+        { title: "Nghỉ trước dấu hiệu chính", detail_vi: "The key finding is, nghỉ, rồi mới nêu tổn thương. Khoảng nghỉ báo cho người nghe chuẩn bị." },
+        { title: "Mức chắc chắn nằm ở trọng âm", detail_vi: "can't exclude phải nghe rõ là phủ định. Khi cần chắc chắn, nói cannot." },
+        { title: "Câu hỏi cuối cũng phải chốt", detail_vi: "Our question is whether to biopsy là câu kể nên xuống giọng, dù nội dung là câu hỏi." },
+      ],
+      registers: { clear_vi: "Hội chẩn đông người hoặc trực tuyến: cụm ngắn, đọc đủ phụ âm cuối, nhắc lại bên trái hoặc phải và kích thước.", natural_vi: "Trao đổi nhanh với đồng nghiệp: gộp cụm, dùng dạng yếu, nhưng phủ định và số đo vẫn rõ." },
+      examples: [
+        ex({ id: "conf-patient", word_or_phrase: "This is a fifty-eight-year-old man with right upper quadrant pain.", ipa_ga: "/ðɪs ɪz ə ˈfɪfti eɪt jɪr oʊld mæn wɪð raɪt ˈʌpər ˈkwɑːdrənt peɪn/", ipa_ga_natural: "[ˈðɪs ɪz ə ˌfɪfti ˈeɪt̚ jɪr oʊld ˈmæn | wɪð ˌraɪɾ ˌʌpər ˈkwɑːdrənt ˌpeɪn]", ipa_rp_note: "year /jɪə(r)/; old /əʊld/; quadrant /ˈkwɒdrənt/.", stress_or_linking_mark: "ˈThis‿is‿°a ˌfif·ty-ˈeight-year-old ↘↗ˈman | with ˌright‿ˌu·pper ↘ˈqua·drant ˌpain.", vn_pitfall: "Thêm s vào year; bỏ /d/ trong old.", context_note: "Câu mở đầu, ca hư cấu. Trong tính từ ghép, year không có s.", meaning_vi: "Đây là người bệnh nam 58 tuổi, đau hạ sườn phải." }),
+        ex({ id: "conf-finding", word_or_phrase: "The key finding is a four-centimeter lesion in the liver.", ipa_ga: "/ðə kiː ˈfaɪndɪŋ ɪz ə fɔːr ˈsentɪmiːtər ˈliːʒn ɪn ðə ˈlɪvər/", ipa_ga_natural: "[ðə ˈkiː ˌfaɪndɪŋ ɪz | ə ˌfɔːr ˌsentɪmiːɾər ˈliːʒn | ɪn ðə ˈlɪvər]", ipa_rp_note: "four /fɔː(r)/; centimetre /ˈsentɪmiːtə(r)/; liver /ˈlɪvə(r)/.", stress_or_linking_mark: "°The ˈkey ˌfin·ding‿is | °a ˌfour-ˈcen·ti·me·ter ↘↗ˈle·sion | in °the ↘ˈli·ver.", vn_pitfall: "Không nghỉ sau is; đọc /ʒ/ trong lesion thành /z/.", context_note: "Nêu dấu hiệu, kích thước, vị trí theo đúng thứ tự.", meaning_vi: "Dấu hiệu chính là một tổn thương 4 cm trong gan." }),
+        ex({ id: "conf-diagnosis", word_or_phrase: "The leading diagnosis is a primary liver tumor.", ipa_ga: "/ðə ˈliːdɪŋ ˌdaɪəɡˈnoʊsɪs ɪz ə ˈpraɪmeri ˈlɪvər ˈtuːmər/", ipa_ga_natural: "[ðə ˈliːdɪŋ ˌdaɪəɡˈnoʊsɪs | ɪz ə ˈpraɪmeri ˈlɪvər ˌtuːmər]", ipa_rp_note: "diagnosis /ˌdaɪəɡˈnəʊsɪs/; primary /ˈpraɪməri/; tumour /ˈtjuːmə(r)/.", stress_or_linking_mark: "°The ˈlea·ding ˌdi·ag·↘↗ˈno·sis | is‿°a ˈpri·ma·ry ↘ˈli·ver ˌtu·mor.", vn_pitfall: "Nhấn đầu diagnosis; nhấn cuối tumor.", context_note: "liver tumor là danh từ ghép nên nhấn liver.", meaning_vi: "Chẩn đoán nghĩ tới nhiều nhất là u gan nguyên phát." }),
+        ex({ id: "conf-exclude", word_or_phrase: "We can't exclude a metastasis.", ipa_ga: "/wiː kænt ɪkˈskluːd ə məˈtæstəsɪs/", ipa_ga_natural: "[wi ˈkænt ɪkˈskluːd ə məˈtæstəsɪs]", ipa_rp_note: "can't /kɑːnt/", stress_or_linking_mark: "We ˈcan't‿ex·ˈclude‿°a me·↘ˈtas·ta·sis.", vn_pitfall: "Đọc can't nhẹ nên thành can; nhấn đầu metastasis.", context_note: "Khi đường truyền kém, nói cannot. Số nhiều metastases kết thúc bằng /iːz/.", meaning_vi: "Chúng tôi chưa loại trừ được di căn." }),
+        ex({ id: "conf-question", word_or_phrase: "Our question for the team is whether to biopsy.", ipa_ga: "/ˈaʊər ˈkwestʃən fɔːr ðə tiːm ɪz ˈweðər tuː ˈbaɪɑːpsi/", ipa_ga_natural: "[ɑːr ˈkwestʃən fər ðə ˈtiːm | ɪz ˈweðər tə ˈbaɪɑːpsi]", ipa_rp_note: "for yếu /fə/; biopsy /ˈbaɪɒpsi/.", stress_or_linking_mark: "Our ˈques·tion °for °the ↘↗ˈteam | is ˈwhe·ther °to ↘ˈbi·op·sy.", vn_pitfall: "Lên giọng ở cuối vì nghĩ đây là câu hỏi.", context_note: "Kết thúc phần trình bày, mời thảo luận.", meaning_vi: "Câu hỏi của chúng tôi cho hội chẩn là có nên sinh thiết không." }),
+      ],
+      minimal_pairs: [
+        pair("conf-metastasis", "Số ít và số nhiều", ["metastasis", "/məˈtæstəsɪs/", "một ổ di căn", { stress_or_linking_mark: "me·ˈtas·ta·sis", ipa_source: "oxford" }], ["metastases", "/məˈtæstəsiːz/", "nhiều ổ di căn", { stress_or_linking_mark: "me·ˈtas·ta·ses", ipa_source: "oxford" }], "Đọc hai đuôi giống nhau.", "Đuôi /ɪs/ ngắn, đuôi /iːz/ dài và rung. Tương tự: diagnosis, diagnoses."),
+      ],
+      drills: [
+        { id: "conf-d1", kind: "listen", prompt_vi: "Một ổ hay nhiều ổ?", audio_text: "metastases", options: ["Một ổ", "Nhiều ổ"], answer_index: 1, explain_vi: "Đuôi /iːz/: số nhiều." },
+        { id: "conf-d2", kind: "read", prompt_vi: "Nên nghỉ ở đâu trong The key finding is a four-centimeter lesion?", options: ["Sau is", "Sau four", "Sau key"], answer_index: 0, explain_vi: "Nghỉ ngay trước dấu hiệu để làm nổi nó." },
+        { id: "conf-d3", kind: "read", prompt_vi: "Chọn câu an toàn nhất khi đường truyền kém.", options: ["We can exclude it.", "We can't exclude it.", "We cannot exclude it."], answer_index: 2, explain_vi: "cannot có hai âm tiết nên khó nhầm với can." },
+        { id: "conf-d4", kind: "read", prompt_vi: "Our question is whether to biopsy. Cuối câu nên thế nào?", options: ["Lên giọng", "Xuống giọng", "Giữ ngang"], answer_index: 1, explain_vi: "Về ngữ pháp đây là câu kể." },
+      ],
+      shadowing: ["conf-patient", "conf-finding", "conf-diagnosis", "conf-exclude", "conf-question"],
+      self_check: ["Tôi trình bày cả năm câu trong khoảng 60 giây.", "Mỗi cụm của tôi có một trọng âm chính.", "Người nghe nhắc lại đúng kích thước, vị trí và điều chưa loại trừ."],
+      sources: [src.KU_GROUPS, src.INTONATION, src.PROMINENCE],
+    },
   ],
 };

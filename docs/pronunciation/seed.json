@@ -1833,6 +1833,529 @@
       ]
     },
     {
+      "id": "p-front-central",
+      "intro_vi": "Ba âm này nằm sát nhau, nên chỉ cần hàm hạ chưa đủ là bad thành bed. Hãy tập bằng gương.",
+      "sounds": [
+        "æ",
+        "e",
+        "ʌ"
+      ],
+      "rules": [
+        {
+          "title": "Độ mở của hàm",
+          "detail_vi": "/e/: hàm mở vừa, khoảng một đầu ngón tay. /æ/: hàm hạ thêm, khóe miệng hơi kéo ngang. Đặt tay dưới cằm để cảm thấy cằm đi xuống khi chuyển từ bed sang bad."
+        },
+        {
+          "title": "Trước hay giữa miệng",
+          "detail_vi": "/æ/ và /e/ đặt lưỡi phía trước. /ʌ/ đặt lưỡi ở giữa, môi và hàm thả lỏng, không kéo ngang."
+        },
+        {
+          "title": "Chữ viết gợi ý",
+          "detail_vi": "a trong âm tiết đóng thường là /æ/; e, ea ngắn thường là /e/; u thường là /ʌ/, nhưng o và ou cũng có khi là /ʌ/: son, blood, young."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi cần rõ: hạ hàm hẳn cho /æ/ và kéo dài thêm một chút.",
+        "natural_vi": "Khi nói nhanh /æ/ vẫn giữ đủ độ mở nếu được nhấn. Chỉ từ chức năng (and, at, can) mới giảm thành /ə/."
+      },
+      "examples": [
+        {
+          "id": "front-head",
+          "word_or_phrase": "head",
+          "ipa_ga": "/hed/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "head",
+          "vn_pitfall": "Đọc theo hai chữ ea thành /iː/, hoặc bỏ /d/ cuối.",
+          "context_note": "Chữ ea đọc /e/ cũng có trong bread, breath, health.",
+          "meaning_vi": "cái đầu",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "front-happy",
+          "word_or_phrase": "happy",
+          "ipa_ga": "/ˈhæpi/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˈha·ppy",
+          "vn_pitfall": "Hàm mở chưa đủ nên âm đầu thành /e/.",
+          "context_note": "Âm tiết đầu dài và mở; âm tiết sau nhẹ.",
+          "meaning_vi": "vui",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "front-blood",
+          "word_or_phrase": "blood",
+          "ipa_ga": "/blʌd/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "blood",
+          "vn_pitfall": "Đọc oo thành /uː/ như food.",
+          "context_note": "blood pressure, blood test. Chữ oo đọc /ʌ/ cũng có trong flood.",
+          "meaning_vi": "máu",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "front-understand",
+          "word_or_phrase": "understand",
+          "ipa_ga": "/ˌʌndərˈstænd/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˌʌndəˈstænd/",
+          "stress_or_linking_mark": "ˌun·der·ˈstand",
+          "vn_pitfall": "Nhấn âm tiết đầu và đọc /e/ ở âm tiết cuối.",
+          "context_note": "Có cả /ʌ/ và /æ/; nhấn chính ở /æ/.",
+          "meaning_vi": "hiểu",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "front-numb",
+          "word_or_phrase": "My left hand is numb.",
+          "ipa_ga": "/maɪ left hænd ɪz nʌm/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "My ˈleft ˈhand‿is ↘ˈnumb.",
+          "vn_pitfall": "Đọc chữ b câm trong numb; left, hand, numb có cùng một nguyên âm.",
+          "context_note": "Câu có đủ ba âm theo thứ tự /e/, /æ/, /ʌ/.",
+          "meaning_vi": "Tay trái tôi bị tê.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "front-man-men",
+          "contrast": "/æ/ và /e/",
+          "a": {
+            "id": "front-man-men-a",
+            "word_or_phrase": "man",
+            "ipa_ga": "/mæn/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "man",
+            "vn_pitfall": "Hàm không hạ thêm cho /æ/ nên mất khác biệt số ít và số nhiều.",
+            "context_note": "Cằm phải đi xuống rõ khi nói man.",
+            "meaning_vi": "một người đàn ông",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "front-man-men-b",
+            "word_or_phrase": "men",
+            "ipa_ga": "/men/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "men",
+            "vn_pitfall": "Hàm không hạ thêm cho /æ/ nên mất khác biệt số ít và số nhiều.",
+            "context_note": "Cằm phải đi xuống rõ khi nói man.",
+            "meaning_vi": "nhiều người đàn ông",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "front-pan-pen",
+          "contrast": "/æ/ và /e/",
+          "a": {
+            "id": "front-pan-pen-a",
+            "word_or_phrase": "pan",
+            "ipa_ga": "/pæn/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "pan",
+            "vn_pitfall": "Dùng một nguyên âm cho cả hai từ.",
+            "context_note": "Nói pen, giữ lưỡi yên, hạ hàm xuống: thành pan.",
+            "meaning_vi": "cái chảo",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "front-pan-pen-b",
+            "word_or_phrase": "pen",
+            "ipa_ga": "/pen/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "pen",
+            "vn_pitfall": "Dùng một nguyên âm cho cả hai từ.",
+            "context_note": "Nói pen, giữ lưỡi yên, hạ hàm xuống: thành pan.",
+            "meaning_vi": "cây bút",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "front-cat-cut",
+          "contrast": "/æ/ và /ʌ/",
+          "a": {
+            "id": "front-cat-cut-a",
+            "word_or_phrase": "cat",
+            "ipa_ga": "/kæt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "cat",
+            "vn_pitfall": "Kéo khóe miệng ở cả hai từ.",
+            "context_note": "Với cut, môi thả lỏng hoàn toàn.",
+            "meaning_vi": "con mèo",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "front-cat-cut-b",
+            "word_or_phrase": "cut",
+            "ipa_ga": "/kʌt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "cut",
+            "vn_pitfall": "Kéo khóe miệng ở cả hai từ.",
+            "context_note": "Với cut, môi thả lỏng hoàn toàn.",
+            "meaning_vi": "cắt",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "front-track-truck",
+          "contrast": "/æ/ và /ʌ/",
+          "a": {
+            "id": "front-track-truck-a",
+            "word_or_phrase": "track",
+            "ipa_ga": "/træk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "track",
+            "vn_pitfall": "Hai từ chỉ khác ở /r/ hoặc âm cuối trong tai người học.",
+            "context_note": "Giữ nguyên /tr/ và /k/, chỉ đổi nguyên âm.",
+            "meaning_vi": "đường ray, theo dõi",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "front-track-truck-b",
+            "word_or_phrase": "truck",
+            "ipa_ga": "/trʌk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "truck",
+            "vn_pitfall": "Hai từ chỉ khác ở /r/ hoặc âm cuối trong tai người học.",
+            "context_note": "Giữ nguyên /tr/ và /k/, chỉ đổi nguyên âm.",
+            "meaning_vi": "xe tải",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "front-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "men",
+          "options": [
+            "men",
+            "man"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/men/: hàm mở vừa."
+        },
+        {
+          "id": "front-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "cut",
+          "options": [
+            "cat",
+            "cut"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/kʌt/: âm giữa miệng, ngắn."
+        },
+        {
+          "id": "front-d3",
+          "kind": "read",
+          "prompt_vi": "Từ nào có /ʌ/?",
+          "options": [
+            "food",
+            "head",
+            "blood"
+          ],
+          "answer_index": 2,
+          "explain_vi": "blood /blʌd/. food có /uː/, head có /e/."
+        },
+        {
+          "id": "front-d4",
+          "kind": "read",
+          "prompt_vi": "Từ bed sang bad, bộ phận nào đổi nhiều nhất?",
+          "options": [
+            "Hàm",
+            "Môi tròn hơn",
+            "Đầu lưỡi cong lên"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Hàm hạ thấp thêm, môi không tròn."
+        }
+      ],
+      "shadowing": [
+        "front-understand",
+        "front-numb"
+      ],
+      "self_check": [
+        "Tay đặt dưới cằm thấy cằm hạ khi tôi nói bad, man, hand.",
+        "Môi tôi không tròn khi nói cut, blood.",
+        "Nghe lại bản ghi, tôi phân biệt được man và men của mình."
+      ],
+      "sources": [
+        {
+          "title": "American English Phonetics: The vowel system of GA",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/1-6-the-vowel-system-of-ga/"
+        },
+        {
+          "title": "Oxford Learner's Dictionaries: ký hiệu phiên âm Anh-Mỹ",
+          "url": "https://www.oxfordlearnersdictionaries.com/about/pronunciation_american_english"
+        },
+        {
+          "title": "Mức dễ hiểu của người Việt nói tiếng Anh (HPU TESOL Working Papers 2023)",
+          "url": "https://www.hpu.edu/research-publications/tesol-working-papers/2023/1_trang_pham.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p-stops-voicing",
+      "intro_vi": "Ở đầu từ, người nghe phân biệt pie và buy chủ yếu nhờ luồng hơi bật ra, không phải nhờ dây thanh rung.",
+      "sounds": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ"
+      ],
+      "rules": [
+        {
+          "title": "Bật hơi ở đầu âm tiết nhấn",
+          "detail_vi": "/p t k/ đứng đầu âm tiết nhấn thì có luồng hơi mạnh: pen, today, because. Đặt một tờ giấy mỏng trước miệng: giấy phải bay."
+        },
+        {
+          "title": "Sau /s/ thì không bật",
+          "detail_vi": "speak, stop, school: giấy đứng yên. Âm tiết không nhấn (paper, open) cũng bật rất nhẹ hoặc không bật."
+        },
+        {
+          "title": "/b d ɡ/ không bật hơi",
+          "detail_vi": "Ở đầu từ, dây thanh có thể rung muộn một chút, nhưng luôn không có luồng hơi."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi đọc tên, đánh vần hoặc nói qua điện thoại: bật hơi mạnh hơn bình thường để P không thành B.",
+        "natural_vi": "Khi nói nhanh, luồng hơi ngắn lại nhưng vẫn có ở âm tiết nhấn."
+      },
+      "examples": [
+        {
+          "id": "stop-paper",
+          "word_or_phrase": "paper",
+          "ipa_ga": "/ˈpeɪpər/",
+          "ipa_ga_natural": "[ˈpʰeɪpər]",
+          "ipa_rp_note": "/ˈpeɪpə(r)/",
+          "stress_or_linking_mark": "ˈpa·per",
+          "vn_pitfall": "Cả hai chữ p đều không bật hơi.",
+          "context_note": "Chỉ /p/ đầu bật hơi, /p/ sau thì không. ʰ là ký hiệu luồng hơi.",
+          "meaning_vi": "giấy, bài báo",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stop-today",
+          "word_or_phrase": "today",
+          "ipa_ga": "/təˈdeɪ/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "to·ˈday",
+          "vn_pitfall": "Nhấn âm tiết đầu và đọc rõ chữ o.",
+          "context_note": "Âm tiết đầu yếu nên /t/ bật nhẹ; /d/ không bật hơi.",
+          "meaning_vi": "hôm nay",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stop-speak",
+          "word_or_phrase": "speak",
+          "ipa_ga": "/spiːk/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "speak",
+          "vn_pitfall": "Bật hơi ở /p/, hoặc chèn nguyên âm giữa /s/ và /p/.",
+          "context_note": "Sau /s/, /p/ không bật hơi.",
+          "meaning_vi": "nói",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stop-coffee",
+          "word_or_phrase": "a cup of coffee",
+          "ipa_ga": "/ə kʌp əv ˈkɔːfi/",
+          "ipa_ga_natural": "[ə ˈkʰʌp əv ˈkʰɔːfi]",
+          "ipa_rp_note": "coffee /ˈkɒfi/",
+          "stress_or_linking_mark": "°a ˈcup‿°of ˈco·ffee",
+          "vn_pitfall": "/k/ không bật hơi nên nghe thành /ɡ/.",
+          "context_note": "Gọi đồ uống. Hai /k/ đều đứng đầu âm tiết nhấn.",
+          "meaning_vi": "một tách cà phê",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stop-pills",
+          "word_or_phrase": "Take two pills a day.",
+          "ipa_ga": "/teɪk tuː pɪlz ə deɪ/",
+          "ipa_ga_natural": "[ˈtʰeɪk ˈtʰuː ˈpʰɪlz ə ˈdeɪ]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˈTake ˈtwo ˈpills‿°a ↘ˈday.",
+          "vn_pitfall": "two nghe thành do, pills nghe thành bills.",
+          "context_note": "Dặn liều thuốc: ba âm bật hơi liên tiếp, một âm /d/ không bật.",
+          "meaning_vi": "Uống hai viên mỗi ngày.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "stop-pie-buy",
+          "contrast": "/p/ và /b/ đầu từ",
+          "a": {
+            "id": "stop-pie-buy-a",
+            "word_or_phrase": "pie",
+            "ipa_ga": "/paɪ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "pie",
+            "vn_pitfall": "Không bật hơi nên pie thành buy.",
+            "context_note": "Giấy trước miệng bay với pie, đứng yên với buy.",
+            "meaning_vi": "bánh nướng",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "stop-pie-buy-b",
+            "word_or_phrase": "buy",
+            "ipa_ga": "/baɪ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "buy",
+            "vn_pitfall": "Không bật hơi nên pie thành buy.",
+            "context_note": "Giấy trước miệng bay với pie, đứng yên với buy.",
+            "meaning_vi": "mua",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "stop-two-do",
+          "contrast": "/t/ và /d/ đầu từ",
+          "a": {
+            "id": "stop-two-do-a",
+            "word_or_phrase": "two",
+            "ipa_ga": "/tuː/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "two",
+            "vn_pitfall": "Đặt lưỡi vào răng và không bật hơi.",
+            "context_note": "Đầu lưỡi chạm lợi trên ở cả hai; khác nhau ở luồng hơi.",
+            "meaning_vi": "số hai",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "stop-two-do-b",
+            "word_or_phrase": "do",
+            "ipa_ga": "/duː/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "do",
+            "vn_pitfall": "Đặt lưỡi vào răng và không bật hơi.",
+            "context_note": "Đầu lưỡi chạm lợi trên ở cả hai; khác nhau ở luồng hơi.",
+            "meaning_vi": "làm",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "stop-coat-goat",
+          "contrast": "/k/ và /ɡ/ đầu từ",
+          "a": {
+            "id": "stop-coat-goat-a",
+            "word_or_phrase": "coat",
+            "ipa_ga": "/koʊt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/kəʊt/",
+            "stress_or_linking_mark": "coat",
+            "vn_pitfall": "Không bật hơi ở /k/, hoặc chỉ xát mà không chặn ở /ɡ/.",
+            "context_note": "Cuống lưỡi chặn kín rồi mới thả.",
+            "meaning_vi": "áo khoác",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "stop-coat-goat-b",
+            "word_or_phrase": "goat",
+            "ipa_ga": "/ɡoʊt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ɡəʊt/",
+            "stress_or_linking_mark": "goat",
+            "vn_pitfall": "Không bật hơi ở /k/, hoặc chỉ xát mà không chặn ở /ɡ/.",
+            "context_note": "Cuống lưỡi chặn kín rồi mới thả.",
+            "meaning_vi": "con dê",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "stop-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "pie",
+          "options": [
+            "buy",
+            "pie"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Có luồng hơi mạnh ngay sau khi mở môi."
+        },
+        {
+          "id": "stop-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "goat",
+          "options": [
+            "goat",
+            "coat"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/ɡ/ không có luồng hơi."
+        },
+        {
+          "id": "stop-d3",
+          "kind": "read",
+          "prompt_vi": "Chữ p trong từ nào KHÔNG bật hơi?",
+          "options": [
+            "pen",
+            "appeal",
+            "spin"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Đứng sau /s/ nên không bật. appeal nhấn âm tiết hai, /p/ bật hơi."
+        },
+        {
+          "id": "stop-d4",
+          "kind": "read",
+          "prompt_vi": "Ở đầu từ, dấu hiệu chính phân biệt /p/ với /b/ là gì?",
+          "options": [
+            "Môi tròn hay không",
+            "Luồng hơi bật ra",
+            "Độ dài nguyên âm"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Độ dài nguyên âm là dấu hiệu ở cuối từ; đầu từ thì nghe luồng hơi."
+        }
+      ],
+      "shadowing": [
+        "stop-coffee",
+        "stop-pills"
+      ],
+      "self_check": [
+        "Tờ giấy trước miệng bay khi tôi nói pen, two, key.",
+        "Tờ giấy đứng yên khi tôi nói speak, stop, school.",
+        "Người nghe viết đúng khi tôi đánh vần P, B, T, D."
+      ],
+      "sources": [
+        {
+          "title": "American English Phonetics: Distribution of aspirated stops",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/9-2-2-distribution-of-aspirated-stops/"
+        },
+        {
+          "title": "Essentials of Linguistics: Classifying Consonants",
+          "url": "https://open.maricopa.edu/essentialsoflinguistics/chapter/2-7-classifying-consonants/"
+        }
+      ]
+    },
+    {
       "id": "p-th",
       "intro_vi": "Tiếng Việt không có hai âm này. Điểm mấu chốt: lưỡi ra tới răng và hơi phải chảy liên tục.",
       "sounds": [
@@ -2279,6 +2802,1337 @@
       ]
     },
     {
+      "id": "p-back-vowels",
+      "intro_vi": "Bốn âm phía sau miệng. Điểm khó nhất là /ʊ/ và /uː/, sau đó là chữ o đọc /ɑː/ trong giọng Mỹ.",
+      "sounds": [
+        "ɑː",
+        "ɔː",
+        "ʊ",
+        "uː"
+      ],
+      "rules": [
+        {
+          "title": "/ʊ/ lỏng, /uː/ căng",
+          "detail_vi": "/uː/: môi tròn nhỏ, hơi đưa ra trước, lưỡi cao và căng. /ʊ/: môi chỉ hơi tròn, lưỡi thấp hơn và chùng. Khác biệt chính là độ căng, không phải độ dài."
+        },
+        {
+          "title": "Chữ o trong giọng Mỹ",
+          "detail_vi": "hot, body, doctor: /ɑː/, hàm mở, môi không tròn. Giọng Anh dùng /ɒ/ với môi hơi tròn."
+        },
+        {
+          "title": "/ɑː/ và /ɔː/",
+          "detail_vi": "Nhiều người Mỹ đọc hai âm này giống nhau (cot và caught). Bạn không cần ép phân biệt; chỉ cần đừng thêm âm lướt để thành /oʊ/."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi cần rõ: giữ môi tròn trọn âm /uː/ và mở hàm rõ cho /ɑː/.",
+        "natural_vi": "Khi nói nhanh /uː/ ngắn lại và môi tròn ít hơn, nhưng lưỡi vẫn cao hơn /ʊ/."
+      },
+      "examples": [
+        {
+          "id": "back-good",
+          "word_or_phrase": "good",
+          "ipa_ga": "/ɡʊd/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "good",
+          "vn_pitfall": "Đọc oo thành /uː/, hoặc bỏ /d/ cuối.",
+          "context_note": "Chữ oo đọc /ʊ/: good, look, foot, book.",
+          "meaning_vi": "tốt",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "back-school",
+          "word_or_phrase": "school",
+          "ipa_ga": "/skuːl/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "school",
+          "vn_pitfall": "Bỏ /l/ cuối, hoặc chèn nguyên âm sau /s/.",
+          "context_note": "Chữ oo đọc /uː/: school, food, room.",
+          "meaning_vi": "trường học",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "back-body",
+          "word_or_phrase": "body",
+          "ipa_ga": "/ˈbɑːdi/",
+          "ipa_ga_natural": "[ˈbɑːɾi]",
+          "ipa_rp_note": "/ˈbɒdi/",
+          "stress_or_linking_mark": "ˈbo·dy",
+          "vn_pitfall": "Tròn môi theo chữ o.",
+          "context_note": "Giọng Mỹ: hàm mở rộng, môi không tròn.",
+          "meaning_vi": "cơ thể",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "back-office",
+          "word_or_phrase": "office",
+          "ipa_ga": "/ˈɔːfɪs/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈɒfɪs/",
+          "stress_or_linking_mark": "ˈo·ffice",
+          "vn_pitfall": "Đọc đuôi -ice thành /aɪs/ và nhấn nó.",
+          "context_note": "Nhiều người Mỹ dùng /ɑː/ ở âm tiết đầu; đều được chấp nhận.",
+          "meaning_vi": "văn phòng",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "back-food",
+          "word_or_phrase": "The food looks good.",
+          "ipa_ga": "/ðə fuːd lʊks ɡʊd/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "°The ˈfood looks ↘ˈgood.",
+          "vn_pitfall": "Cả ba từ có oo đều đọc cùng một nguyên âm.",
+          "context_note": "Cùng chữ oo, hai âm: /uː/ trong food, /ʊ/ trong looks và good.",
+          "meaning_vi": "Món ăn trông ngon.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "back-fool-full",
+          "contrast": "/uː/ và /ʊ/",
+          "a": {
+            "id": "back-fool-full-a",
+            "word_or_phrase": "fool",
+            "ipa_ga": "/fuːl/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "fool",
+            "vn_pitfall": "Chỉ đổi độ dài, giữ nguyên độ căng; bỏ /l/ cuối.",
+            "context_note": "I'm full là tôi no rồi. Môi thả lỏng khi nói full.",
+            "meaning_vi": "kẻ ngốc",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "back-fool-full-b",
+            "word_or_phrase": "full",
+            "ipa_ga": "/fʊl/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "full",
+            "vn_pitfall": "Chỉ đổi độ dài, giữ nguyên độ căng; bỏ /l/ cuối.",
+            "context_note": "I'm full là tôi no rồi. Môi thả lỏng khi nói full.",
+            "meaning_vi": "đầy, no",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "back-pool-pull",
+          "contrast": "/uː/ và /ʊ/",
+          "a": {
+            "id": "back-pool-pull-a",
+            "word_or_phrase": "pool",
+            "ipa_ga": "/puːl/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "pool",
+            "vn_pitfall": "Chu môi căng ở cả hai từ.",
+            "context_note": "pull thường thấy trên cửa ra vào.",
+            "meaning_vi": "hồ bơi",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "back-pool-pull-b",
+            "word_or_phrase": "pull",
+            "ipa_ga": "/pʊl/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "pull",
+            "vn_pitfall": "Chu môi căng ở cả hai từ.",
+            "context_note": "pull thường thấy trên cửa ra vào.",
+            "meaning_vi": "kéo",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "back-luke-look",
+          "contrast": "/uː/ và /ʊ/",
+          "a": {
+            "id": "back-luke-look-a",
+            "word_or_phrase": "Luke",
+            "ipa_ga": "/luːk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "Luke",
+            "vn_pitfall": "Chỉ đổi độ dài.",
+            "context_note": "Bắt đầu từ look, căng môi và nâng lưỡi dần để thành Luke.",
+            "meaning_vi": "tên riêng",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "back-luke-look-b",
+            "word_or_phrase": "look",
+            "ipa_ga": "/lʊk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "look",
+            "vn_pitfall": "Chỉ đổi độ dài.",
+            "context_note": "Bắt đầu từ look, căng môi và nâng lưỡi dần để thành Luke.",
+            "meaning_vi": "nhìn",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "back-shot-short",
+          "contrast": "/ɑː/ và /ɔːr/",
+          "a": {
+            "id": "back-shot-short-a",
+            "word_or_phrase": "shot",
+            "ipa_ga": "/ʃɑːt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ʃɒt/",
+            "stress_or_linking_mark": "shot",
+            "vn_pitfall": "Tròn môi ở shot và bỏ /r/ ở short.",
+            "context_note": "Giọng Mỹ: shot mở hàm, short tròn môi và có /r/.",
+            "meaning_vi": "mũi tiêm, cú bắn",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "back-shot-short-b",
+            "word_or_phrase": "short",
+            "ipa_ga": "/ʃɔːrt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ʃɔːt/",
+            "stress_or_linking_mark": "short",
+            "vn_pitfall": "Tròn môi ở shot và bỏ /r/ ở short.",
+            "context_note": "Giọng Mỹ: shot mở hàm, short tròn môi và có /r/.",
+            "meaning_vi": "ngắn",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "back-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "pull",
+          "options": [
+            "pull",
+            "pool"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/pʊl/: âm lỏng, môi chỉ hơi tròn."
+        },
+        {
+          "id": "back-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "fool",
+          "options": [
+            "full",
+            "fool"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/fuːl/: môi tròn và căng."
+        },
+        {
+          "id": "back-d3",
+          "kind": "read",
+          "prompt_vi": "Từ nào có /uː/?",
+          "options": [
+            "foot",
+            "book",
+            "room"
+          ],
+          "answer_index": 2,
+          "explain_vi": "room /ruːm/. Hai từ còn lại có /ʊ/."
+        },
+        {
+          "id": "back-d4",
+          "kind": "read",
+          "prompt_vi": "Giọng Mỹ đọc chữ o trong body thế nào?",
+          "options": [
+            "/ɑː/, môi không tròn",
+            "/ɒ/, môi tròn",
+            "/oʊ/, có âm lướt"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/ˈbɑːdi/. /ɒ/ là của giọng Anh RP."
+        }
+      ],
+      "shadowing": [
+        "back-body",
+        "back-food"
+      ],
+      "self_check": [
+        "Môi tôi thả lỏng khi nói good, look, full.",
+        "Tôi giữ /l/ cuối trong full, school, pull.",
+        "Tôi không tròn môi khi nói hot, body theo giọng Mỹ."
+      ],
+      "sources": [
+        {
+          "title": "American English Phonetics: The vowel system of GA",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/1-6-the-vowel-system-of-ga/"
+        },
+        {
+          "title": "Oxford Learner's Dictionaries: ký hiệu phiên âm Anh-Mỹ",
+          "url": "https://www.oxfordlearnersdictionaries.com/about/pronunciation_american_english"
+        }
+      ]
+    },
+    {
+      "id": "p-r-vowels",
+      "intro_vi": "Đây là dấu hiệu dễ nhận nhất của giọng Mỹ: /r/ luôn được đọc, kể cả cuối từ và trước phụ âm.",
+      "sounds": [
+        "ɜːr",
+        "ər",
+        "r"
+      ],
+      "rules": [
+        {
+          "title": "Lưỡi co lại, không chạm",
+          "detail_vi": "Thân lưỡi co về sau, đầu lưỡi cong lên hoặc cụp xuống. Dù cách nào, lưỡi cũng không chạm vòm miệng và không rung."
+        },
+        {
+          "title": "Nguyên âm trước, /r/ sau",
+          "detail_vi": "car /ɑːr/, four /ɔːr/, hair /er/, near /ɪr/: nói nguyên âm trước rồi co lưỡi dần. Riêng /ɜːr/ trong bird thì chất /r/ có ngay từ đầu."
+        },
+        {
+          "title": "RP bỏ /r/",
+          "detail_vi": "Giọng Anh RP chỉ đọc /r/ khi từ sau bắt đầu bằng nguyên âm. Chọn một giọng và giữ nhất quán; cả hai đều dễ hiểu."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi cần rõ: giữ /r/ đến hết âm tiết, nhất là khi nó phân biệt nghĩa: heart và hot.",
+        "natural_vi": "Đuôi -er không nhấn rất ngắn, nhưng vẫn còn chất /r/ trong giọng Mỹ."
+      },
+      "examples": [
+        {
+          "id": "r-nurse",
+          "word_or_phrase": "nurse",
+          "ipa_ga": "/nɜːrs/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/nɜːs/",
+          "stress_or_linking_mark": "nurse",
+          "vn_pitfall": "Bỏ cả /r/ và /s/ cuối.",
+          "context_note": "Co lưỡi suốt nguyên âm rồi mới sang /s/.",
+          "meaning_vi": "y tá, điều dưỡng",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "r-heart",
+          "word_or_phrase": "heart",
+          "ipa_ga": "/hɑːrt/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/hɑːt/",
+          "stress_or_linking_mark": "heart",
+          "vn_pitfall": "Đọc theo chữ ea thành /ɪr/ như hear.",
+          "context_note": "heart rate, heart attack. Chữ ear ở đây đọc /ɑːr/.",
+          "meaning_vi": "tim",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "r-four",
+          "word_or_phrase": "four",
+          "ipa_ga": "/fɔːr/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/fɔː(r)/",
+          "stress_or_linking_mark": "four",
+          "vn_pitfall": "Dừng ở nguyên âm, thiếu /r/.",
+          "context_note": "Đọc số phòng, số điện thoại.",
+          "meaning_vi": "số bốn",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "r-hair",
+          "word_or_phrase": "hair",
+          "ipa_ga": "/her/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/heə(r)/",
+          "stress_or_linking_mark": "hair",
+          "vn_pitfall": "Lẫn với her /hɜːr/.",
+          "context_note": "Bắt đầu bằng /e/ rõ rồi mới co lưỡi.",
+          "meaning_vi": "tóc",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "r-nurse-there",
+          "word_or_phrase": "The nurse is over there.",
+          "ipa_ga": "/ðə nɜːrs ɪz ˈoʊvər ðer/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ðə nɜːs ɪz ˈəʊvə ðeə/",
+          "stress_or_linking_mark": "°The ˈnurse‿is‿ˈo·ver ↘ˈthere.",
+          "vn_pitfall": "Mất cả ba /r/, câu thành giọng lẫn lộn Mỹ và Anh.",
+          "context_note": "Chỉ đường trong bệnh viện. Câu có ba kiểu nguyên âm kèm /r/.",
+          "meaning_vi": "Cô y tá ở đằng kia.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "r-heart-hot",
+          "contrast": "Có /r/ và không có /r/",
+          "a": {
+            "id": "r-heart-hot-a",
+            "word_or_phrase": "heart",
+            "ipa_ga": "/hɑːrt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/hɑːt/",
+            "stress_or_linking_mark": "heart",
+            "vn_pitfall": "Bỏ /r/ nên heart thành hot.",
+            "context_note": "Trong giọng Mỹ, hai từ chỉ khác nhau ở /r/.",
+            "meaning_vi": "tim",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "r-heart-hot-b",
+            "word_or_phrase": "hot",
+            "ipa_ga": "/hɑːt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/hɒt/",
+            "stress_or_linking_mark": "hot",
+            "vn_pitfall": "Bỏ /r/ nên heart thành hot.",
+            "context_note": "Trong giọng Mỹ, hai từ chỉ khác nhau ở /r/.",
+            "meaning_vi": "nóng",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "r-work-walk",
+          "contrast": "/ɜːr/ và /ɔː/",
+          "a": {
+            "id": "r-work-walk-a",
+            "word_or_phrase": "work",
+            "ipa_ga": "/wɜːrk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/wɜːk/",
+            "stress_or_linking_mark": "work",
+            "vn_pitfall": "Đọc theo chữ viết: or trong work thành /ɔːr/, al trong walk thêm /l/.",
+            "context_note": "I work to school hay I walk to school? Chữ l trong walk câm.",
+            "meaning_vi": "làm việc",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "r-work-walk-b",
+            "word_or_phrase": "walk",
+            "ipa_ga": "/wɔːk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "walk",
+            "vn_pitfall": "Đọc theo chữ viết: or trong work thành /ɔːr/, al trong walk thêm /l/.",
+            "context_note": "I work to school hay I walk to school? Chữ l trong walk câm.",
+            "meaning_vi": "đi bộ",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "r-fur-far",
+          "contrast": "/ɜːr/ và /ɑːr/",
+          "a": {
+            "id": "r-fur-far-a",
+            "word_or_phrase": "fur",
+            "ipa_ga": "/fɜːr/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/fɜː(r)/",
+            "stress_or_linking_mark": "fur",
+            "vn_pitfall": "Hàm mở như nhau ở cả hai từ.",
+            "context_note": "far mở hàm rộng rồi co lưỡi; fur gần như không mở hàm.",
+            "meaning_vi": "lông thú",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "r-fur-far-b",
+            "word_or_phrase": "far",
+            "ipa_ga": "/fɑːr/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/fɑː(r)/",
+            "stress_or_linking_mark": "far",
+            "vn_pitfall": "Hàm mở như nhau ở cả hai từ.",
+            "context_note": "far mở hàm rộng rồi co lưỡi; fur gần như không mở hàm.",
+            "meaning_vi": "xa",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "r-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "walk",
+          "options": [
+            "work",
+            "walk"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/wɔːk/: không có /r/, chữ l câm."
+        },
+        {
+          "id": "r-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "heart",
+          "options": [
+            "heart",
+            "hot"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Có /r/ trước /t/."
+        },
+        {
+          "id": "r-d3",
+          "kind": "read",
+          "prompt_vi": "Từ nào có /ɜːr/?",
+          "options": [
+            "near",
+            "door",
+            "word"
+          ],
+          "answer_index": 2,
+          "explain_vi": "word /wɜːrd/: chữ or sau w thường đọc /ɜːr/."
+        },
+        {
+          "id": "r-d4",
+          "kind": "read",
+          "prompt_vi": "Khi nói /r/ giọng Mỹ, đầu lưỡi thế nào?",
+          "options": [
+            "Không chạm vòm miệng",
+            "Rung nhiều lần",
+            "Chạm răng trên"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Lưỡi co lại, không chạm và không rung."
+        }
+      ],
+      "shadowing": [
+        "r-nurse",
+        "r-nurse-there"
+      ],
+      "self_check": [
+        "Tôi giữ được /r/ ở cuối four, car, there.",
+        "Lưỡi tôi không chạm vòm miệng khi nói bird, nurse.",
+        "Người nghe phân biệt được work và walk của tôi."
+      ],
+      "sources": [
+        {
+          "title": "Oxford Learner's Dictionaries: ký hiệu phiên âm Anh-Mỹ",
+          "url": "https://www.oxfordlearnersdictionaries.com/about/pronunciation_american_english"
+        },
+        {
+          "title": "Essentials of Linguistics: Classifying Consonants",
+          "url": "https://open.maricopa.edu/essentialsoflinguistics/chapter/2-7-classifying-consonants/"
+        }
+      ]
+    },
+    {
+      "id": "p-diphthongs",
+      "intro_vi": "Nguyên âm đôi là một âm đang chuyển động. Đi hết đường trượt, rồi vẫn phải đóng lại bằng phụ âm cuối.",
+      "sounds": [
+        "eɪ",
+        "aɪ",
+        "ɔɪ",
+        "oʊ",
+        "aʊ"
+      ],
+      "rules": [
+        {
+          "title": "Nửa đầu mạnh, nửa sau nhẹ",
+          "detail_vi": "Âm đầu dài và rõ hơn, rồi lướt sang âm sau. Đừng tách thành hai âm tiết, cũng đừng dừng ở âm đầu."
+        },
+        {
+          "title": "Phụ âm cuối vẫn còn",
+          "detail_vi": "time, five, nine, phone: trượt xong thì môi hoặc lưỡi phải về vị trí của /m v n/. Đây là chỗ người Việt hay bỏ nhất."
+        },
+        {
+          "title": "/oʊ/ có chuyển động môi",
+          "detail_vi": "go, phone: môi tròn vừa rồi thu nhỏ dần. Môi đứng yên thì người nghe dễ nhận thành /ɔː/."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi đọc số (five, nine, eight) qua điện thoại: kéo dài nửa đầu và giữ rõ phụ âm cuối.",
+        "natural_vi": "Khi nói nhanh đường trượt ngắn lại, đặc biệt trước /p t k/: eight ngắn hơn aid."
+      },
+      "examples": [
+        {
+          "id": "di-eight",
+          "word_or_phrase": "eight",
+          "ipa_ga": "/eɪt/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "eight",
+          "vn_pitfall": "Bỏ /t/ cuối nên thành chữ A.",
+          "context_note": "Chữ gh câm. Số tám và chữ A chỉ khác ở /t/.",
+          "meaning_vi": "số tám",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "di-phone",
+          "word_or_phrase": "phone",
+          "ipa_ga": "/foʊn/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/fəʊn/",
+          "stress_or_linking_mark": "phone",
+          "vn_pitfall": "Môi đứng yên và bỏ /n/.",
+          "context_note": "Trượt /oʊ/, rồi đầu lưỡi chạm lợi cho /n/.",
+          "meaning_vi": "điện thoại",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "di-mouth",
+          "word_or_phrase": "mouth",
+          "ipa_ga": "/maʊθ/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "mouth",
+          "vn_pitfall": "Bỏ /θ/ sau khi trượt.",
+          "context_note": "Dặn người bệnh: Open your mouth.",
+          "meaning_vi": "miệng",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "di-point",
+          "word_or_phrase": "point",
+          "ipa_ga": "/pɔɪnt/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "point",
+          "vn_pitfall": "Bỏ cả cụm /nt/.",
+          "context_note": "Good point là câu khen ý kiến hay.",
+          "meaning_vi": "điểm, ý",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "di-right-side",
+          "word_or_phrase": "Lie on your right side.",
+          "ipa_ga": "/laɪ ɑːn jʊr raɪt saɪd/",
+          "ipa_ga_natural": "[ˈlaɪ ɑːn jər ˈraɪt̚ ˈsaɪd]",
+          "ipa_rp_note": "on /ɒn/; your /jɔː(r)/.",
+          "stress_or_linking_mark": "ˈLie‿ʲon °your ˈright ↘ˈside.",
+          "vn_pitfall": "right mất /t/, side mất /d/ nên hai từ gần như trùng nhau.",
+          "context_note": "Hướng dẫn tư thế khi siêu âm. Ba âm /aɪ/ liên tiếp.",
+          "meaning_vi": "Mời nằm nghiêng bên phải.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "di-dont-know",
+          "word_or_phrase": "I don't know.",
+          "ipa_ga": "/aɪ doʊnt noʊ/",
+          "ipa_ga_natural": "[aɪ ˌdoʊn ˈnoʊ]",
+          "ipa_rp_note": "/aɪ dəʊnt nəʊ/",
+          "stress_or_linking_mark": "I ˈdon'(t) ↘ˈknow.",
+          "vn_pitfall": "Đọc don't với nguyên âm đơn, giống từ done.",
+          "context_note": "/t/ hay bị nuốt trước /n/; /oʊ/ thì phải giữ.",
+          "meaning_vi": "Tôi không biết.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "di-late-let",
+          "contrast": "/eɪ/ và /e/",
+          "a": {
+            "id": "di-late-let-a",
+            "word_or_phrase": "late",
+            "ipa_ga": "/leɪt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "late",
+            "vn_pitfall": "Dừng ở nửa đầu nên late thành let.",
+            "context_note": "Hàm khép dần trong late, đứng yên trong let.",
+            "meaning_vi": "muộn",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "di-late-let-b",
+            "word_or_phrase": "let",
+            "ipa_ga": "/let/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "let",
+            "vn_pitfall": "Dừng ở nửa đầu nên late thành let.",
+            "context_note": "Hàm khép dần trong late, đứng yên trong let.",
+            "meaning_vi": "để cho",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "di-low-law",
+          "contrast": "/oʊ/ và /ɔː/",
+          "a": {
+            "id": "di-low-law-a",
+            "word_or_phrase": "low",
+            "ipa_ga": "/loʊ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ləʊ/",
+            "stress_or_linking_mark": "low",
+            "vn_pitfall": "Môi đứng yên nên low thành law.",
+            "context_note": "low density khác law; môi thu nhỏ dần khi nói low.",
+            "meaning_vi": "thấp",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "di-low-law-b",
+            "word_or_phrase": "law",
+            "ipa_ga": "/lɔː/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "law",
+            "vn_pitfall": "Môi đứng yên nên low thành law.",
+            "context_note": "low density khác law; môi thu nhỏ dần khi nói low.",
+            "meaning_vi": "luật",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "di-why-wine",
+          "contrast": "Có và không có phụ âm cuối",
+          "a": {
+            "id": "di-why-wine-a",
+            "word_or_phrase": "why",
+            "ipa_ga": "/waɪ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "why",
+            "vn_pitfall": "Bỏ /n/ nên wine thành why.",
+            "context_note": "Đầu lưỡi phải chạm lợi ở cuối wine.",
+            "meaning_vi": "tại sao",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "di-why-wine-b",
+            "word_or_phrase": "wine",
+            "ipa_ga": "/waɪn/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "wine",
+            "vn_pitfall": "Bỏ /n/ nên wine thành why.",
+            "context_note": "Đầu lưỡi phải chạm lợi ở cuối wine.",
+            "meaning_vi": "rượu vang",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "di-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "let",
+          "options": [
+            "late",
+            "let"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/let/: một nguyên âm đơn, không trượt."
+        },
+        {
+          "id": "di-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "low",
+          "options": [
+            "low",
+            "law"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/loʊ/: nghe được âm lướt ở cuối."
+        },
+        {
+          "id": "di-d3",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "wine",
+          "options": [
+            "why",
+            "white",
+            "wine"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Kết thúc bằng /n/, hơi ra qua mũi."
+        },
+        {
+          "id": "di-d4",
+          "kind": "read",
+          "prompt_vi": "Từ nào có /aʊ/?",
+          "options": [
+            "know",
+            "how",
+            "low"
+          ],
+          "answer_index": 1,
+          "explain_vi": "how /haʊ/. Hai từ còn lại có /oʊ/ dù cùng chữ ow."
+        }
+      ],
+      "shadowing": [
+        "di-right-side",
+        "di-dont-know"
+      ],
+      "self_check": [
+        "Tôi thấy môi hoặc hàm chuyển động khi nói late, go, now.",
+        "Tôi giữ được phụ âm cuối trong time, five, nine, phone.",
+        "Người nghe ghi đúng khi tôi đọc 5, 8, 9."
+      ],
+      "sources": [
+        {
+          "title": "American English Phonetics: The vowel system of GA",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/1-6-the-vowel-system-of-ga/"
+        },
+        {
+          "title": "Oxford Learner's Dictionaries: ký hiệu phiên âm Anh-Mỹ",
+          "url": "https://www.oxfordlearnersdictionaries.com/about/pronunciation_american_english"
+        },
+        {
+          "title": "Lỗi phụ âm cuối của người Việt học tiếng Anh (ICHUSO 2019)",
+          "url": "https://hs.kku.ac.th/ichuso/2019/034-ICHUSO-2019.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p-sibilants",
+      "intro_vi": "Sáu âm có tiếng xuýt. Hãy hỏi hai câu cho mỗi âm: lưỡi ở lợi hay lùi sau lợi, và cổ có rung không.",
+      "sounds": [
+        "s",
+        "z",
+        "ʃ",
+        "ʒ",
+        "tʃ",
+        "dʒ"
+      ],
+      "rules": [
+        {
+          "title": "Vị trí: /s z/ và /ʃ ʒ/",
+          "detail_vi": "/s z/: khe hẹp ngay lợi, môi hơi kéo ngang, tiếng sắc. /ʃ ʒ/: lưỡi lùi lại, môi tròn đưa ra trước, tiếng trầm hơn."
+        },
+        {
+          "title": "/tʃ dʒ/ có chặn trước",
+          "detail_vi": "Lưỡi chặn kín rồi mới xát. shoes xát ngay từ đầu; choose có một nhịp chặn."
+        },
+        {
+          "title": "Hữu thanh và chữ viết",
+          "detail_vi": "Chữ s thường đọc /z/ giữa hai nguyên âm và trong từ chức năng: easy, is, was, these. Chữ g trước e, i thường đọc /dʒ/: gene, page."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi trình bày: kéo dài âm xuýt cuối từ (cases, images) để số nhiều nghe rõ.",
+        "natural_vi": "Khi nói nhanh /s/ trước /ʃ/ hòa vào thành một âm dài: this shift [ðɪʃ ʃɪft]."
+      },
+      "examples": [
+        {
+          "id": "sib-station",
+          "word_or_phrase": "station",
+          "ipa_ga": "/ˈsteɪʃn/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˈsta·tion",
+          "vn_pitfall": "Đọc cả hai âm xuýt thành /s/.",
+          "context_note": "Chữ ti đọc /ʃ/. Môi kéo ngang ở /s/, tròn ở /ʃ/.",
+          "meaning_vi": "nhà ga, trạm",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "sib-measure",
+          "word_or_phrase": "measure",
+          "ipa_ga": "/ˈmeʒər/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈmeʒə(r)/",
+          "stress_or_linking_mark": "ˈmea·sure",
+          "vn_pitfall": "Thay /ʒ/ bằng /z/ hoặc /ʃ/.",
+          "context_note": "Đo kích thước tổn thương. Nói /ʃ/ rồi bật rung cổ.",
+          "meaning_vi": "đo",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "sib-choose",
+          "word_or_phrase": "choose",
+          "ipa_ga": "/tʃuːz/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "choose",
+          "vn_pitfall": "Bỏ phần chặn đầu và đọc cuối thành /s/.",
+          "context_note": "Quá khứ chose có /oʊ/, vẫn /z/ cuối.",
+          "meaning_vi": "chọn",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "sib-page",
+          "word_or_phrase": "page",
+          "ipa_ga": "/peɪdʒ/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "page",
+          "vn_pitfall": "Bỏ /dʒ/ sau âm đôi, hoặc đọc vô thanh.",
+          "context_note": "Âm cuối tương tự: age, stage, image.",
+          "meaning_vi": "trang",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "sib-washes",
+          "word_or_phrase": "She washes her hands.",
+          "ipa_ga": "/ʃiː ˈwɑːʃɪz hɜːr hændz/",
+          "ipa_ga_natural": "[ʃi ˈwɑːʃɪz ər ˈhændz]",
+          "ipa_rp_note": "washes /ˈwɒʃɪz/; her /hɜː(r)/.",
+          "stress_or_linking_mark": "She ˈwa·shes‿°(h)er ↘ˈhands.",
+          "vn_pitfall": "Bỏ đuôi -es và /z/ trong hands.",
+          "context_note": "Đuôi -es sau /ʃ/ là một âm tiết riêng /ɪz/.",
+          "meaning_vi": "Cô ấy rửa tay.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "sib-see-she",
+          "contrast": "/s/ và /ʃ/",
+          "a": {
+            "id": "sib-see-she-a",
+            "word_or_phrase": "see",
+            "ipa_ga": "/siː/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "see",
+            "vn_pitfall": "Không tròn môi nên she thành see.",
+            "context_note": "Nhìn gương: môi đưa ra trước ở she.",
+            "meaning_vi": "nhìn thấy",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "sib-see-she-b",
+            "word_or_phrase": "she",
+            "ipa_ga": "/ʃiː/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "she",
+            "vn_pitfall": "Không tròn môi nên she thành see.",
+            "context_note": "Nhìn gương: môi đưa ra trước ở she.",
+            "meaning_vi": "cô ấy",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "sib-sip-zip",
+          "contrast": "/s/ và /z/",
+          "a": {
+            "id": "sib-sip-zip-a",
+            "word_or_phrase": "sip",
+            "ipa_ga": "/sɪp/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "sip",
+            "vn_pitfall": "Đọc vô thanh cả hai.",
+            "context_note": "Đặt tay lên cổ: chỉ zip rung ngay từ đầu.",
+            "meaning_vi": "nhấp một ngụm",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "sib-sip-zip-b",
+            "word_or_phrase": "zip",
+            "ipa_ga": "/zɪp/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "zip",
+            "vn_pitfall": "Đọc vô thanh cả hai.",
+            "context_note": "Đặt tay lên cổ: chỉ zip rung ngay từ đầu.",
+            "meaning_vi": "kéo khóa",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "sib-shoes-choose",
+          "contrast": "/ʃ/ và /tʃ/",
+          "a": {
+            "id": "sib-shoes-choose-a",
+            "word_or_phrase": "shoes",
+            "ipa_ga": "/ʃuːz/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "shoes",
+            "vn_pitfall": "Bỏ nhịp chặn ở choose.",
+            "context_note": "Kéo dài được âm đầu là shoes; không kéo được là choose.",
+            "meaning_vi": "đôi giày",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "sib-shoes-choose-b",
+            "word_or_phrase": "choose",
+            "ipa_ga": "/tʃuːz/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "choose",
+            "vn_pitfall": "Bỏ nhịp chặn ở choose.",
+            "context_note": "Kéo dài được âm đầu là shoes; không kéo được là choose.",
+            "meaning_vi": "chọn",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "sib-cheap-jeep",
+          "contrast": "/tʃ/ và /dʒ/",
+          "a": {
+            "id": "sib-cheap-jeep-a",
+            "word_or_phrase": "cheap",
+            "ipa_ga": "/tʃiːp/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "cheap",
+            "vn_pitfall": "Đọc vô thanh cả hai.",
+            "context_note": "cheap có luồng hơi, jeep thì không.",
+            "meaning_vi": "rẻ",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "sib-cheap-jeep-b",
+            "word_or_phrase": "jeep",
+            "ipa_ga": "/dʒiːp/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "jeep",
+            "vn_pitfall": "Đọc vô thanh cả hai.",
+            "context_note": "cheap có luồng hơi, jeep thì không.",
+            "meaning_vi": "xe jeep",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "sib-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "she",
+          "options": [
+            "see",
+            "she"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/ʃ/ trầm hơn /s/."
+        },
+        {
+          "id": "sib-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "zip",
+          "options": [
+            "zip",
+            "sip"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/z/: dây thanh rung."
+        },
+        {
+          "id": "sib-d3",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "choose",
+          "options": [
+            "shoes",
+            "juice",
+            "choose"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Có nhịp chặn đầu /tʃ/ và /z/ cuối."
+        },
+        {
+          "id": "sib-d4",
+          "kind": "read",
+          "prompt_vi": "Chữ s trong từ nào đọc /ʒ/?",
+          "options": [
+            "easy",
+            "usual",
+            "these"
+          ],
+          "answer_index": 1,
+          "explain_vi": "usual có /ʒ/. easy và these có /z/."
+        }
+      ],
+      "shadowing": [
+        "sib-measure",
+        "sib-washes"
+      ],
+      "self_check": [
+        "Môi tôi tròn khi nói she, station, choose.",
+        "Cổ tôi rung khi nói zip, easy, page.",
+        "Tôi nghe thấy đuôi -es thành một âm tiết trong washes, changes."
+      ],
+      "sources": [
+        {
+          "title": "Essentials of Linguistics: Classifying Consonants",
+          "url": "https://open.maricopa.edu/essentialsoflinguistics/chapter/2-7-classifying-consonants/"
+        },
+        {
+          "title": "Lỗi phát âm thường gặp của người Việt (Tạp chí Nghiên cứu Nước ngoài, ĐHQGHN)",
+          "url": "https://js.vnu.edu.vn/FS/article/view/2072/1973"
+        }
+      ]
+    },
+    {
+      "id": "p-l-r-n",
+      "intro_vi": "Với /n/ hơi ra mũi. Với /l/ hơi ra hai bên lưỡi. Với /r/ lưỡi không chạm gì cả. Ba phép thử này giải quyết hầu hết nhầm lẫn.",
+      "sounds": [
+        "l",
+        "r",
+        "n"
+      ],
+      "rules": [
+        {
+          "title": "Phép thử bịt mũi: /l/ và /n/",
+          "detail_vi": "Bịt mũi rồi kéo dài âm. /n/ tắt ngay vì hơi ra mũi; /l/ vẫn kêu. Dùng phép thử này nếu bạn hay lẫn hai âm."
+        },
+        {
+          "title": "Phép thử chạm: /l/ và /r/",
+          "detail_vi": "/l/: đầu lưỡi chạm lợi trên. /r/: lưỡi không chạm đâu cả, môi hơi tròn."
+        },
+        {
+          "title": "/l/ cuối từ",
+          "detail_vi": "Cuống lưỡi nâng lên nên âm tối hơn, đầu lưỡi vẫn đi về lợi. Bỏ /l/ thì feel thành fee; thay bằng /n/ thì mile thành mine."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi cần rõ: giữ đầu lưỡi ở lợi thêm một nhịp cho /l/ cuối từ (normal, hospital).",
+        "natural_vi": "Khi nói nhanh /l/ cuối từ tối và mờ hơn, nhưng cuống lưỡi vẫn nâng nên người nghe nhận ra."
+      },
+      "examples": [
+        {
+          "id": "lrn-library",
+          "word_or_phrase": "library",
+          "ipa_ga": "/ˈlaɪbreri/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈlaɪbrəri/",
+          "stress_or_linking_mark": "ˈli·bra·ry",
+          "vn_pitfall": "Lẫn /l/ đầu với /n/; bỏ một trong hai /r/.",
+          "context_note": "Có /l/ và hai /r/ trong một từ, dùng để khởi động.",
+          "meaning_vi": "thư viện",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "lrn-arrive",
+          "word_or_phrase": "arrive",
+          "ipa_ga": "/əˈraɪv/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "a·ˈrrive",
+          "vn_pitfall": "Đọc giống alive, hoặc bỏ /v/ cuối.",
+          "context_note": "Lưỡi không chạm gì khi nói /r/. alive thì có chạm.",
+          "meaning_vi": "đến nơi",
+          "ipa_source": "oxford"
+        },
+        {
+          "id": "lrn-hospital",
+          "word_or_phrase": "hospital",
+          "ipa_ga": "/ˈhɑːspɪtl/",
+          "ipa_ga_natural": "[ˈhɑːspɪɾl]",
+          "ipa_rp_note": "/ˈhɒspɪtl/",
+          "stress_or_linking_mark": "ˈho·spi·tal",
+          "vn_pitfall": "Bỏ /s/ giữa từ, bỏ /l/ cuối, nhấn âm tiết cuối.",
+          "context_note": "I work at a hospital: nơi làm việc dùng at.",
+          "meaning_vi": "bệnh viện",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "lrn-normal",
+          "word_or_phrase": "normal",
+          "ipa_ga": "/ˈnɔːrml/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈnɔːml/",
+          "stress_or_linking_mark": "ˈnor·mal",
+          "vn_pitfall": "Nhấn âm tiết cuối và thay /l/ bằng /n/.",
+          "context_note": "Kết quả bình thường. Bắt đầu bằng /n/, kết thúc bằng /l/.",
+          "meaning_vi": "bình thường",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "lrn-left-lung",
+          "word_or_phrase": "The left lung is normal.",
+          "ipa_ga": "/ðə left lʌŋ ɪz ˈnɔːrml/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "normal /ˈnɔːml/",
+          "stress_or_linking_mark": "°The ˈleft ˈlung‿is ↘ˈnor·mal.",
+          "vn_pitfall": "left, lung và normal lẫn /l/ với /n/.",
+          "context_note": "Mô tả phim phổi (câu ví dụ hư cấu).",
+          "meaning_vi": "Phổi trái bình thường.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "lrn-light-right",
+          "contrast": "/l/ và /r/ đầu từ",
+          "a": {
+            "id": "lrn-light-right-a",
+            "word_or_phrase": "light",
+            "ipa_ga": "/laɪt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "light",
+            "vn_pitfall": "Lưỡi vẫn chạm lợi khi nói /r/.",
+            "context_note": "right side và light side: nhầm là đổi nghĩa.",
+            "meaning_vi": "ánh sáng, nhẹ",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "lrn-light-right-b",
+            "word_or_phrase": "right",
+            "ipa_ga": "/raɪt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "right",
+            "vn_pitfall": "Lưỡi vẫn chạm lợi khi nói /r/.",
+            "context_note": "right side và light side: nhầm là đổi nghĩa.",
+            "meaning_vi": "đúng, bên phải",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "lrn-line-nine",
+          "contrast": "/l/ và /n/ đầu từ",
+          "a": {
+            "id": "lrn-line-nine-a",
+            "word_or_phrase": "line",
+            "ipa_ga": "/laɪn/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "line",
+            "vn_pitfall": "Lẫn theo phương ngữ, thường không tự nhận ra.",
+            "context_note": "Bịt mũi: line vẫn bắt đầu được, nine thì không.",
+            "meaning_vi": "đường kẻ",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "lrn-line-nine-b",
+            "word_or_phrase": "nine",
+            "ipa_ga": "/naɪn/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "nine",
+            "vn_pitfall": "Lẫn theo phương ngữ, thường không tự nhận ra.",
+            "context_note": "Bịt mũi: line vẫn bắt đầu được, nine thì không.",
+            "meaning_vi": "số chín",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "lrn-glass-grass",
+          "contrast": "/ɡl/ và /ɡr/",
+          "a": {
+            "id": "lrn-glass-grass-a",
+            "word_or_phrase": "glass",
+            "ipa_ga": "/ɡlæs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ɡlɑːs/",
+            "stress_or_linking_mark": "glass",
+            "vn_pitfall": "Bỏ hẳn /l/ hoặc /r/ sau /ɡ/.",
+            "context_note": "Chuẩn bị vị trí lưỡi cho /l/ hoặc /r/ ngay khi còn đang chặn /ɡ/.",
+            "meaning_vi": "thủy tinh, cái ly",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "lrn-glass-grass-b",
+            "word_or_phrase": "grass",
+            "ipa_ga": "/ɡræs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ɡrɑːs/",
+            "stress_or_linking_mark": "grass",
+            "vn_pitfall": "Bỏ hẳn /l/ hoặc /r/ sau /ɡ/.",
+            "context_note": "Chuẩn bị vị trí lưỡi cho /l/ hoặc /r/ ngay khi còn đang chặn /ɡ/.",
+            "meaning_vi": "cỏ",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "lrn-mile-mine",
+          "contrast": "/l/ và /n/ cuối từ",
+          "a": {
+            "id": "lrn-mile-mine-a",
+            "word_or_phrase": "mile",
+            "ipa_ga": "/maɪl/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "mile",
+            "vn_pitfall": "Thay /l/ cuối bằng /n/.",
+            "context_note": "Bịt mũi ở cuối từ: mile vẫn kêu, mine tắt.",
+            "meaning_vi": "dặm",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "lrn-mile-mine-b",
+            "word_or_phrase": "mine",
+            "ipa_ga": "/maɪn/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "mine",
+            "vn_pitfall": "Thay /l/ cuối bằng /n/.",
+            "context_note": "Bịt mũi ở cuối từ: mile vẫn kêu, mine tắt.",
+            "meaning_vi": "của tôi",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "lrn-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "light",
+          "options": [
+            "light",
+            "night",
+            "right"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/laɪt/: đầu lưỡi chạm lợi, hơi ra hai bên."
+        },
+        {
+          "id": "lrn-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "mine",
+          "options": [
+            "mile",
+            "mine"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Kết thúc bằng hơi ra mũi."
+        },
+        {
+          "id": "lrn-d3",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "grass",
+          "options": [
+            "gas",
+            "glass",
+            "grass"
+          ],
+          "answer_index": 2,
+          "explain_vi": "/ɡr/: có /r/ sau /ɡ/."
+        },
+        {
+          "id": "lrn-d4",
+          "kind": "read",
+          "prompt_vi": "Bịt mũi mà âm tắt ngay. Đó là âm nào?",
+          "options": [
+            "/l/",
+            "/n/",
+            "/r/"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Hơi của /n/ ra qua mũi."
+        }
+      ],
+      "shadowing": [
+        "lrn-library",
+        "lrn-hospital",
+        "lrn-left-lung"
+      ],
+      "self_check": [
+        "Tôi qua được phép thử bịt mũi với left, light, line.",
+        "Tôi giữ /l/ cuối trong hospital, normal, feel.",
+        "Tôi nói light và right mà người nghe chọn đúng."
+      ],
+      "sources": [
+        {
+          "title": "Essentials of Linguistics: Classifying Consonants",
+          "url": "https://open.maricopa.edu/essentialsoflinguistics/chapter/2-7-classifying-consonants/"
+        },
+        {
+          "title": "Lỗi phát âm thường gặp của người Việt (Tạp chí Nghiên cứu Nước ngoài, ĐHQGHN)",
+          "url": "https://js.vnu.edu.vn/FS/article/view/2072/1973"
+        }
+      ]
+    },
+    {
       "id": "p-final-codas",
       "intro_vi": "Đây là chỗ người Việt mất điểm dễ hiểu nhiều nhất. Âm cuối có thể rất nhẹ, nhưng không được mất.",
       "sounds": [
@@ -2559,6 +4413,778 @@
       ]
     },
     {
+      "id": "p-s-ed-endings",
+      "intro_vi": "Hai đuôi nhỏ mang cả ngữ pháp: số nhiều, ngôi thứ ba, quá khứ. Mỗi đuôi có ba cách đọc, và quy tắc rất đều.",
+      "sounds": [
+        "s",
+        "z",
+        "t",
+        "d"
+      ],
+      "rules": [
+        {
+          "title": "Đuôi -s",
+          "detail_vi": "Sau âm vô thanh: /s/ (works, stops). Sau âm hữu thanh và nguyên âm: /z/ (lives, days). Sau âm xuýt /s z ʃ ʒ tʃ dʒ/: thêm âm tiết /ɪz/ (watches, changes)."
+        },
+        {
+          "title": "Đuôi -ed",
+          "detail_vi": "Sau âm vô thanh: /t/ (worked, missed). Sau âm hữu thanh và nguyên âm: /d/ (called, played). Chỉ sau /t/ và /d/: thêm âm tiết /ɪd/ (wanted, needed)."
+        },
+        {
+          "title": "Xét âm, không xét chữ",
+          "detail_vi": "laughed kết thúc bằng /f/ nên đuôi là /t/. Một số tính từ là ngoại lệ, có /ɪd/: naked, wicked."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi báo cáo việc đã làm: giữ rõ đuôi -ed, hoặc thêm từ chỉ thời gian (yesterday) để chắc nghĩa.",
+        "natural_vi": "Trước phụ âm, /t/ và /d/ của -ed hay bị nuốt: missed the bus. Trước nguyên âm thì nối sang và nghe rõ: missed it."
+      },
+      "examples": [
+        {
+          "id": "end-works",
+          "word_or_phrase": "works",
+          "ipa_ga": "/wɜːrks/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/wɜːks/",
+          "stress_or_linking_mark": "works",
+          "vn_pitfall": "Bỏ /s/ nên mất ngôi thứ ba.",
+          "context_note": "She works at a hospital.",
+          "meaning_vi": "làm việc (ngôi thứ ba)",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "end-watches",
+          "word_or_phrase": "watches",
+          "ipa_ga": "/ˈwɑːtʃɪz/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈwɒtʃɪz/",
+          "stress_or_linking_mark": "ˈwat·ches",
+          "vn_pitfall": "Đọc một âm tiết như watch.",
+          "context_note": "Sau /tʃ/ phải thêm âm tiết /ɪz/.",
+          "meaning_vi": "xem (ngôi thứ ba)",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "end-laughed",
+          "word_or_phrase": "laughed",
+          "ipa_ga": "/læft/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/lɑːft/",
+          "stress_or_linking_mark": "laughed",
+          "vn_pitfall": "Đọc thành hai âm tiết, hoặc bỏ cả /ft/.",
+          "context_note": "Chữ gh đọc /f/, nên đuôi là /t/.",
+          "meaning_vi": "đã cười",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "end-wanted",
+          "word_or_phrase": "wanted",
+          "ipa_ga": "/ˈwɑːntɪd/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈwɒntɪd/",
+          "stress_or_linking_mark": "ˈwan·ted",
+          "vn_pitfall": "Bỏ đuôi nên thành thì hiện tại.",
+          "context_note": "Sau /t/ thì đuôi -ed là một âm tiết riêng.",
+          "meaning_vi": "đã muốn",
+          "ipa_source": "unverified"
+        },
+        {
+          "id": "end-played",
+          "word_or_phrase": "played",
+          "ipa_ga": "/pleɪd/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "played",
+          "vn_pitfall": "Thêm âm tiết thừa, hoặc bỏ /d/.",
+          "context_note": "Sau nguyên âm: /d/, vẫn một âm tiết.",
+          "meaning_vi": "đã chơi",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "end-missed-bus",
+          "word_or_phrase": "She worked late and missed the bus.",
+          "ipa_ga": "/ʃiː wɜːrkt leɪt ænd mɪst ðə bʌs/",
+          "ipa_ga_natural": "[ʃi ˈwɜːrkt ˈleɪt | ən ˌmɪs ðə ˈbʌs]",
+          "ipa_rp_note": "worked /wɜːkt/",
+          "stress_or_linking_mark": "She ˈworked ↘↗ˈlate | °an(d) ˈmiss(ed) °the ↘ˈbus.",
+          "vn_pitfall": "Bỏ mọi đuôi -ed rồi cả câu thành hiện tại.",
+          "context_note": "Giữ /t/ ở worked; ở missed thì /t/ có thể nuốt vì đứng giữa hai phụ âm.",
+          "meaning_vi": "Cô ấy làm muộn và lỡ xe buýt.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "end-work-worked",
+          "contrast": "Hiện tại và quá khứ",
+          "a": {
+            "id": "end-work-worked-a",
+            "word_or_phrase": "work",
+            "ipa_ga": "/wɜːrk/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/wɜːk/",
+            "stress_or_linking_mark": "work",
+            "vn_pitfall": "Bỏ /t/ nên hai thì giống nhau.",
+            "context_note": "Cả hai đều một âm tiết; worked có thêm /t/ sau /k/.",
+            "meaning_vi": "làm việc",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "end-work-worked-b",
+            "word_or_phrase": "worked",
+            "ipa_ga": "/wɜːrkt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/wɜːkt/",
+            "stress_or_linking_mark": "worked",
+            "vn_pitfall": "Bỏ /t/ nên hai thì giống nhau.",
+            "context_note": "Cả hai đều một âm tiết; worked có thêm /t/ sau /k/.",
+            "meaning_vi": "đã làm việc",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "end-miss-misses",
+          "contrast": "Không đuôi và đuôi /ɪz/",
+          "a": {
+            "id": "end-miss-misses-a",
+            "word_or_phrase": "miss",
+            "ipa_ga": "/mɪs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "miss",
+            "vn_pitfall": "Nói misses thành một âm tiết.",
+            "context_note": "Gõ tay đếm: miss một nhịp, misses hai nhịp.",
+            "meaning_vi": "bỏ lỡ",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "end-miss-misses-b",
+            "word_or_phrase": "misses",
+            "ipa_ga": "/ˈmɪsɪz/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "ˈmi·sses",
+            "vn_pitfall": "Nói misses thành một âm tiết.",
+            "context_note": "Gõ tay đếm: miss một nhịp, misses hai nhịp.",
+            "meaning_vi": "bỏ lỡ (ngôi thứ ba)",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "end-play-played",
+          "contrast": "Nguyên âm cuối và đuôi /d/",
+          "a": {
+            "id": "end-play-played-a",
+            "word_or_phrase": "play",
+            "ipa_ga": "/pleɪ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "play",
+            "vn_pitfall": "Bỏ /d/ sau nguyên âm đôi.",
+            "context_note": "Đầu lưỡi phải chạm lợi ở cuối played.",
+            "meaning_vi": "chơi",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "end-play-played-b",
+            "word_or_phrase": "played",
+            "ipa_ga": "/pleɪd/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "played",
+            "vn_pitfall": "Bỏ /d/ sau nguyên âm đôi.",
+            "context_note": "Đầu lưỡi phải chạm lợi ở cuối played.",
+            "meaning_vi": "đã chơi",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "end-d1",
+          "kind": "read",
+          "prompt_vi": "Đuôi -ed của stopped đọc thế nào?",
+          "options": [
+            "/ɪd/",
+            "/d/",
+            "/t/"
+          ],
+          "answer_index": 2,
+          "explain_vi": "stop kết thúc bằng /p/ vô thanh: /stɑːpt/."
+        },
+        {
+          "id": "end-d2",
+          "kind": "read",
+          "prompt_vi": "Từ nào có đuôi là một âm tiết riêng?",
+          "options": [
+            "needed",
+            "opened",
+            "asked"
+          ],
+          "answer_index": 0,
+          "explain_vi": "need kết thúc bằng /d/ nên thêm /ɪd/."
+        },
+        {
+          "id": "end-d3",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy câu nào?",
+          "audio_text": "They worked at home.",
+          "options": [
+            "They work at home.",
+            "They worked at home."
+          ],
+          "answer_index": 1,
+          "explain_vi": "/t/ của worked nối sang at nên nghe rõ."
+        },
+        {
+          "id": "end-d4",
+          "kind": "read",
+          "prompt_vi": "Đuôi -s của lives (động từ) đọc thế nào?",
+          "options": [
+            "/s/",
+            "/z/",
+            "/ɪz/"
+          ],
+          "answer_index": 1,
+          "explain_vi": "live kết thúc bằng /v/ hữu thanh: /lɪvz/."
+        },
+        {
+          "id": "end-d5",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "misses",
+          "options": [
+            "misses",
+            "miss",
+            "missed"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Hai âm tiết, đuôi /ɪz/."
+        }
+      ],
+      "shadowing": [
+        "end-watches",
+        "end-wanted",
+        "end-missed-bus"
+      ],
+      "self_check": [
+        "Tôi không thêm âm tiết vào worked, played, laughed.",
+        "Tôi luôn thêm âm tiết ở wanted, needed, watches.",
+        "Kể việc hôm qua trong 30 giây, tôi nghe thấy đuôi -ed trong bản ghi."
+      ],
+      "sources": [
+        {
+          "title": "Baruch College (CUNY): -ed endings",
+          "url": "https://tfcs.baruch.cuny.edu/ed-endings/"
+        },
+        {
+          "title": "American English Phonetics: The plural, third-person and genitive endings",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/2-1-the-plural-third-person-singular-and-genitive-endings/"
+        }
+      ]
+    },
+    {
+      "id": "p-word-stress",
+      "intro_vi": "Mỗi từ có một âm tiết trội hơn hẳn: dài hơn, cao hơn, nguyên âm đầy đủ. Các âm tiết còn lại lùi xuống.",
+      "sounds": [
+        "ə"
+      ],
+      "rules": [
+        {
+          "title": "Trọng âm là độ dài và cao độ",
+          "detail_vi": "Đừng chỉ nói to hơn. Kéo dài âm tiết nhấn, nâng giọng ở đó, và rút ngắn âm tiết kia. Trọng âm không phải thanh sắc cố định: nó đổi theo câu."
+        },
+        {
+          "title": "Danh từ và tính từ hai âm tiết",
+          "detail_vi": "Đa số nhấn âm tiết đầu: doctor, answer, happy. Ngoại lệ hay gặp: hotel, police, mistake, report."
+        },
+        {
+          "title": "Động từ hai âm tiết",
+          "detail_vi": "Nhiều từ nhấn âm tiết hai: begin, repeat, explain. Một nhóm từ đổi chỗ theo từ loại: a PREsent, to preSENT."
+        },
+        {
+          "title": "Quy tắc chỉ giúp đoán",
+          "detail_vi": "Có nhiều ngoại lệ, nên học từ mới thì ghi luôn âm tiết nhấn."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi người nghe không hiểu một từ: nói lại chậm và kéo dài đúng âm tiết nhấn, đừng nói to hơn cả từ.",
+        "natural_vi": "Khi nói nhanh, chênh lệch giữa âm tiết nhấn và không nhấn vẫn giữ nguyên; âm tiết yếu là phần bị rút ngắn."
+      },
+      "examples": [
+        {
+          "id": "stress-answer",
+          "word_or_phrase": "answer",
+          "ipa_ga": "/ˈænsər/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/ˈɑːnsə(r)/",
+          "stress_or_linking_mark": "ˈan·swer",
+          "vn_pitfall": "Đọc chữ w câm; nhấn đều hai âm tiết.",
+          "context_note": "Dùng được cả danh từ và động từ, đều nhấn âm tiết đầu.",
+          "meaning_vi": "câu trả lời, trả lời",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stress-begin",
+          "word_or_phrase": "begin",
+          "ipa_ga": "/bɪˈɡɪn/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "be·ˈgin",
+          "vn_pitfall": "Đọc rõ và nhấn be-.",
+          "context_note": "be- là tiền tố, không nhấn: begin, become, believe.",
+          "meaning_vi": "bắt đầu",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stress-mistake",
+          "word_or_phrase": "mistake",
+          "ipa_ga": "/mɪˈsteɪk/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "mi·ˈstake",
+          "vn_pitfall": "Nhấn âm tiết đầu vì là danh từ.",
+          "context_note": "Ngoại lệ của danh từ hai âm tiết.",
+          "meaning_vi": "lỗi",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stress-police",
+          "word_or_phrase": "police",
+          "ipa_ga": "/pəˈliːs/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "po·ˈlice",
+          "vn_pitfall": "Nhấn âm tiết đầu và đọc đuôi thành /aɪs/.",
+          "context_note": "Ngoại lệ cần nhớ, cùng nhóm với hotel.",
+          "meaning_vi": "cảnh sát",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stress-hotel",
+          "word_or_phrase": "hotel",
+          "ipa_ga": "/hoʊˈtel/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "/həʊˈtel/",
+          "stress_or_linking_mark": "ho·ˈtel",
+          "vn_pitfall": "Nhấn âm tiết đầu, bỏ /l/ cuối.",
+          "context_note": "/t/ bật hơi vì đứng đầu âm tiết nhấn.",
+          "meaning_vi": "khách sạn",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "stress-repeat-answer",
+          "word_or_phrase": "Please repeat the answer.",
+          "ipa_ga": "/pliːz rɪˈpiːt ðiː ˈænsər/",
+          "ipa_ga_natural": "[ˈpliːz rɪˈpiːt̚ ði ˈænsər]",
+          "ipa_rp_note": "answer /ˈɑːnsə(r)/",
+          "stress_or_linking_mark": "ˈPlease re·ˈpeat °the‿ʲ↘ˈan·swer.",
+          "vn_pitfall": "Năm âm tiết mạnh đều nhau.",
+          "context_note": "Động từ nhấn sau, danh từ nhấn trước, trong cùng một câu.",
+          "meaning_vi": "Vui lòng nhắc lại câu trả lời.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "stress-present",
+          "contrast": "Danh từ nhấn đầu, động từ nhấn sau",
+          "a": {
+            "id": "stress-present-a",
+            "word_or_phrase": "present",
+            "ipa_ga": "/ˈpreznt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "ˈpre·sent",
+            "vn_pitfall": "Nhấn giống nhau cho cả hai từ loại.",
+            "context_note": "Hội chẩn: to preSENT a case.",
+            "meaning_vi": "món quà",
+            "ipa_source": "cmu",
+            "tts_text": "a present"
+          },
+          "b": {
+            "id": "stress-present-b",
+            "word_or_phrase": "present",
+            "ipa_ga": "/prɪˈzent/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "pre·ˈsent",
+            "vn_pitfall": "Nhấn giống nhau cho cả hai từ loại.",
+            "context_note": "Hội chẩn: to preSENT a case.",
+            "meaning_vi": "trình bày",
+            "ipa_source": "oxford",
+            "tts_text": "to present"
+          }
+        },
+        {
+          "id": "stress-increase",
+          "contrast": "Danh từ nhấn đầu, động từ nhấn sau",
+          "a": {
+            "id": "stress-increase-a",
+            "word_or_phrase": "increase",
+            "ipa_ga": "/ˈɪnkriːs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "ˈin·crease",
+            "vn_pitfall": "Nhấn giống nhau cho cả hai từ loại.",
+            "context_note": "an INcrease in size; it inCREASED in size.",
+            "meaning_vi": "sự tăng",
+            "ipa_source": "cmu",
+            "tts_text": "an increase"
+          },
+          "b": {
+            "id": "stress-increase-b",
+            "word_or_phrase": "increase",
+            "ipa_ga": "/ɪnˈkriːs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "in·ˈcrease",
+            "vn_pitfall": "Nhấn giống nhau cho cả hai từ loại.",
+            "context_note": "an INcrease in size; it inCREASED in size.",
+            "meaning_vi": "tăng lên",
+            "ipa_source": "cmu",
+            "tts_text": "to increase"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "stress-d1",
+          "kind": "listen",
+          "prompt_vi": "Trọng âm rơi vào đâu?",
+          "audio_text": "hotel",
+          "options": [
+            "HO-tel",
+            "ho-TEL"
+          ],
+          "answer_index": 1,
+          "explain_vi": "hotel là ngoại lệ, nhấn âm tiết hai."
+        },
+        {
+          "id": "stress-d2",
+          "kind": "read",
+          "prompt_vi": "Từ nào nhấn âm tiết đầu?",
+          "options": [
+            "doctor",
+            "repeat",
+            "police"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/ˈdɑːktər/. Hai từ kia nhấn âm tiết hai."
+        },
+        {
+          "id": "stress-d3",
+          "kind": "read",
+          "prompt_vi": "I'd like to present a case. Nhấn present thế nào?",
+          "options": [
+            "PRE-sent",
+            "pre-SENT"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Ở đây là động từ nên nhấn âm tiết hai."
+        },
+        {
+          "id": "stress-d4",
+          "kind": "read",
+          "prompt_vi": "Cách nào làm nổi âm tiết nhấn tốt nhất?",
+          "options": [
+            "Nói to cả từ",
+            "Kéo dài và nâng giọng ở âm tiết đó",
+            "Ngắt trước âm tiết đó"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Độ dài và cao độ quan trọng hơn độ to."
+        }
+      ],
+      "shadowing": [
+        "stress-answer",
+        "stress-begin",
+        "stress-repeat-answer"
+      ],
+      "self_check": [
+        "Âm tiết nhấn của tôi dài hơn rõ so với âm tiết kia.",
+        "Tôi đổi được trọng âm giữa a present và to present.",
+        "Khi ghi từ mới, tôi ghi luôn âm tiết nhấn."
+      ],
+      "sources": [
+        {
+          "title": "University of Kansas: Syllable stress in words",
+          "url": "https://opentext.ku.edu/amenglishpronunciation/chapter/syllable-stress-in-words"
+        },
+        {
+          "title": "Iowa State: Word Stress Overview",
+          "url": "https://iastate.pressbooks.pub/oralcommunication/chapter/overview/"
+        },
+        {
+          "title": "Mức dễ hiểu của người Việt nói tiếng Anh (HPU TESOL Working Papers 2023)",
+          "url": "https://www.hpu.edu/research-publications/tesol-working-papers/2023/1_trang_pham.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p-clusters",
+      "intro_vi": "Tiếng Anh xếp được tới ba phụ âm đầu và bốn phụ âm cuối. Bí quyết là nối các phụ âm liền hơi, không chèn nguyên âm.",
+      "sounds": [
+        "s",
+        "t",
+        "r",
+        "l"
+      ],
+      "rules": [
+        {
+          "title": "Đầu từ: bắt đầu từ /s/ kéo dài",
+          "detail_vi": "street: kéo dài /s/, rồi chuyển thẳng sang /tr/. Không có nguyên âm trước /s/ và không có nguyên âm giữa các phụ âm."
+        },
+        {
+          "title": "Giữa từ: chia sang hai âm tiết",
+          "detail_vi": "hospital, children, explain: phụ âm cuối âm tiết trước vẫn phải có. Bỏ /s/ trong hospital là lỗi hay gặp."
+        },
+        {
+          "title": "Cuối từ: ưu tiên phụ âm mang ngữ pháp",
+          "detail_vi": "texts, months, asked: nếu khó quá, có thể nuốt phụ âm giữa nhưng giữ âm cuối cùng /s/ hoặc /t/. Người bản ngữ cũng làm vậy."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi trình bày: nói đủ các phụ âm, chậm lại ở cụm khó thay vì chèn nguyên âm.",
+        "natural_vi": "Khi nói nhanh: phụ âm giữa của cụm ba thường mất, nhất là /t/ và /d/: first three."
+      },
+      "examples": [
+        {
+          "id": "clu-street",
+          "word_or_phrase": "street",
+          "ipa_ga": "/striːt/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "street",
+          "vn_pitfall": "Chèn nguyên âm sau /s/, hoặc bỏ /r/.",
+          "context_note": "Tập từ sau ra trước: reet, treet, street.",
+          "meaning_vi": "đường phố",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "clu-explain",
+          "word_or_phrase": "explain",
+          "ipa_ga": "/ɪkˈspleɪn/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ex·ˈplain",
+          "vn_pitfall": "Bỏ /k/ hoặc /s/, bỏ /l/.",
+          "context_note": "Bốn phụ âm liền nhau: /k/ đóng âm tiết trước, /spl/ mở âm tiết sau.",
+          "meaning_vi": "giải thích",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "clu-children",
+          "word_or_phrase": "children",
+          "ipa_ga": "/ˈtʃɪldrən/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˈchil·dren",
+          "vn_pitfall": "Bỏ /l/ hoặc bỏ /r/.",
+          "context_note": "Số nhiều của child /tʃaɪld/, nguyên âm đổi.",
+          "meaning_vi": "trẻ em",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "clu-texts",
+          "word_or_phrase": "texts",
+          "ipa_ga": "/teksts/",
+          "ipa_ga_natural": "[teks]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "texts",
+          "vn_pitfall": "Chỉ còn nguyên âm và một phụ âm cuối.",
+          "context_note": "Khi nói nhanh, /t/ giữa thường mất, còn một âm /s/ kéo dài.",
+          "meaning_vi": "các văn bản, tin nhắn",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "clu-months",
+          "word_or_phrase": "months",
+          "ipa_ga": "/mʌnθs/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "months",
+          "vn_pitfall": "Bỏ cả /θs/ nên không rõ một hay nhiều tháng.",
+          "context_note": "Khó đủ ba âm thì giữ /n/ và /s/. follow-up in three months.",
+          "meaning_vi": "các tháng",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "clu-first-three",
+          "word_or_phrase": "The first three tests look clear.",
+          "ipa_ga": "/ðə fɜːrst θriː tests lʊk klɪr/",
+          "ipa_ga_natural": "[ðə ˌfɜːrs ˈθriː ˈtests ˌlʊk ˈklɪr]",
+          "ipa_rp_note": "first /fɜːst/; clear /klɪə(r)/.",
+          "stress_or_linking_mark": "°The firs(t) ˈthree ˈtests look ↘ˈclear.",
+          "vn_pitfall": "Chèn nguyên âm sau tests; mất /l/ trong clear.",
+          "context_note": "Câu có cụm đầu, cụm cuối và cụm ở ranh giới từ.",
+          "meaning_vi": "Ba xét nghiệm đầu trông ổn.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "clu-sport-support",
+          "contrast": "Cụm /sp/ và có nguyên âm xen",
+          "a": {
+            "id": "clu-sport-support-a",
+            "word_or_phrase": "sport",
+            "ipa_ga": "/spɔːrt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/spɔːt/",
+            "stress_or_linking_mark": "sport",
+            "vn_pitfall": "Chèn nguyên âm vào sport nên thành support.",
+            "context_note": "Đếm nhịp: sport một, support hai.",
+            "meaning_vi": "thể thao",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "clu-sport-support-b",
+            "word_or_phrase": "support",
+            "ipa_ga": "/səˈpɔːrt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/səˈpɔːt/",
+            "stress_or_linking_mark": "su·ˈpport",
+            "vn_pitfall": "Chèn nguyên âm vào sport nên thành support.",
+            "context_note": "Đếm nhịp: sport một, support hai.",
+            "meaning_vi": "hỗ trợ",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "clu-blow-below",
+          "contrast": "Cụm /bl/ và có nguyên âm xen",
+          "a": {
+            "id": "clu-blow-below-a",
+            "word_or_phrase": "blow",
+            "ipa_ga": "/bloʊ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/bləʊ/",
+            "stress_or_linking_mark": "blow",
+            "vn_pitfall": "Chèn nguyên âm vào blow nên thành below.",
+            "context_note": "Đặt lưỡi sẵn ở vị trí /l/ khi môi còn khép.",
+            "meaning_vi": "thổi",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "clu-blow-below-b",
+            "word_or_phrase": "below",
+            "ipa_ga": "/bɪˈloʊ/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/bɪˈləʊ/",
+            "stress_or_linking_mark": "be·ˈlow",
+            "vn_pitfall": "Chèn nguyên âm vào blow nên thành below.",
+            "context_note": "Đặt lưỡi sẵn ở vị trí /l/ khi môi còn khép.",
+            "meaning_vi": "bên dưới",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "clu-pass-past",
+          "contrast": "/s/ và /st/ cuối từ",
+          "a": {
+            "id": "clu-pass-past-a",
+            "word_or_phrase": "pass",
+            "ipa_ga": "/pæs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/pɑːs/",
+            "stress_or_linking_mark": "pass",
+            "vn_pitfall": "Bỏ /t/ nên hai từ trùng nhau.",
+            "context_note": "past và passed đọc giống hệt nhau.",
+            "meaning_vi": "đi qua",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "clu-pass-past-b",
+            "word_or_phrase": "past",
+            "ipa_ga": "/pæst/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/pɑːst/",
+            "stress_or_linking_mark": "past",
+            "vn_pitfall": "Bỏ /t/ nên hai từ trùng nhau.",
+            "context_note": "past và passed đọc giống hệt nhau.",
+            "meaning_vi": "quá khứ",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "clu-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "sport",
+          "options": [
+            "sport",
+            "support"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Một âm tiết: không có nguyên âm giữa /s/ và /p/."
+        },
+        {
+          "id": "clu-d2",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy từ nào?",
+          "audio_text": "past",
+          "options": [
+            "pass",
+            "pack",
+            "past"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Kết thúc bằng /st/."
+        },
+        {
+          "id": "clu-d3",
+          "kind": "read",
+          "prompt_vi": "street có mấy âm tiết?",
+          "options": [
+            "Một",
+            "Hai",
+            "Ba"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/striːt/: chỉ một nguyên âm nên một âm tiết."
+        },
+        {
+          "id": "clu-d4",
+          "kind": "read",
+          "prompt_vi": "Nếu không nói đủ /ksts/ trong texts, nên giữ âm nào?",
+          "options": [
+            "/k/ và bỏ phần sau",
+            "/s/ cuối cùng",
+            "Không cần giữ gì"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/s/ cho biết số nhiều."
+        }
+      ],
+      "shadowing": [
+        "clu-street",
+        "clu-explain",
+        "clu-first-three"
+      ],
+      "self_check": [
+        "Tôi gõ một nhịp cho street, sport, blow.",
+        "Tôi giữ /s/ giữa từ trong hospital.",
+        "Tôi nghe thấy /s/ cuối trong texts, months, tests."
+      ],
+      "sources": [
+        {
+          "title": "Lỗi cụm phụ âm của người Việt học tiếng Anh (Tạp chí Khoa học ĐH Cần Thơ)",
+          "url": "https://ctujs.ctu.edu.vn/index.php/ctujs/article/view/448"
+        },
+        {
+          "title": "Lỗi phát âm thường gặp của người Việt (Tạp chí Nghiên cứu Nước ngoài, ĐHQGHN)",
+          "url": "https://js.vnu.edu.vn/FS/article/view/2072/1973"
+        },
+        {
+          "title": "British Council TeachingEnglish: Connected speech, part 2",
+          "url": "https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/connected-speech-part-2"
+        }
+      ]
+    },
+    {
       "id": "p-suffix-stress",
       "intro_vi": "Với từ dài, hậu tố thường quyết định chỗ nhấn. Biết vài đuôi là đoán đúng được hàng trăm từ học thuật.",
       "sounds": [
@@ -2787,6 +5413,455 @@
         {
           "title": "Iowa State: Word Stress Overview",
           "url": "https://iastate.pressbooks.pub/oralcommunication/chapter/overview/"
+        }
+      ]
+    },
+    {
+      "id": "p-flap-t",
+      "intro_vi": "Người Mỹ hiếm khi nói /t/ rõ trong water hay better. Bài này chủ yếu để nghe ra; nói /t/ rõ vẫn đúng.",
+      "sounds": [
+        "t",
+        "d"
+      ],
+      "rules": [
+        {
+          "title": "Khi nào có âm vỗ [ɾ]",
+          "detail_vi": "/t/ hoặc /d/ đứng giữa hai nguyên âm và âm tiết sau không nhấn: city, better, body. Đứng sau /r/ cũng được: thirty."
+        },
+        {
+          "title": "Cách tạo",
+          "detail_vi": "Đầu lưỡi gõ một lần rất nhanh vào lợi, dây thanh vẫn rung, không bật hơi, không dừng hơi."
+        },
+        {
+          "title": "Qua ranh giới từ",
+          "detail_vi": "get it, a lot of, right away: /t/ cuối từ vỗ khi từ sau bắt đầu bằng nguyên âm, kể cả nguyên âm được nhấn."
+        },
+        {
+          "title": "Khi nào không vỗ",
+          "detail_vi": "Đầu âm tiết nhấn trong cùng từ: attack, hotel. Trước /n/ trong button, mountain: thường là âm chặn ở họng."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi đọc số hoặc tên: nói /t/ rõ để thirty không lẫn thirteen, latter không lẫn ladder.",
+        "natural_vi": "Trong giọng Mỹ thường ngày, âm vỗ có mặt ở cả tình huống trang trọng. Giọng Anh RP thường giữ /t/ rõ."
+      },
+      "examples": [
+        {
+          "id": "flap-city",
+          "word_or_phrase": "city",
+          "ipa_ga": "/ˈsɪti/",
+          "ipa_ga_natural": "[ˈsɪɾi]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˈci·ty",
+          "vn_pitfall": "Không nhận ra từ khi nghe [ɾ].",
+          "context_note": "Ho Chi Minh City. RP giữ /t/ rõ.",
+          "meaning_vi": "thành phố",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "flap-better",
+          "word_or_phrase": "better",
+          "ipa_ga": "/ˈbetər/",
+          "ipa_ga_natural": "[ˈbeɾər]",
+          "ipa_rp_note": "/ˈbetə(r)/",
+          "stress_or_linking_mark": "ˈbe·tter",
+          "vn_pitfall": "Chặn hơi trước /t/ rồi bật mạnh.",
+          "context_note": "Hỏi thăm: Are you feeling better?",
+          "meaning_vi": "tốt hơn, đỡ hơn",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "flap-thirty",
+          "word_or_phrase": "thirty",
+          "ipa_ga": "/ˈθɜːrti/",
+          "ipa_ga_natural": "[ˈθɜːrɾi]",
+          "ipa_rp_note": "/ˈθɜːti/",
+          "stress_or_linking_mark": "ˈthir·ty",
+          "vn_pitfall": "Lẫn với thirteen vì nhấn sai chỗ.",
+          "context_note": "thirty nhấn đầu và có âm vỗ; thirteen thường nhấn sau và /t/ bật hơi.",
+          "meaning_vi": "ba mươi",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "flap-attack",
+          "word_or_phrase": "attack",
+          "ipa_ga": "/əˈtæk/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "a·ˈttack",
+          "vn_pitfall": "Áp âm vỗ vào mọi chữ tt.",
+          "context_note": "/t/ đứng đầu âm tiết nhấn nên bật hơi, không vỗ.",
+          "meaning_vi": "cơn (bệnh), tấn công",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "flap-get-it",
+          "word_or_phrase": "I'll get it later.",
+          "ipa_ga": "/aɪl ɡet ɪt ˈleɪtər/",
+          "ipa_ga_natural": "[aɪl ˈɡeɾ ɪt̚ ˈleɪɾər]",
+          "ipa_rp_note": "later /ˈleɪtə(r)/",
+          "stress_or_linking_mark": "I'll ˈget‿it ↘ˈla·ter.",
+          "vn_pitfall": "Bỏ hẳn /t/ thay vì vỗ.",
+          "context_note": "Hai âm vỗ: một giữa hai từ, một trong later.",
+          "meaning_vi": "Lát nữa tôi lấy.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "flap-beautiful-city",
+          "word_or_phrase": "What a beautiful city!",
+          "ipa_ga": "/wʌt ə ˈbjuːtɪfl ˈsɪti/",
+          "ipa_ga_natural": "[ˈwʌɾ ə ˈbjuːɾɪfl ˈsɪɾi]",
+          "ipa_rp_note": "what /wɒt/",
+          "stress_or_linking_mark": "ˈWhat‿°a ˈbeau·ti·ful ↘ˈci·ty!",
+          "vn_pitfall": "Nhấn -ful trong beautiful.",
+          "context_note": "Lời khen. Câu có ba âm vỗ khi nói tự nhiên.",
+          "meaning_vi": "Thành phố đẹp quá!",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "flap-writer-rider",
+          "contrast": "Đọc rõ thì khác, nói tự nhiên thì gần như giống",
+          "a": {
+            "id": "flap-writer-rider-a",
+            "word_or_phrase": "writer",
+            "ipa_ga": "/ˈraɪtər/",
+            "ipa_ga_natural": "[ˈraɪɾər]",
+            "ipa_rp_note": "/ˈraɪtə(r)/",
+            "stress_or_linking_mark": "ˈwri·ter",
+            "vn_pitfall": "Cố nghe ra /t/ trong lời nói tự nhiên của người Mỹ.",
+            "context_note": "Người bản ngữ cũng dựa vào ngữ cảnh để phân biệt.",
+            "meaning_vi": "người viết",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "flap-writer-rider-b",
+            "word_or_phrase": "rider",
+            "ipa_ga": "/ˈraɪdər/",
+            "ipa_ga_natural": "[ˈraɪɾər]",
+            "ipa_rp_note": "/ˈraɪdə(r)/",
+            "stress_or_linking_mark": "ˈri·der",
+            "vn_pitfall": "Cố nghe ra /t/ trong lời nói tự nhiên của người Mỹ.",
+            "context_note": "Người bản ngữ cũng dựa vào ngữ cảnh để phân biệt.",
+            "meaning_vi": "người cưỡi, người lái",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "flap-latter-ladder",
+          "contrast": "Đọc rõ thì khác, nói tự nhiên thì gần như giống",
+          "a": {
+            "id": "flap-latter-ladder-a",
+            "word_or_phrase": "latter",
+            "ipa_ga": "/ˈlætər/",
+            "ipa_ga_natural": "[ˈlæɾər]",
+            "ipa_rp_note": "/ˈlætə(r)/",
+            "stress_or_linking_mark": "ˈla·tter",
+            "vn_pitfall": "Cố nghe ra /t/ trong lời nói tự nhiên của người Mỹ.",
+            "context_note": "Khi cần chắc chắn, hãy nói /t/ rõ.",
+            "meaning_vi": "cái sau",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "flap-latter-ladder-b",
+            "word_or_phrase": "ladder",
+            "ipa_ga": "/ˈlædər/",
+            "ipa_ga_natural": "[ˈlæɾər]",
+            "ipa_rp_note": "/ˈlædə(r)/",
+            "stress_or_linking_mark": "ˈla·dder",
+            "vn_pitfall": "Cố nghe ra /t/ trong lời nói tự nhiên của người Mỹ.",
+            "context_note": "Khi cần chắc chắn, hãy nói /t/ rõ.",
+            "meaning_vi": "cái thang",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "flap-d1",
+          "kind": "read",
+          "prompt_vi": "Từ nào có âm vỗ trong giọng Mỹ?",
+          "options": [
+            "hotel",
+            "attack",
+            "meeting"
+          ],
+          "answer_index": 2,
+          "explain_vi": "/t/ giữa hai nguyên âm, âm tiết sau không nhấn."
+        },
+        {
+          "id": "flap-d2",
+          "kind": "read",
+          "prompt_vi": "[ˈsɪɾi] là từ nào?",
+          "options": [
+            "city",
+            "silly",
+            "see"
+          ],
+          "answer_index": 0,
+          "explain_vi": "[ɾ] ở đây là /t/ vỗ: city."
+        },
+        {
+          "id": "flap-d3",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy số nào?",
+          "audio_text": "thirty",
+          "options": [
+            "13",
+            "30"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Nhấn âm tiết đầu: thirty."
+        },
+        {
+          "id": "flap-d4",
+          "kind": "read",
+          "prompt_vi": "Bạn không vỗ /t/ mà nói rõ. Điều đó thế nào?",
+          "options": [
+            "Vẫn đúng và dễ hiểu",
+            "Là lỗi sai",
+            "Người Mỹ không hiểu"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Âm vỗ là lựa chọn khi nói; nghe ra nó mới là bắt buộc."
+        }
+      ],
+      "shadowing": [
+        "flap-better",
+        "flap-get-it",
+        "flap-beautiful-city"
+      ],
+      "self_check": [
+        "Tôi nhận ra water, city, better khi nghe ở tốc độ 1×.",
+        "Nếu tôi vỗ, hơi của tôi không bị dừng.",
+        "Tôi phân biệt được thirty và thirteen nhờ trọng âm."
+      ],
+      "sources": [
+        {
+          "title": "American English Phonetics: Flapping, voicing and elision of /t d/",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/9-4-ambisyllabic-t-d-flapping-voicing-elision/"
+        },
+        {
+          "title": "Essentials of Linguistics: Classifying Consonants",
+          "url": "https://open.maricopa.edu/essentialsoflinguistics/chapter/2-7-classifying-consonants/"
+        },
+        {
+          "title": "Oxford Learner's Dictionaries: ký hiệu phiên âm Anh-Mỹ",
+          "url": "https://www.oxfordlearnersdictionaries.com/about/pronunciation_american_english"
+        }
+      ]
+    },
+    {
+      "id": "p-compound-stress",
+      "intro_vi": "Hai từ đứng cạnh nhau có thể là một tên gọi hoặc một mô tả. Trọng âm cho người nghe biết là loại nào.",
+      "sounds": [],
+      "rules": [
+        {
+          "title": "Danh từ ghép: nhấn từ đầu",
+          "detail_vi": "blood test, credit card, notebook: từ đầu nhận trọng âm chính, từ sau hạ xuống. Viết liền, viết rời hay có gạch nối đều vậy."
+        },
+        {
+          "title": "Tính từ + danh từ: nhấn từ sau",
+          "detail_vi": "a new phone, a big room: đây là mô tả, trọng âm chính rơi vào danh từ như cụm bình thường."
+        },
+        {
+          "title": "Có ngoại lệ",
+          "detail_vi": "Tên một số món ăn và nhiều địa danh nhấn từ sau: apple pie, Times Square. Nhưng tên có Street lại nhấn từ đầu: Wall Street."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi dùng thuật ngữ ghép lần đầu: nhấn rõ từ đầu và không nghỉ giữa hai từ.",
+        "natural_vi": "Khi nói nhanh: từ sau của danh từ ghép gần như phẳng giọng, nhưng nguyên âm vẫn đầy đủ."
+      },
+      "examples": [
+        {
+          "id": "comp-blood-test",
+          "word_or_phrase": "blood test",
+          "ipa_ga": "/blʌd test/",
+          "ipa_ga_natural": "[ˈblʌd̚ ˌtest]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˈblood ˌtest",
+          "vn_pitfall": "Nhấn test như trong cụm tính từ + danh từ.",
+          "context_note": "Danh từ ghép chỉ một loại xét nghiệm.",
+          "meaning_vi": "xét nghiệm máu",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "comp-heart-attack",
+          "word_or_phrase": "heart attack",
+          "ipa_ga": "/hɑːrt əˈtæk/",
+          "ipa_ga_natural": "[ˈhɑːrɾ əˌtæk]",
+          "ipa_rp_note": "heart /hɑːt/",
+          "stress_or_linking_mark": "ˈheart‿a·ˌttack",
+          "vn_pitfall": "Nhấn chính vào attack.",
+          "context_note": "attack đứng riêng vẫn nhấn -ttack; trong từ ghép thì hạ thành nhấn phụ.",
+          "meaning_vi": "cơn đau tim",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "comp-new-phone",
+          "word_or_phrase": "a new phone",
+          "ipa_ga": "/ə nuː foʊn/",
+          "ipa_ga_natural": "[ə ˌnuː ˈfoʊn]",
+          "ipa_rp_note": "/ə njuː fəʊn/",
+          "stress_or_linking_mark": "°a ˌnew ˈphone",
+          "vn_pitfall": "Nhấn new dù không đối chiếu với gì.",
+          "context_note": "Mô tả bình thường. Chỉ nhấn new khi muốn đối lập với old.",
+          "meaning_vi": "một chiếc điện thoại mới",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "comp-apple-pie",
+          "word_or_phrase": "apple pie",
+          "ipa_ga": "/ˈæpl paɪ/",
+          "ipa_ga_natural": "[ˌæpl ˈpaɪ]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "ˌa·pple ˈpie",
+          "vn_pitfall": "Áp quy tắc danh từ ghép cho tên món ăn.",
+          "context_note": "Nhiều tên món ăn nhấn từ sau.",
+          "meaning_vi": "bánh táo",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "comp-credit-card",
+          "word_or_phrase": "My credit card is in the car.",
+          "ipa_ga": "/maɪ ˈkredɪt kɑːrd ɪz ɪn ðə kɑːr/",
+          "ipa_ga_natural": "[maɪ ˈkredɪt̚ ˌkɑːrd ɪz ɪn ðə ˈkɑːr]",
+          "ipa_rp_note": "card /kɑːd/; car /kɑː(r)/.",
+          "stress_or_linking_mark": "My ˈcre·dit ˌcard‿is‿in °the ↘ˈcar.",
+          "vn_pitfall": "Bỏ /d/ của card nên card và car trùng nhau.",
+          "context_note": "credit card là một khối; trọng âm câu rơi vào car.",
+          "meaning_vi": "Thẻ tín dụng của tôi ở trong xe.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "comp-blackbird",
+          "contrast": "Tên gọi và mô tả",
+          "a": {
+            "id": "comp-blackbird-a",
+            "word_or_phrase": "blackbird",
+            "ipa_ga": "/ˈblækbɜːrd/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/ˈblækbɜːd/",
+            "stress_or_linking_mark": "ˈblack·bird",
+            "vn_pitfall": "Nhấn giống nhau nên người nghe không biết là loài nào.",
+            "context_note": "Loài blackbird cũng có con màu nâu.",
+            "meaning_vi": "chim hoét (tên loài)",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "comp-blackbird-b",
+            "word_or_phrase": "black bird",
+            "ipa_ga": "/blæk bɜːrd/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/blæk bɜːd/",
+            "stress_or_linking_mark": "ˌblack ˈbird",
+            "vn_pitfall": "Nhấn giống nhau nên người nghe không biết là loài nào.",
+            "context_note": "Loài blackbird cũng có con màu nâu.",
+            "meaning_vi": "con chim màu đen",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "comp-greenhouse",
+          "contrast": "Tên gọi và mô tả",
+          "a": {
+            "id": "comp-greenhouse-a",
+            "word_or_phrase": "greenhouse",
+            "ipa_ga": "/ˈɡriːnhaʊs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "ˈgreen·house",
+            "vn_pitfall": "Nhấn từ sau ở cả hai.",
+            "context_note": "greenhouse effect là hiệu ứng nhà kính.",
+            "meaning_vi": "nhà kính trồng cây",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "comp-greenhouse-b",
+            "word_or_phrase": "green house",
+            "ipa_ga": "/ɡriːn haʊs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "ˌgreen ˈhouse",
+            "vn_pitfall": "Nhấn từ sau ở cả hai.",
+            "context_note": "greenhouse effect là hiệu ứng nhà kính.",
+            "meaning_vi": "ngôi nhà màu xanh",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "comp-d1",
+          "kind": "listen",
+          "prompt_vi": "Bạn nghe thấy gì?",
+          "audio_text": "greenhouse",
+          "options": [
+            "nhà kính trồng cây",
+            "ngôi nhà màu xanh"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Nhấn green: danh từ ghép."
+        },
+        {
+          "id": "comp-d2",
+          "kind": "read",
+          "prompt_vi": "waiting room (phòng chờ) nhấn vào đâu?",
+          "options": [
+            "room",
+            "waiting",
+            "Cả hai như nhau"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Danh từ ghép: nhấn từ đầu."
+        },
+        {
+          "id": "comp-d3",
+          "kind": "read",
+          "prompt_vi": "Cụm nào thường nhấn từ sau?",
+          "options": [
+            "blood test",
+            "notebook",
+            "apple pie"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Tên món ăn thường nhấn từ sau."
+        },
+        {
+          "id": "comp-d4",
+          "kind": "read",
+          "prompt_vi": "Bạn nói: I want the NEW phone, not the old one. Vì sao nhấn new?",
+          "options": [
+            "Vì đang đối chiếu",
+            "Vì là danh từ ghép",
+            "Vì new là tính từ ngắn"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Đối chiếu new với old nên dời trọng âm."
+        }
+      ],
+      "shadowing": [
+        "comp-blood-test",
+        "comp-heart-attack",
+        "comp-credit-card"
+      ],
+      "self_check": [
+        "Tôi nói blood test, credit card với một đỉnh giọng ở từ đầu.",
+        "Tôi phân biệt được greenhouse và green house khi nói.",
+        "Tôi không nghỉ giữa hai phần của danh từ ghép."
+      ],
+      "sources": [
+        {
+          "title": "American English Phonetics: The stress in noun compounds",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/3-5-the-stress-in-noun-compounds/"
+        },
+        {
+          "title": "University of Kansas: Syllable stress in words",
+          "url": "https://opentext.ku.edu/amenglishpronunciation/chapter/syllable-stress-in-words"
         }
       ]
     },
@@ -3375,6 +6450,166 @@
       ]
     },
     {
+      "id": "p-rhythm",
+      "intro_vi": "Trong tiếng Việt, tiếng nào cũng dài gần như nhau. Trong tiếng Anh, từ nội dung dài và rõ, từ chức năng ngắn và nhẹ. Sự chênh lệch đó tạo ra nhịp.",
+      "sounds": [
+        "ə"
+      ],
+      "rules": [
+        {
+          "title": "Nhịp rơi vào từ nội dung",
+          "detail_vi": "Danh từ, động từ chính, tính từ, trạng từ và từ phủ định giữ nhịp. Từ chức năng chen vào khoảng giữa các nhịp."
+        },
+        {
+          "title": "Thêm từ nhẹ, số nhịp không đổi",
+          "detail_vi": "Dogs chase cats và The dogs have been chasing the cats đều có ba nhịp mạnh. Câu sau dài hơn một chút, nhưng không dài gấp đôi."
+        },
+        {
+          "title": "Đều nhịp là cảm giác, không phải máy đếm",
+          "detail_vi": "Khi đo bằng máy, khoảng cách giữa các nhịp không đều tuyệt đối. Hãy tập độ chênh giữa mạnh và nhẹ, đừng nói theo máy gõ nhịp cứng nhắc."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi trình bày: nhịp chậm hơn, thêm chỗ nghỉ, nhưng từ chức năng vẫn nhẹ.",
+        "natural_vi": "Khi trò chuyện: nhiều từ nhẹ dồn vào giữa hai nhịp, nên cần dạng yếu và nối âm."
+      },
+      "examples": [
+        {
+          "id": "rhy-dogs",
+          "word_or_phrase": "Dogs chase cats.",
+          "ipa_ga": "/dɔːɡz tʃeɪs kæts/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "dogs /dɒɡz/",
+          "stress_or_linking_mark": "ˈDogs ˈchase ↘ˈcats.",
+          "vn_pitfall": "Bỏ /z/, /s/, /ts/ cuối từ.",
+          "context_note": "Ba từ, ba nhịp. Dùng làm mốc cho câu sau.",
+          "meaning_vi": "Chó đuổi mèo.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "rhy-dogs-long",
+          "word_or_phrase": "The dogs have been chasing the cats.",
+          "ipa_ga": "/ðə dɔːɡz hæv bɪn ˈtʃeɪsɪŋ ðə kæts/",
+          "ipa_ga_natural": "[ðə ˈdɔːɡz əv bɪn ˈtʃeɪsɪŋ ðə ˈkæts]",
+          "ipa_rp_note": "dogs /dɒɡz/; been mạnh /biːn/.",
+          "stress_or_linking_mark": "°The ˈdogs‿°(h)ave °been ˈcha·sing °the ↘ˈcats.",
+          "vn_pitfall": "Đọc have been mạnh như chasing.",
+          "context_note": "Vẫn ba nhịp: dogs, chas-, cats.",
+          "meaning_vi": "Mấy con chó đuổi mèo từ nãy giờ.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "rhy-meet",
+          "word_or_phrase": "I'll meet you at the station at ten.",
+          "ipa_ga": "/aɪl miːt juː æt ðə ˈsteɪʃn æt ten/",
+          "ipa_ga_natural": "[aɪl ˈmiːtʃə ət̚ ðə ˈsteɪʃn ət̚ ˈten]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "I'll ˈmeet °you‿ʷ°at °the ˈsta·tion‿°at ↘ˈten.",
+          "vn_pitfall": "Nhấn you và hai lần at.",
+          "context_note": "Hẹn gặp. Ba nhịp: meet, sta-, ten.",
+          "meaning_vi": "Tôi sẽ gặp bạn ở ga lúc mười giờ.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "rhy-could-have",
+          "word_or_phrase": "She could have told us about the delay.",
+          "ipa_ga": "/ʃiː kʊd hæv toʊld ʌs əˈbaʊt ðə dɪˈleɪ/",
+          "ipa_ga_natural": "[ʃi kəɾ əv ˈtoʊld əs əˈbaʊt̚ ðə dɪˈleɪ]",
+          "ipa_rp_note": "told /təʊld/",
+          "stress_or_linking_mark": "She °could‿°(h)ave ˈtold‿°us‿a·ˈbout °the de·↘ˈlay.",
+          "vn_pitfall": "Nhấn could và have, bỏ /d/ trong told.",
+          "context_note": "Phàn nàn nhẹ. Cụm could have us dồn vào giữa hai nhịp.",
+          "meaning_vi": "Đáng ra cô ấy có thể báo cho chúng tôi về việc trễ.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "rhy-decision",
+          "word_or_phrase": "It was one of the hardest decisions of my career.",
+          "ipa_ga": "/ɪt wʌz wʌn əv ðə ˈhɑːrdɪst dɪˈsɪʒnz əv maɪ kəˈrɪr/",
+          "ipa_ga_natural": "[ɪt̚ wəz ˈwʌn ə ðə ˈhɑːrdɪst dɪˈsɪʒnz | əv maɪ kəˈrɪr]",
+          "ipa_rp_note": "hardest /ˈhɑːdɪst/; career /kəˈrɪə(r)/.",
+          "stress_or_linking_mark": "It °was ˈone‿°of °the ˈhar·dest de·ˈci·sions | °of my ca·↘ˈreer.",
+          "vn_pitfall": "Đọc of thành /ɔf/ mạnh; nhấn âm tiết đầu của career.",
+          "context_note": "Kể về nghề nghiệp trong phỏng vấn.",
+          "meaning_vi": "Đó là một trong những quyết định khó nhất trong sự nghiệp của tôi.",
+          "ipa_source": "oxford"
+        }
+      ],
+      "minimal_pairs": [],
+      "drills": [
+        {
+          "id": "rhy-d1",
+          "kind": "listen",
+          "prompt_vi": "Nghe câu. Câu có mấy nhịp mạnh?",
+          "audio_text": "I'll meet you at the station at ten.",
+          "options": [
+            "Ba",
+            "Năm",
+            "Tám"
+          ],
+          "answer_index": 0,
+          "explain_vi": "meet, station, ten."
+        },
+        {
+          "id": "rhy-d2",
+          "kind": "read",
+          "prompt_vi": "Trong The report was on the desk, từ nào giữ nhịp?",
+          "options": [
+            "the, was, on",
+            "report, was",
+            "report, desk"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Hai danh từ là từ nội dung."
+        },
+        {
+          "id": "rhy-d3",
+          "kind": "read",
+          "prompt_vi": "Đổi She works thành She has been working thì điều gì đổi?",
+          "options": [
+            "Thêm hai nhịp mạnh",
+            "Thêm âm tiết nhẹ, nhịp chính vẫn ở work",
+            "Trọng âm chuyển sang been"
+          ],
+          "answer_index": 1,
+          "explain_vi": "has và been là trợ động từ, đọc nhẹ."
+        },
+        {
+          "id": "rhy-d4",
+          "kind": "read",
+          "prompt_vi": "Từ nào thường được nhấn dù ngắn?",
+          "options": [
+            "not",
+            "of",
+            "at"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Từ phủ định mang nghĩa quan trọng nên được nhấn."
+        }
+      ],
+      "shadowing": [
+        "rhy-dogs",
+        "rhy-dogs-long",
+        "rhy-meet",
+        "rhy-could-have"
+      ],
+      "self_check": [
+        "Tôi gõ ba nhịp cho cả hai câu về dogs và cats.",
+        "Từ chức năng của tôi ngắn hơn hẳn từ nội dung.",
+        "Tôi vẫn giữ âm cuối ở các từ mang nhịp."
+      ],
+      "sources": [
+        {
+          "title": "Iowa State, Teaching Pronunciation: Rhythm",
+          "url": "https://iastate.pressbooks.pub/teachingpronunciation/chapter/7-rhythm/"
+        },
+        {
+          "title": "University of Kansas: Thought groups and sentence stress",
+          "url": "https://opentext.ku.edu/amenglishpronunciation/chapter/thought-groups-and-sentence-stress/"
+        }
+      ]
+    },
+    {
       "id": "p-elision-assimilation",
       "intro_vi": "Khi nói nhanh, âm ở ranh giới từ bị rút bớt hoặc giống với âm bên cạnh. Mục tiêu chính là nghe hiểu; nói theo là tùy chọn.",
       "sounds": [],
@@ -3547,6 +6782,508 @@
         {
           "title": "American English Phonetics: Palatalization of alveolars",
           "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/13-6-4-palatization-of-alveolars/"
+        }
+      ]
+    },
+    {
+      "id": "p-focus-stress",
+      "intro_vi": "Cùng một câu, dời trọng âm là đổi thông điệp. Đây là công cụ để đính chính và đối chiếu mà không cần thêm từ.",
+      "sounds": [],
+      "rules": [
+        {
+          "title": "Mặc định: từ nội dung cuối cụm",
+          "detail_vi": "Khi cả câu đều mới, trọng âm chính rơi vào từ nội dung cuối cùng của cụm."
+        },
+        {
+          "title": "Thông tin mới thắng thông tin cũ",
+          "detail_vi": "Điều đã nhắc rồi thì hạ xuống, điều vừa thêm vào thì nhấn: I bought a car. A NEW car."
+        },
+        {
+          "title": "Đối chiếu và đính chính",
+          "detail_vi": "Nhấn đúng từ bị nhầm, kể cả từ chức năng: It's UNDER the desk, not ON it. Mọi từ phía sau hạ giọng."
+        },
+        {
+          "title": "Nhấn bằng cao độ và độ dài",
+          "detail_vi": "Nâng cao và kéo dài nguyên âm của âm tiết nhấn, rồi hạ hẳn. Nói to cả từ không đủ rõ."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Khi đính chính thông tin quan trọng: nhấn từ đúng, nghỉ, rồi nêu từ sai với not.",
+        "natural_vi": "Khi trò chuyện: thường chỉ nói lại phần đúng với giọng cao hơn, không cần nhắc phần sai."
+      },
+      "examples": [
+        {
+          "id": "foc-tea",
+          "word_or_phrase": "I ordered tea, not coffee.",
+          "ipa_ga": "/aɪ ˈɔːrdərd tiː nɑːt ˈkɔːfi/",
+          "ipa_ga_natural": "[aɪʲ ˈɔːrdərd ˈtiː | ˌnɑːt̚ ˈkɔːfi]",
+          "ipa_rp_note": "ordered /ˈɔːdəd/; not /nɒt/; coffee /ˈkɒfi/.",
+          "stress_or_linking_mark": "I‿ʲˈor·dered ↘ˈtea, | not ↘ˈco·ffee.",
+          "vn_pitfall": "Nhấn ordered và not ngang với tea, coffee.",
+          "context_note": "Đính chính ở quán. Hai từ đối chiếu cùng nhận trọng âm.",
+          "meaning_vi": "Tôi gọi trà, không phải cà phê.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "foc-she",
+          "word_or_phrase": "She wrote the report, not me.",
+          "ipa_ga": "/ʃiː roʊt ðə rɪˈpɔːrt nɑːt miː/",
+          "ipa_ga_natural": "[ˈʃiː ˌroʊt̚ ðə rɪˌpɔːrt | ˌnɑːt̚ ˈmiː]",
+          "ipa_rp_note": "wrote /rəʊt/; report /rɪˈpɔːt/; not /nɒt/.",
+          "stress_or_linking_mark": "↘ˈShe wrote °the re·ˌport, | not ↘ˈme.",
+          "vn_pitfall": "Vẫn nhấn report theo thói quen cuối cụm.",
+          "context_note": "Đại từ được nhấn vì là phần đối chiếu.",
+          "meaning_vi": "Cô ấy viết báo cáo, không phải tôi.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "foc-left-kidney",
+          "word_or_phrase": "It's the left kidney, not the right.",
+          "ipa_ga": "/ɪts ðə left ˈkɪdni nɑːt ðə raɪt/",
+          "ipa_ga_natural": "[ɪts ðə ˈleft ˌkɪdni | ˌnɑːt̚ ðə ˈraɪt]",
+          "ipa_rp_note": "not /nɒt/",
+          "stress_or_linking_mark": "It's °the ↘ˈleft ˌkid·ney, | not °the ↘ˈright.",
+          "vn_pitfall": "Nhấn kidney nên mất điểm cần đính chính; bỏ /ft/ của left.",
+          "context_note": "Đính chính bên trái, phải. Giữ rõ /t/ của left và right.",
+          "meaning_vi": "Là thận trái, không phải thận phải.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "foc-new-info",
+          "word_or_phrase": "We need a plan, a realistic plan.",
+          "ipa_ga": "/wiː niːd ə plæn ə ˌriːəˈlɪstɪk plæn/",
+          "ipa_ga_natural": "[wi ˈniːd ə ˈplæn | ə ˌriːəˈlɪstɪk ˌplæn]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "We ˈneed‿°a ↘ˈplan, | °a ˌre·a·↘ˈlis·tic plan.",
+          "vn_pitfall": "Nhấn plan cả hai lần.",
+          "context_note": "plan lần hai là thông tin cũ nên hạ xuống.",
+          "meaning_vi": "Chúng ta cần một kế hoạch, một kế hoạch khả thi.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "foc-did",
+          "word_or_phrase": "I did send the email.",
+          "ipa_ga": "/aɪ dɪd send ðiː ˈiːmeɪl/",
+          "ipa_ga_natural": "[aɪ ˈdɪd ˌsend ði ˌiːmeɪl]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "I ↘ˈdid send the‿ʲˌe·mail.",
+          "vn_pitfall": "Đọc did nhẹ nên mất ý khẳng định lại.",
+          "context_note": "Phản bác khi ai đó nghĩ bạn chưa gửi.",
+          "meaning_vi": "Tôi có gửi email rồi mà.",
+          "ipa_source": "oxford"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "foc-red-car",
+          "contrast": "Cùng câu, khác điều được đính chính",
+          "a": {
+            "id": "foc-red-car-a",
+            "word_or_phrase": "I want the red car.",
+            "ipa_ga": "/aɪ wɑːnt ðə red kɑːr/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "want /wɒnt/; car /kɑː(r)/.",
+            "stress_or_linking_mark": "I want °the ↘ˈred car.",
+            "vn_pitfall": "Nhấn cả red và car nên không rõ đang đối chiếu gì.",
+            "context_note": "Giọng máy đọc hai câu giống nhau; hãy tự nói và ghi âm để so.",
+            "meaning_vi": "chiếc màu đỏ, không phải màu khác",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "foc-red-car-b",
+            "word_or_phrase": "I want the red car.",
+            "ipa_ga": "/aɪ wɑːnt ðə red kɑːr/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "want /wɒnt/; car /kɑː(r)/.",
+            "stress_or_linking_mark": "I want °the red ↘ˈcar.",
+            "vn_pitfall": "Nhấn cả red và car nên không rõ đang đối chiếu gì.",
+            "context_note": "Giọng máy đọc hai câu giống nhau; hãy tự nói và ghi âm để so.",
+            "meaning_vi": "chiếc ô tô, không phải thứ khác màu đỏ",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "foc-d1",
+          "kind": "read",
+          "prompt_vi": "Có người hỏi: Is the meeting on Monday? Bạn đính chính: It's on Tuesday. Nhấn từ nào?",
+          "options": [
+            "It's",
+            "on",
+            "Tuesday"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Tuesday thay cho Monday."
+        },
+        {
+          "id": "foc-d2",
+          "kind": "read",
+          "prompt_vi": "I didn't say HE took it. Người nói ngụ ý gì?",
+          "options": [
+            "Người khác đã lấy",
+            "Anh ấy mượn chứ không lấy",
+            "Tôi chỉ viết ra thôi"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Nhấn he: phần bị phủ nhận là ai lấy."
+        },
+        {
+          "id": "foc-d3",
+          "kind": "read",
+          "prompt_vi": "The lesion is in the left lobe. Người nghe ghi nhầm thành right. Bạn nhấn từ nào khi nhắc lại?",
+          "options": [
+            "lesion",
+            "left",
+            "lobe"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Nhấn đúng chỗ bị nhầm."
+        },
+        {
+          "id": "foc-d4",
+          "kind": "read",
+          "prompt_vi": "A: I bought a phone. B: What kind? A: A second-hand phone. Từ nào hạ giọng?",
+          "options": [
+            "phone",
+            "second-hand",
+            "Không từ nào"
+          ],
+          "answer_index": 0,
+          "explain_vi": "phone đã được nhắc nên là thông tin cũ."
+        }
+      ],
+      "shadowing": [
+        "foc-tea",
+        "foc-left-kidney",
+        "foc-new-info",
+        "foc-did"
+      ],
+      "self_check": [
+        "Tôi dời được trọng âm mà không nói to cả câu.",
+        "Mọi từ sau trọng âm chính đều hạ giọng.",
+        "Người nghe chỉ ra đúng từ tôi muốn đối chiếu."
+      ],
+      "sources": [
+        {
+          "title": "Iowa State: Prominence overview",
+          "url": "https://iastate.pressbooks.pub/oralcommunication2e/chapter/overview-2/"
+        },
+        {
+          "title": "University of Kansas: Thought groups and sentence stress",
+          "url": "https://opentext.ku.edu/amenglishpronunciation/chapter/thought-groups-and-sentence-stress/"
+        }
+      ]
+    },
+    {
+      "id": "p-listen-drills",
+      "intro_vi": "Mười câu nghe trộn các cặp dễ nhầm của tầng 2 và 3. Nghe tối đa hai lần rồi chọn, đừng đoán theo nghĩa.",
+      "sounds": "all",
+      "rules": [
+        {
+          "title": "Biết trước cần nghe điểm nào",
+          "detail_vi": "Đọc các lựa chọn, tìm chỗ khác nhau (nguyên âm, âm đầu, âm cuối hay số âm tiết), rồi chỉ nghe đúng chỗ đó."
+        },
+        {
+          "title": "Âm cuối nghe qua nguyên âm",
+          "detail_vi": "Nguyên âm trước /b d ɡ v z/ dài hơn trước /p t k f s/. Nếu không nghe rõ phụ âm cuối, hãy nghe độ dài."
+        },
+        {
+          "title": "Sai thì quay lại bài gốc",
+          "detail_vi": "Mỗi câu gắn với một cặp âm đã học. Sai hai câu cùng loại thì ôn lại bài đó trước khi làm lại."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Lần đầu: tốc độ 0,8× và từ đứng riêng.",
+        "natural_vi": "Khi đúng 8 câu trở lên: chuyển sang 1× rồi nghe các câu ví dụ."
+      },
+      "examples": [
+        {
+          "id": "mix-bet-bat",
+          "word_or_phrase": "I bet the bat is black.",
+          "ipa_ga": "/aɪ bet ðə bæt ɪz blæk/",
+          "ipa_ga_natural": "[aɪ ˈbet̚ ðə ˈbæɾ ɪz ˈblæk]",
+          "ipa_rp_note": null,
+          "stress_or_linking_mark": "I ˈbet °the ˈbat‿is ↘ˈblack.",
+          "vn_pitfall": "Đọc bet và bat như nhau.",
+          "context_note": "Câu luyện tai cho /e/ và /æ/.",
+          "meaning_vi": "Tôi cá là con dơi màu đen.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "mix-vet-wet",
+          "word_or_phrase": "The vet got wet.",
+          "ipa_ga": "/ðə vet ɡɑːt wet/",
+          "ipa_ga_natural": "[ðə ˈvet̚ ɡɑːt̚ ˈwet]",
+          "ipa_rp_note": "got /ɡɒt/",
+          "stress_or_linking_mark": "°The ˈvet got ↘ˈwet.",
+          "vn_pitfall": "Dùng cùng một âm đầu cho vet và wet.",
+          "context_note": "/v/ có răng chạm môi; /w/ tròn môi, không chạm.",
+          "meaning_vi": "Bác sĩ thú y bị ướt.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "mix-thin-tin",
+          "word_or_phrase": "a thin tin box",
+          "ipa_ga": "/ə θɪn tɪn bɑːks/",
+          "ipa_ga_natural": null,
+          "ipa_rp_note": "box /bɒks/",
+          "stress_or_linking_mark": "°a ˈthin ˈtin ˌbox",
+          "vn_pitfall": "Đọc thin và tin giống nhau.",
+          "context_note": "/θ/ hơi liên tục, /t/ bật hơi một lần.",
+          "meaning_vi": "một chiếc hộp thiếc mỏng",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "mix-rope-robe",
+          "word_or_phrase": "a rope and a robe",
+          "ipa_ga": "/ə roʊp ænd ə roʊb/",
+          "ipa_ga_natural": "[ə ˈroʊp ən ə ˈroʊb]",
+          "ipa_rp_note": "rope /rəʊp/; robe /rəʊb/.",
+          "stress_or_linking_mark": "°a ˈrope‿°and‿°a ˈrobe",
+          "vn_pitfall": "Bỏ /p/ và /b/ cuối nên hai từ trùng nhau.",
+          "context_note": "Nguyên âm trong robe dài hơn.",
+          "meaning_vi": "một sợi dây và một chiếc áo choàng",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "mix-p-bet-bat",
+          "contrast": "/e/ và /æ/",
+          "a": {
+            "id": "mix-p-bet-bat-a",
+            "word_or_phrase": "bet",
+            "ipa_ga": "/bet/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "bet",
+            "vn_pitfall": "Miệng mở chưa đủ ở bat.",
+            "context_note": "Hàm hạ thấp hơn hẳn ở /æ/.",
+            "meaning_vi": "cá cược",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "mix-p-bet-bat-b",
+            "word_or_phrase": "bat",
+            "ipa_ga": "/bæt/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "bat",
+            "vn_pitfall": "Miệng mở chưa đủ ở bat.",
+            "context_note": "Hàm hạ thấp hơn hẳn ở /æ/.",
+            "meaning_vi": "con dơi, gậy bóng chày",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "mix-p-vet-wet",
+          "contrast": "/v/ và /w/",
+          "a": {
+            "id": "mix-p-vet-wet-a",
+            "word_or_phrase": "vet",
+            "ipa_ga": "/vet/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "vet",
+            "vn_pitfall": "Tròn môi ở cả hai.",
+            "context_note": "Nhìn gương: răng trên phải chạm môi dưới ở vet.",
+            "meaning_vi": "bác sĩ thú y",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "mix-p-vet-wet-b",
+            "word_or_phrase": "wet",
+            "ipa_ga": "/wet/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "wet",
+            "vn_pitfall": "Tròn môi ở cả hai.",
+            "context_note": "Nhìn gương: răng trên phải chạm môi dưới ở vet.",
+            "meaning_vi": "ướt",
+            "ipa_source": "cmu"
+          }
+        },
+        {
+          "id": "mix-p-rope-robe",
+          "contrast": "/p/ và /b/ cuối từ",
+          "a": {
+            "id": "mix-p-rope-robe-a",
+            "word_or_phrase": "rope",
+            "ipa_ga": "/roʊp/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/rəʊp/",
+            "stress_or_linking_mark": "rope",
+            "vn_pitfall": "Bỏ phụ âm cuối.",
+            "context_note": "Nghe độ dài nguyên âm: robe dài hơn.",
+            "meaning_vi": "dây thừng",
+            "ipa_source": "cmu"
+          },
+          "b": {
+            "id": "mix-p-rope-robe-b",
+            "word_or_phrase": "robe",
+            "ipa_ga": "/roʊb/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": "/rəʊb/",
+            "stress_or_linking_mark": "robe",
+            "vn_pitfall": "Bỏ phụ âm cuối.",
+            "context_note": "Nghe độ dài nguyên âm: robe dài hơn.",
+            "meaning_vi": "áo choàng",
+            "ipa_source": "cmu"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "mix-d1",
+          "kind": "listen",
+          "prompt_vi": "Nguyên âm: bạn nghe thấy từ nào?",
+          "audio_text": "bat",
+          "options": [
+            "bet",
+            "bat",
+            "but"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/æ/: miệng mở rộng."
+        },
+        {
+          "id": "mix-d2",
+          "kind": "listen",
+          "prompt_vi": "Nguyên âm: bạn nghe thấy từ nào?",
+          "audio_text": "live",
+          "options": [
+            "live",
+            "leave"
+          ],
+          "answer_index": 0,
+          "explain_vi": "/ɪ/ lỏng, không phải /iː/ căng."
+        },
+        {
+          "id": "mix-d3",
+          "kind": "listen",
+          "prompt_vi": "Âm đầu: bạn nghe thấy từ nào?",
+          "audio_text": "wet",
+          "options": [
+            "vet",
+            "bet",
+            "wet"
+          ],
+          "answer_index": 2,
+          "explain_vi": "/w/: môi tròn, không có ma sát."
+        },
+        {
+          "id": "mix-d4",
+          "kind": "listen",
+          "prompt_vi": "Âm đầu: bạn nghe thấy từ nào?",
+          "audio_text": "thin",
+          "options": [
+            "tin",
+            "thin",
+            "sin"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/θ/: hơi liên tục qua đầu lưỡi và răng."
+        },
+        {
+          "id": "mix-d5",
+          "kind": "listen",
+          "prompt_vi": "Âm cuối: bạn nghe thấy từ nào?",
+          "audio_text": "robe",
+          "options": [
+            "robe",
+            "rope",
+            "row"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Nguyên âm dài, kết thúc bằng /b/."
+        },
+        {
+          "id": "mix-d6",
+          "kind": "listen",
+          "prompt_vi": "Âm cuối: bạn nghe thấy từ nào?",
+          "audio_text": "place",
+          "options": [
+            "plays",
+            "play",
+            "place"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Nguyên âm ngắn hơn và /s/ vô thanh."
+        },
+        {
+          "id": "mix-d7",
+          "kind": "listen",
+          "prompt_vi": "Âm đầu: bạn nghe thấy từ nào?",
+          "audio_text": "right",
+          "options": [
+            "light",
+            "right",
+            "night"
+          ],
+          "answer_index": 1,
+          "explain_vi": "/r/: đầu lưỡi không chạm lợi."
+        },
+        {
+          "id": "mix-d8",
+          "kind": "listen",
+          "prompt_vi": "Số âm tiết: bạn nghe thấy từ nào?",
+          "audio_text": "support",
+          "options": [
+            "support",
+            "sport"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Hai âm tiết, nhấn sau."
+        },
+        {
+          "id": "mix-d9",
+          "kind": "listen",
+          "prompt_vi": "Đuôi từ: bạn nghe thấy từ nào?",
+          "audio_text": "wanted",
+          "options": [
+            "want",
+            "wants",
+            "wanted"
+          ],
+          "answer_index": 2,
+          "explain_vi": "Hai âm tiết, đuôi /ɪd/."
+        },
+        {
+          "id": "mix-d10",
+          "kind": "listen",
+          "prompt_vi": "Trọng âm: bạn nghe thấy số nào?",
+          "audio_text": "forty",
+          "options": [
+            "14",
+            "40"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Nhấn âm tiết đầu: forty."
+        }
+      ],
+      "shadowing": [
+        "mix-bet-bat",
+        "mix-vet-wet",
+        "mix-rope-robe"
+      ],
+      "self_check": [
+        "Tôi đúng ít nhất 8 trên 10 câu ở tốc độ 1×.",
+        "Tôi biết mình còn yếu ở cặp âm nào.",
+        "Tôi chọn dựa vào âm nghe được, không dựa vào nghĩa."
+      ],
+      "sources": [
+        {
+          "title": "Essentials of Linguistics: Classifying Consonants",
+          "url": "https://open.maricopa.edu/essentialsoflinguistics/chapter/2-7-classifying-consonants/"
+        },
+        {
+          "title": "American English Phonetics: Initial and final devoicing",
+          "url": "https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/10-1-1-initial-and-final-devoicing/"
+        },
+        {
+          "title": "Lỗi phụ âm cuối của người Việt học tiếng Anh (ICHUSO 2019)",
+          "url": "https://hs.kku.ac.th/ichuso/2019/034-ICHUSO-2019.pdf"
         }
       ]
     },
@@ -3949,6 +7686,201 @@
         {
           "title": "Lỗi phụ âm cuối của người Việt học tiếng Anh (ICHUSO 2019)",
           "url": "https://hs.kku.ac.th/ichuso/2019/034-ICHUSO-2019.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p-med-conference",
+      "intro_vi": "Ca minh họa dưới đây là hư cấu. Trình bày ca theo năm bước: người bệnh, dấu hiệu chính, chẩn đoán nghĩ tới nhiều nhất, điều chưa loại trừ được, câu hỏi cho hội chẩn.",
+      "sounds": [],
+      "rules": [
+        {
+          "title": "Mỗi câu một thông tin chính",
+          "detail_vi": "Nhấn từ mang dấu hiệu hoặc kết luận. Tuổi, vị trí, kích thước là các cụm ý ngắn, nghỉ nhẹ ở giữa."
+        },
+        {
+          "title": "Nghỉ trước dấu hiệu chính",
+          "detail_vi": "The key finding is, nghỉ, rồi mới nêu tổn thương. Khoảng nghỉ báo cho người nghe chuẩn bị."
+        },
+        {
+          "title": "Mức chắc chắn nằm ở trọng âm",
+          "detail_vi": "can't exclude phải nghe rõ là phủ định. Khi cần chắc chắn, nói cannot."
+        },
+        {
+          "title": "Câu hỏi cuối cũng phải chốt",
+          "detail_vi": "Our question is whether to biopsy là câu kể nên xuống giọng, dù nội dung là câu hỏi."
+        }
+      ],
+      "registers": {
+        "clear_vi": "Hội chẩn đông người hoặc trực tuyến: cụm ngắn, đọc đủ phụ âm cuối, nhắc lại bên trái hoặc phải và kích thước.",
+        "natural_vi": "Trao đổi nhanh với đồng nghiệp: gộp cụm, dùng dạng yếu, nhưng phủ định và số đo vẫn rõ."
+      },
+      "examples": [
+        {
+          "id": "conf-patient",
+          "word_or_phrase": "This is a fifty-eight-year-old man with right upper quadrant pain.",
+          "ipa_ga": "/ðɪs ɪz ə ˈfɪfti eɪt jɪr oʊld mæn wɪð raɪt ˈʌpər ˈkwɑːdrənt peɪn/",
+          "ipa_ga_natural": "[ˈðɪs ɪz ə ˌfɪfti ˈeɪt̚ jɪr oʊld ˈmæn | wɪð ˌraɪɾ ˌʌpər ˈkwɑːdrənt ˌpeɪn]",
+          "ipa_rp_note": "year /jɪə(r)/; old /əʊld/; quadrant /ˈkwɒdrənt/.",
+          "stress_or_linking_mark": "ˈThis‿is‿°a ˌfif·ty-ˈeight-year-old ↘↗ˈman | with ˌright‿ˌu·pper ↘ˈqua·drant ˌpain.",
+          "vn_pitfall": "Thêm s vào year; bỏ /d/ trong old.",
+          "context_note": "Câu mở đầu, ca hư cấu. Trong tính từ ghép, year không có s.",
+          "meaning_vi": "Đây là người bệnh nam 58 tuổi, đau hạ sườn phải.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "conf-finding",
+          "word_or_phrase": "The key finding is a four-centimeter lesion in the liver.",
+          "ipa_ga": "/ðə kiː ˈfaɪndɪŋ ɪz ə fɔːr ˈsentɪmiːtər ˈliːʒn ɪn ðə ˈlɪvər/",
+          "ipa_ga_natural": "[ðə ˈkiː ˌfaɪndɪŋ ɪz | ə ˌfɔːr ˌsentɪmiːɾər ˈliːʒn | ɪn ðə ˈlɪvər]",
+          "ipa_rp_note": "four /fɔː(r)/; centimetre /ˈsentɪmiːtə(r)/; liver /ˈlɪvə(r)/.",
+          "stress_or_linking_mark": "°The ˈkey ˌfin·ding‿is | °a ˌfour-ˈcen·ti·me·ter ↘↗ˈle·sion | in °the ↘ˈli·ver.",
+          "vn_pitfall": "Không nghỉ sau is; đọc /ʒ/ trong lesion thành /z/.",
+          "context_note": "Nêu dấu hiệu, kích thước, vị trí theo đúng thứ tự.",
+          "meaning_vi": "Dấu hiệu chính là một tổn thương 4 cm trong gan.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "conf-diagnosis",
+          "word_or_phrase": "The leading diagnosis is a primary liver tumor.",
+          "ipa_ga": "/ðə ˈliːdɪŋ ˌdaɪəɡˈnoʊsɪs ɪz ə ˈpraɪmeri ˈlɪvər ˈtuːmər/",
+          "ipa_ga_natural": "[ðə ˈliːdɪŋ ˌdaɪəɡˈnoʊsɪs | ɪz ə ˈpraɪmeri ˈlɪvər ˌtuːmər]",
+          "ipa_rp_note": "diagnosis /ˌdaɪəɡˈnəʊsɪs/; primary /ˈpraɪməri/; tumour /ˈtjuːmə(r)/.",
+          "stress_or_linking_mark": "°The ˈlea·ding ˌdi·ag·↘↗ˈno·sis | is‿°a ˈpri·ma·ry ↘ˈli·ver ˌtu·mor.",
+          "vn_pitfall": "Nhấn đầu diagnosis; nhấn cuối tumor.",
+          "context_note": "liver tumor là danh từ ghép nên nhấn liver.",
+          "meaning_vi": "Chẩn đoán nghĩ tới nhiều nhất là u gan nguyên phát.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "conf-exclude",
+          "word_or_phrase": "We can't exclude a metastasis.",
+          "ipa_ga": "/wiː kænt ɪkˈskluːd ə məˈtæstəsɪs/",
+          "ipa_ga_natural": "[wi ˈkænt ɪkˈskluːd ə məˈtæstəsɪs]",
+          "ipa_rp_note": "can't /kɑːnt/",
+          "stress_or_linking_mark": "We ˈcan't‿ex·ˈclude‿°a me·↘ˈtas·ta·sis.",
+          "vn_pitfall": "Đọc can't nhẹ nên thành can; nhấn đầu metastasis.",
+          "context_note": "Khi đường truyền kém, nói cannot. Số nhiều metastases kết thúc bằng /iːz/.",
+          "meaning_vi": "Chúng tôi chưa loại trừ được di căn.",
+          "ipa_source": "cmu"
+        },
+        {
+          "id": "conf-question",
+          "word_or_phrase": "Our question for the team is whether to biopsy.",
+          "ipa_ga": "/ˈaʊər ˈkwestʃən fɔːr ðə tiːm ɪz ˈweðər tuː ˈbaɪɑːpsi/",
+          "ipa_ga_natural": "[ɑːr ˈkwestʃən fər ðə ˈtiːm | ɪz ˈweðər tə ˈbaɪɑːpsi]",
+          "ipa_rp_note": "for yếu /fə/; biopsy /ˈbaɪɒpsi/.",
+          "stress_or_linking_mark": "Our ˈques·tion °for °the ↘↗ˈteam | is ˈwhe·ther °to ↘ˈbi·op·sy.",
+          "vn_pitfall": "Lên giọng ở cuối vì nghĩ đây là câu hỏi.",
+          "context_note": "Kết thúc phần trình bày, mời thảo luận.",
+          "meaning_vi": "Câu hỏi của chúng tôi cho hội chẩn là có nên sinh thiết không.",
+          "ipa_source": "cmu"
+        }
+      ],
+      "minimal_pairs": [
+        {
+          "id": "conf-metastasis",
+          "contrast": "Số ít và số nhiều",
+          "a": {
+            "id": "conf-metastasis-a",
+            "word_or_phrase": "metastasis",
+            "ipa_ga": "/məˈtæstəsɪs/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "me·ˈtas·ta·sis",
+            "vn_pitfall": "Đọc hai đuôi giống nhau.",
+            "context_note": "Đuôi /ɪs/ ngắn, đuôi /iːz/ dài và rung. Tương tự: diagnosis, diagnoses.",
+            "meaning_vi": "một ổ di căn",
+            "ipa_source": "oxford"
+          },
+          "b": {
+            "id": "conf-metastasis-b",
+            "word_or_phrase": "metastases",
+            "ipa_ga": "/məˈtæstəsiːz/",
+            "ipa_ga_natural": null,
+            "ipa_rp_note": null,
+            "stress_or_linking_mark": "me·ˈtas·ta·ses",
+            "vn_pitfall": "Đọc hai đuôi giống nhau.",
+            "context_note": "Đuôi /ɪs/ ngắn, đuôi /iːz/ dài và rung. Tương tự: diagnosis, diagnoses.",
+            "meaning_vi": "nhiều ổ di căn",
+            "ipa_source": "oxford"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "conf-d1",
+          "kind": "listen",
+          "prompt_vi": "Một ổ hay nhiều ổ?",
+          "audio_text": "metastases",
+          "options": [
+            "Một ổ",
+            "Nhiều ổ"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Đuôi /iːz/: số nhiều."
+        },
+        {
+          "id": "conf-d2",
+          "kind": "read",
+          "prompt_vi": "Nên nghỉ ở đâu trong The key finding is a four-centimeter lesion?",
+          "options": [
+            "Sau is",
+            "Sau four",
+            "Sau key"
+          ],
+          "answer_index": 0,
+          "explain_vi": "Nghỉ ngay trước dấu hiệu để làm nổi nó."
+        },
+        {
+          "id": "conf-d3",
+          "kind": "read",
+          "prompt_vi": "Chọn câu an toàn nhất khi đường truyền kém.",
+          "options": [
+            "We can exclude it.",
+            "We can't exclude it.",
+            "We cannot exclude it."
+          ],
+          "answer_index": 2,
+          "explain_vi": "cannot có hai âm tiết nên khó nhầm với can."
+        },
+        {
+          "id": "conf-d4",
+          "kind": "read",
+          "prompt_vi": "Our question is whether to biopsy. Cuối câu nên thế nào?",
+          "options": [
+            "Lên giọng",
+            "Xuống giọng",
+            "Giữ ngang"
+          ],
+          "answer_index": 1,
+          "explain_vi": "Về ngữ pháp đây là câu kể."
+        }
+      ],
+      "shadowing": [
+        "conf-patient",
+        "conf-finding",
+        "conf-diagnosis",
+        "conf-exclude",
+        "conf-question"
+      ],
+      "self_check": [
+        "Tôi trình bày cả năm câu trong khoảng 60 giây.",
+        "Mỗi cụm của tôi có một trọng âm chính.",
+        "Người nghe nhắc lại đúng kích thước, vị trí và điều chưa loại trừ."
+      ],
+      "sources": [
+        {
+          "title": "University of Kansas: Thought groups and sentence stress",
+          "url": "https://opentext.ku.edu/amenglishpronunciation/chapter/thought-groups-and-sentence-stress/"
+        },
+        {
+          "title": "Iowa State, Teaching Pronunciation: Intonation (Tune)",
+          "url": "https://iastate.pressbooks.pub/teachingpronunciation/chapter/chapter-9-intonation-tune/"
+        },
+        {
+          "title": "Iowa State: Prominence overview",
+          "url": "https://iastate.pressbooks.pub/oralcommunication2e/chapter/overview-2/"
         }
       ]
     }

@@ -140,13 +140,13 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
           <h3 className="font-semibold">Bảng âm ({c.ipa_chart.length} âm)</h3>
           <ul className="grid gap-2 sm:grid-cols-2">
             {c.ipa_chart.map((s) => (
-              <li key={s.symbol} className={`rounded-2xl p-3 ${s.group === "consonant" ? "bg-sky" : s.group === "diphthong" ? "bg-peach" : s.group === "long_vowel" ? "bg-lilac" : "bg-mint"}`}>
+              <li key={s.symbol} className={`rounded-2xl p-3 ${s.group === "consonant" ? "bg-sky" : s.group === "diphthong" ? "bg-peach" : s.group === "long_vowel" || s.group === "r_vowel" ? "bg-lilac" : "bg-mint"}`}>
                 <div className="flex items-center gap-3">
                   <span className="ipa w-14 text-center text-3xl font-bold text-brand-800">/{s.symbol}/</span>
                   <div className="flex-1">
                     <p><strong>{s.example}</strong> <span className="ipa text-slate-700">{s.example_ipa}</span></p>
-                    <p className="text-sm text-slate-700">{s.tip_vi}</p>
-                    {s.ame && <p className="text-sm text-sky-900">🇺🇸 {s.ame}</p>}
+                    <p className="whitespace-pre-line text-sm text-slate-700">{s.tip_vi}</p>
+                    {s.rp && <p className="text-sm text-sky-900">🇬🇧 RP: {s.rp}</p>}
                   </div>
                   <AudioButton text={s.example} accent={accent} label="" />
                 </div>

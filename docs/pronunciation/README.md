@@ -14,8 +14,8 @@ Các khối nằm giữa hai dòng `generated` được sinh từ mã nguồn b�
 | --- | --- | --- | --- | --- |
 | 1. Nền tảng & quy ước | Bảng IPA rút gọn | Tra được cách đọc một từ mới từ phiên âm, không đoán theo mặt chữ. | Đọc theo chữ viết: một chữ cái ứng với một âm. | Có bài |
 | 2. Âm đơn | Cặp /iː/ và /ɪ/ | Nghe và nói phân biệt được sheep và ship trong câu ngắn. | Dùng cùng một nguyên âm, chỉ kéo dài hoặc rút ngắn. | Có bài |
-| 2. Âm đơn | Bộ ba /æ/, /e/, /ʌ/ | Phân biệt được bad, bed và bud. | Nhập /æ/ vào /e/ vì miệng mở chưa đủ. | Sắp có |
-| 2. Âm đơn | Âm tắc: bật hơi và hữu thanh | Bật hơi /p t k/ ở đầu âm tiết nhấn; phân biệt pie và buy. | Không bật hơi /p t k/ đầu từ nên nghe thành /b d ɡ/. | Sắp có |
+| 2. Âm đơn | Bộ ba /æ/, /e/, /ʌ/ | Phân biệt được bad, bed và bud. | Nhập /æ/ vào /e/ vì miệng mở chưa đủ. | Có bài |
+| 2. Âm đơn | Âm tắc: bật hơi và hữu thanh | Bật hơi /p t k/ ở đầu âm tiết nhấn; phân biệt pie và buy. | Không bật hơi /p t k/ đầu từ nên nghe thành /b d ɡ/. | Có bài |
 
 ### A2
 
@@ -24,23 +24,23 @@ Các khối nằm giữa hai dòng `generated` được sinh từ mã nguồn b�
 | 1. Nền tảng & quy ước | Ký hiệu trọng âm, nối âm và lớp chú thích | Đọc được câu có chú thích và tự tắt chú thích khi đã quen. | Đọc rời từng âm tiết với độ mạnh bằng nhau. | Có bài |
 | 2. Âm đơn | Hai âm th: /θ/ và /ð/ | Nói được think, this, health mà không thay bằng âm khác. | Thay /θ/ bằng âm tắc hoặc /s/, thay /ð/ bằng /d/ hoặc /z/. | Có bài |
 | 2. Âm đơn | Âm lướt schwa /ə/ | Giảm nhẹ âm tiết không nhấn trong từ và cụm từ quen thuộc. | Đọc rõ mọi nguyên âm theo mặt chữ. | Có bài |
-| 2. Âm đơn | Nguyên âm hàng sau | Phân biệt được full và fool; biết hot dùng /ɑː/ trong giọng Mỹ. | Dùng một nguyên âm tròn môi cho cả /ʊ/ và /uː/. | Sắp có |
-| 2. Âm đơn | Nguyên âm kèm /r/ | Nói được bird, car, door, near với /r/ rõ theo giọng Mỹ. | Bỏ /r/ sau nguyên âm khi đang theo giọng Mỹ. | Sắp có |
-| 2. Âm đơn | Nguyên âm đôi | Trượt trọn âm trong late, go, time và vẫn giữ phụ âm cuối. | Dừng ở nửa đầu của âm đôi, hoặc trượt xong thì bỏ phụ âm cuối. | Sắp có |
-| 2. Âm đơn | Nhóm âm xuýt | Phân biệt được see và she, chin và gin, bus và buzz. | Lẫn /s/ với /ʃ/; đọc vô thanh cả /z/ và /dʒ/. | Sắp có |
-| 2. Âm đơn | Các âm /l/, /r/, /n/ | Phân biệt được light và right, line và nine; giữ /l/ cuối từ. | Lẫn /l/ với /n/ theo phương ngữ; bỏ /l/ cuối từ. | Sắp có |
+| 2. Âm đơn | Nguyên âm hàng sau | Phân biệt được full và fool; biết hot dùng /ɑː/ trong giọng Mỹ. | Dùng một nguyên âm tròn môi cho cả /ʊ/ và /uː/. | Có bài |
+| 2. Âm đơn | Nguyên âm kèm /r/ | Nói được bird, car, door, near với /r/ rõ theo giọng Mỹ. | Bỏ /r/ sau nguyên âm khi đang theo giọng Mỹ. | Có bài |
+| 2. Âm đơn | Nguyên âm đôi | Trượt trọn âm trong late, go, time và vẫn giữ phụ âm cuối. | Dừng ở nửa đầu của âm đôi, hoặc trượt xong thì bỏ phụ âm cuối. | Có bài |
+| 2. Âm đơn | Nhóm âm xuýt | Phân biệt được see và she, chin và gin, bus và buzz. | Lẫn /s/ với /ʃ/; đọc vô thanh cả /z/ và /dʒ/. | Có bài |
+| 2. Âm đơn | Các âm /l/, /r/, /n/ | Phân biệt được light và right, line và nine; giữ /l/ cuối từ. | Lẫn /l/ với /n/ theo phương ngữ; bỏ /l/ cuối từ. | Có bài |
 | 3. Cấp từ | Âm cuối: chặn hơi và thả hơi | Người nghe phân biệt được bag với back, price với prize. | Bỏ hẳn âm cuối, hoặc đọc vô thanh mọi âm cuối. | Có bài |
-| 3. Cấp từ | Đuôi -s và -ed | Chọn đúng /s z ɪz/ và /t d ɪd/ khi nói. | Bỏ đuôi, hoặc thêm một âm tiết thừa vào từ như worked. | Sắp có |
-| 3. Cấp từ | Trọng âm từ hai âm tiết | Nhấn đúng danh từ và động từ hai âm tiết thông dụng. | Nhấn đều các âm tiết, hoặc luôn nhấn âm tiết cuối. | Sắp có |
-| 5. Thực hành & chuyên ngành | Luyện nghe phân biệt tổng hợp | Nghe đúng từ 8/10 cặp tối thiểu đã học ở tầng 2 và 3. | Đoán theo nghĩa thay vì nghe âm. | Sắp có |
+| 3. Cấp từ | Đuôi -s và -ed | Chọn đúng /s z ɪz/ và /t d ɪd/ khi nói. | Bỏ đuôi, hoặc thêm một âm tiết thừa vào từ như worked. | Có bài |
+| 3. Cấp từ | Trọng âm từ hai âm tiết | Nhấn đúng danh từ và động từ hai âm tiết thông dụng. | Nhấn đều các âm tiết, hoặc luôn nhấn âm tiết cuối. | Có bài |
+| 5. Thực hành & chuyên ngành | Luyện nghe phân biệt tổng hợp | Nghe đúng từ 8/10 cặp tối thiểu đã học ở tầng 2 và 3. | Đoán theo nghĩa thay vì nghe âm. | Có bài |
 
 ### B1
 
 | Tầng | Chủ đề | Mục tiêu đầu ra | Lỗi ưu tiên sửa | Trạng thái |
 | --- | --- | --- | --- | --- |
-| 3. Cấp từ | Cụm phụ âm đầu, giữa, cuối | Nói được street, hospital, texts mà không chèn nguyên âm. | Chèn nguyên âm vào giữa cụm, hoặc bỏ bớt phụ âm. | Sắp có |
+| 3. Cấp từ | Cụm phụ âm đầu, giữa, cuối | Nói được street, hospital, texts mà không chèn nguyên âm. | Chèn nguyên âm vào giữa cụm, hoặc bỏ bớt phụ âm. | Có bài |
 | 3. Cấp từ | Hậu tố quyết định trọng âm | Đoán đúng trọng âm của từ đuôi -tion, -ic, -ity, -graphy. | Giữ trọng âm của từ gốc: nhấn photography giống photograph. | Có bài |
-| 3. Cấp từ | Âm /t/ vỗ trong giọng Mỹ | Nghe nhận ra water, city, better khi người Mỹ nói nhanh. | Không nhận ra từ quen vì chỉ chờ nghe một âm /t/ rõ. | Sắp có |
+| 3. Cấp từ | Âm /t/ vỗ trong giọng Mỹ | Nghe nhận ra water, city, better khi người Mỹ nói nhanh. | Không nhận ra từ quen vì chỉ chờ nghe một âm /t/ rõ. | Có bài |
 | 4. Cấp câu & nhịp điệu | Nối âm | Nối phụ âm với nguyên âm và nguyên âm với nguyên âm trong cụm ngắn. | Ngắt hơi trước mỗi từ bắt đầu bằng nguyên âm. | Có bài |
 | 4. Cấp câu & nhịp điệu | Dạng yếu và dạng mạnh | Giảm nhẹ từ chức năng; nghe phân biệt được can và can't. | Nhấn từ chức năng ngang với từ nội dung. | Có bài |
 | 4. Cấp câu & nhịp điệu | Ngữ điệu xuống, lên, xuống-lên | Chọn ngữ điệu hợp với ý: khẳng định, hỏi, còn ẩn ý. | Lên giọng ở mọi câu hỏi, hoặc đặt thanh điệu lên từng từ. | Có bài |
@@ -49,8 +49,8 @@ Các khối nằm giữa hai dòng `generated` được sinh từ mã nguồn b�
 
 | Tầng | Chủ đề | Mục tiêu đầu ra | Lỗi ưu tiên sửa | Trạng thái |
 | --- | --- | --- | --- | --- |
-| 3. Cấp từ | Trọng âm từ ghép và cụm danh từ | Phân biệt được a BLACKbird với a black BIRD qua trọng âm. | Luôn nhấn từ cuối của cụm. | Sắp có |
-| 4. Cấp câu & nhịp điệu | Nhịp câu: từ nội dung và từ chức năng | Giữ nhịp đều theo các từ nội dung trong câu dài. | Nhịp theo âm tiết, tiếng nào cũng dài bằng nhau. | Sắp có |
+| 3. Cấp từ | Trọng âm từ ghép và cụm danh từ | Phân biệt được a BLACKbird với a black BIRD qua trọng âm. | Luôn nhấn từ cuối của cụm. | Có bài |
+| 4. Cấp câu & nhịp điệu | Nhịp câu: từ nội dung và từ chức năng | Giữ nhịp đều theo các từ nội dung trong câu dài. | Nhịp theo âm tiết, tiếng nào cũng dài bằng nhau. | Có bài |
 | 4. Cấp câu & nhịp điệu | Nuốt âm và đồng hóa | Nghe hiểu next day, did you, ten patients ở tốc độ tự nhiên. | Nuốt âm sai chỗ: bỏ cả âm cuối trước nguyên âm hoặc cuối câu. | Có bài |
 | 5. Thực hành & chuyên ngành | Y khoa: thuật ngữ chẩn đoán hình ảnh | Nói đúng trọng âm các thuật ngữ thường gặp và đọc được một câu kết luận. | Đọc thuật ngữ theo cách đọc tiếng Pháp hoặc Latinh, nhấn âm tiết cuối. | Có bài |
 
@@ -58,9 +58,9 @@ Các khối nằm giữa hai dòng `generated` được sinh từ mã nguồn b�
 
 | Tầng | Chủ đề | Mục tiêu đầu ra | Lỗi ưu tiên sửa | Trạng thái |
 | --- | --- | --- | --- | --- |
-| 4. Cấp câu & nhịp điệu | Trọng âm câu và tương phản | Dời trọng âm để đính chính, đối chiếu hoặc nhấn thông tin mới. | Chỉ nói to hơn, không đổi cao độ và độ dài. | Sắp có |
+| 4. Cấp câu & nhịp điệu | Trọng âm câu và tương phản | Dời trọng âm để đính chính, đối chiếu hoặc nhấn thông tin mới. | Chỉ nói to hơn, không đổi cao độ và độ dài. | Có bài |
 | 5. Thực hành & chuyên ngành | Shadowing câu C1 theo cụm ý | Nói câu phức C1 theo cụm ý, mỗi cụm một trọng âm chính. | Ngắt hơi giữa cụm ý, hoặc đọc cả câu một hơi. | Có bài |
-| 5. Thực hành & chuyên ngành | Y khoa: trình bày ca trong hội chẩn | Trình bày ca trong 60 giây theo cụm ý, nhấn đúng dấu hiệu chính. | Đọc cả câu một hơi, không làm nổi dấu hiệu quan trọng. | Sắp có |
+| 5. Thực hành & chuyên ngành | Y khoa: trình bày ca trong hội chẩn | Trình bày ca trong 60 giây theo cụm ý, nhấn đúng dấu hiệu chính. | Đọc cả câu một hơi, không làm nổi dấu hiệu quan trọng. | Có bài |
 
 <!-- /generated:matrix -->
 

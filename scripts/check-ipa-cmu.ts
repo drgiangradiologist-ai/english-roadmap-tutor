@@ -1,11 +1,12 @@
 /**
- * Compares every ipa_ga of the pronunciation module, word by word, with the CMU Pronouncing Dictionary
+ * Compares every ipa_ga of the pronunciation module, and the IPA of the roadmap's sound lessons, word by word, with the CMU Pronouncing Dictionary
  * (General American). Lists what differs; it changes nothing.
  *   curl -L -o /tmp/cmudict.dict https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
  *   npm run ipa:check -- /tmp/cmudict.dict
  */
 import { readFileSync } from "node:fs";
 import { pronLessons, sounds } from "../src/content/pronunciation";
+import { lessons } from "../src/content/seed-data";
 import type { PronExample } from "../src/lib/pronunciation/types";
 
 const file = process.argv[2];
@@ -66,10 +67,23 @@ for (const line of readFileSync(file, "utf8").split("\n")) {
   dict.set(word, [...(dict.get(word) ?? []), phones]);
 }
 
-const items: PronExample[] = [...sounds.map((s) => s.example), ...pronLessons.flatMap((l) => [...l.examples, ...l.minimal_pairs.flatMap((p) => [p.a, p.b])])];
+type Item = Pick<PronExample, "id" | "word_or_phrase" | "ipa_ga" | "ipa_source">;
+/** Roadmap lessons keep IPA in answer options, word pairs and "word /ipa/" inside sentences. */
+const roadmapItems: Item[] = lessons
+  .filter((l) => l.kind === "ipa" || l.unit_id === "a1-u0-sound-system")
+  .flatMap((l) => {
+    const { listen_choose = [], minimal_pairs = [], grammar_points = [], accent_notes = [] } = l.content;
+    const found = [
+      ...listen_choose.flatMap((q) => (q.ipa ?? []).map((ipa, i) => [q.options[i], ipa])),
+      ...minimal_pairs.flatMap((p) => [[p.a, p.ipa_a], [p.b, p.ipa_b]]),
+      ...[...grammar_points.flatMap((g) => g.examples), ...accent_notes].flatMap((s) => [...s.matchAll(/(?<!\p{L})([a-z]+) (\/[^/\s]+\/)/gu)].map((m) => [m[1], m[2]])),
+    ];
+    return found.flatMap(([word, ipa]) => (word && ipa ? [{ id: l.id, word_or_phrase: word, ipa_ga: ipa, ipa_source: "cmu" as const }] : []));
+  });
+const items: Item[] = [...roadmapItems, ...sounds.map((s) => s.example), ...pronLessons.flatMap((l) => [...l.examples, ...l.minimal_pairs.flatMap((p) => [p.a, p.b])])];
 let different = 0;
 for (const e of items) {
-  const words = e.word_or_phrase.toLowerCase().replace(/[^a-z' ]/g, "").split(" ");
+  const words = e.word_or_phrase.toLowerCase().replace(/-/g, " ").replace(/[^a-z' ]/g, "").split(" ");
   const ipas = e.ipa_ga.slice(1, -1).split(" ");
   const problems = words.length !== ipas.length ? ["số từ và số khối IPA khác nhau"] : words.flatMap((w, i) => {
     const entries = dict.get(w);

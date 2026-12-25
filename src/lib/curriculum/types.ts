@@ -31,11 +31,12 @@ export type SkillWeights = z.infer<typeof SkillWeightsSchema>;
 
 export const IpaSoundSchema = z.object({
   symbol: z.string().min(1),
-  group: z.enum(["short_vowel", "long_vowel", "diphthong", "consonant"]),
+  group: z.enum(["short_vowel", "long_vowel", "r_vowel", "diphthong", "consonant"]),
   example: z.string().min(1),
   example_ipa: z.string().regex(/^\/[^/]+\/$/),
   tip_vi: z.string(),
-  ame: z.string().optional(),
+  /** Short note on British RP where it differs from the General American default. */
+  rp: z.string().optional(),
 });
 export type IpaSound = z.infer<typeof IpaSoundSchema>;
 
