@@ -1,0 +1,158 @@
+import type { PronLesson } from "@/lib/pronunciation/types";
+import { ex, pair } from "./build";
+import * as src from "./sources";
+
+/** Tier 4 and the general part of tier 5: connected speech, prosody, C1 shadowing. */
+export const connectedLessons: PronLesson[] = [
+  {
+    id: "p-linking",
+    intro_vi: "Người bản ngữ không nghỉ giữa các từ trong một cụm. Nối âm giúp bạn nghe ra ranh giới từ và giữ được âm cuối.",
+    sounds: [],
+    rules: [
+      { title: "Phụ âm nối nguyên âm", detail_vi: "Âm cuối của từ trước chuyển sang đầu từ sau: an apple, turn it off. Đây cũng là cách dễ nhất để không mất âm cuối." },
+      { title: "Nguyên âm nối nguyên âm", detail_vi: "Sau nguyên âm tròn môi (/uː oʊ aʊ/) có âm lướt [w]; sau /iː eɪ aɪ ɔɪ/ có âm lướt [j]. Âm này tự xuất hiện khi không chặn hơi, đừng cố đọc thành /w/ hay /j/ rõ." },
+      { title: "Nối /r/ và /r/ xen", detail_vi: "Giọng Mỹ luôn có /r/ nên chỉ việc nối: far away. Giọng Anh RP chỉ đọc /r/ này khi từ sau bắt đầu bằng nguyên âm, và còn hay chèn /r/ vào chỗ không có chữ r: law and order." },
+    ],
+    registers: { clear_vi: "Khi trình bày: vẫn nối bên trong cụm ý, nhưng nghỉ rõ giữa các cụm. Tên riêng và con số nên tách ra.", natural_vi: "Khi trò chuyện: nối gần như mọi chỗ trong cụm; /t/ giữa hai nguyên âm thành [ɾ] trong giọng Mỹ." },
+    examples: [
+      ex({ id: "link-an-apple", word_or_phrase: "an apple", ipa_ga: "/ən ˈæpl/", stress_or_linking_mark: "°an‿ˈa·pple", vn_pitfall: "Ngắt sau an, hoặc bỏ /n/.", context_note: "Nối phụ âm với nguyên âm, dạng cơ bản nhất.", meaning_vi: "một quả táo" }),
+      ex({ id: "link-turn-it-off", word_or_phrase: "Turn it off.", ipa_ga: "/tɜːrn ɪt ɔːf/", ipa_ga_natural: "[ˌtɜːrn ɪɾ ˈɔːf]", ipa_rp_note: "/tɜːn ɪt ɒf/", stress_or_linking_mark: "Turn‿it‿↘ˈoff.", vn_pitfall: "Đọc ba khối rời, bỏ /n/ và /t/.", context_note: "Yêu cầu tắt thiết bị.", meaning_vi: "Tắt nó đi." }),
+      ex({ id: "link-go-out", word_or_phrase: "Let's go out.", ipa_ga: "/lets ɡoʊ aʊt/", ipa_ga_natural: "[lets ˌɡoʊʷ ˈaʊt]", ipa_rp_note: "go là /ɡəʊ/.", stress_or_linking_mark: "Let's go‿ʷ↘ˈout.", vn_pitfall: "Chặn hơi ở họng giữa go và out.", context_note: "Rủ đi chơi. Môi đang tròn ở go nên tự có [w].", meaning_vi: "Ra ngoài chơi đi." }),
+      ex({ id: "link-i-agree", word_or_phrase: "I agree.", ipa_ga: "/aɪ əˈɡriː/", ipa_ga_natural: "[aɪʲ əˈɡriː]", stress_or_linking_mark: "I‿ʲa·↘ˈgree.", vn_pitfall: "Chặn hơi ở họng giữa I và agree.", context_note: "Bày tỏ đồng ý trong cuộc họp.", meaning_vi: "Tôi đồng ý." }),
+      ex({ id: "link-far-away", word_or_phrase: "It's not far away.", ipa_ga: "/ɪts nɑːt fɑːr əˈweɪ/", ipa_rp_note: "/ɪts nɒt fɑːr əˈweɪ/: có /r/ vì từ sau bắt đầu bằng nguyên âm; far đứng một mình là /fɑː/.", stress_or_linking_mark: "It's ˈnot far‿a·↘ˈway.", vn_pitfall: "Bỏ /r/ rồi ngắt trước away.", context_note: "Chỉ đường.", meaning_vi: "Chỗ đó không xa." }),
+      ex({ id: "link-law-and-order", word_or_phrase: "law and order", ipa_ga: "/lɔː ænd ˈɔːrdər/", ipa_ga_natural: "[ˌlɔː ən ˈɔːrdər]", ipa_rp_note: "RP hay chèn /r/: /ˌlɔːr ən ˈɔːdə(r)/. Giọng Mỹ chuẩn thường không chèn.", stress_or_linking_mark: "ˈlaw‿°an(d)‿ˈor·der", vn_pitfall: "Bắt chước /r/ xen của giọng Anh khi đang theo giọng Mỹ.", context_note: "Cụm cố định trong tin tức. Chỉ cần nghe hiểu /r/ xen, không cần tập nói.", meaning_vi: "trật tự pháp luật" }),
+    ],
+    minimal_pairs: [
+      pair("link-ice-cream", "Cùng chuỗi âm, khác ranh giới từ", ["I scream", "/aɪ skriːm/", "tôi hét", { stress_or_linking_mark: "I ˈscream" }], ["ice cream", "/aɪs kriːm/", "kem", { stress_or_linking_mark: "ˈice cream" }], "Chèn khoảng nghỉ lớn để phân biệt.", "Người nghe dựa vào trọng âm và độ dài của /aɪ/: ngắn hơn trong ice cream."),
+    ],
+    drills: [
+      { id: "link-d1", kind: "read", prompt_vi: "Âm lướt nào xuất hiện giữa do và it?", options: ["[w]", "[j]", "Không có"], answer_index: 0, explain_vi: "do kết thúc bằng /uː/ tròn môi, nên có [w]." },
+      { id: "link-d2", kind: "read", prompt_vi: "Chỗ nào nối được phụ âm với nguyên âm?", options: ["keep it", "good food", "big dog"], answer_index: 0, explain_vi: "keep kết thúc bằng /p/, it bắt đầu bằng nguyên âm." },
+      { id: "link-d3", kind: "listen", prompt_vi: "Nghe câu. Câu có mấy từ?", audio_text: "Turn it off.", options: ["Hai", "Ba", "Bốn"], answer_index: 1, explain_vi: "Turn, it, off: ba từ đọc thành một khối." },
+      { id: "link-d4", kind: "read", prompt_vi: "Câu nào đúng về /r/ xen trong law and order?", options: ["Là đặc điểm hay gặp của giọng Anh RP", "Bắt buộc trong giọng Mỹ", "Là lỗi sai của người học"], answer_index: 0, explain_vi: "RP hay chèn /r/ giữa hai nguyên âm; giọng Mỹ chuẩn thường không." },
+    ],
+    shadowing: ["link-turn-it-off", "link-go-out", "link-i-agree", "link-far-away"],
+    self_check: ["Tôi nói Turn it off thành một khối, không chặn hơi.", "Tôi vẫn nghe thấy /n/ và /t/ trong bản ghi.", "Tôi chỉ nghỉ ở ranh giới cụm ý."],
+    sources: [src.CONNECTED, src.AUCKLAND],
+  },
+  {
+    id: "p-weak-forms",
+    intro_vi: "Từ chức năng (can, to, for, and, of, have…) có hai cách đọc. Dạng yếu là cách đọc bình thường, dạng mạnh mới là trường hợp đặc biệt.",
+    sounds: ["ə"],
+    rules: [
+      { title: "Từ nội dung và từ chức năng", detail_vi: "Danh từ, động từ chính, tính từ, trạng từ, từ phủ định và từ để hỏi: nhấn. Mạo từ, giới từ, đại từ, trợ động từ, liên từ: thường đọc nhẹ." },
+      { title: "Khi nào dùng dạng mạnh", detail_vi: "Đứng cuối câu (Where are you from?), khi đối chiếu (I CAN, but I won't), hoặc khi trích dẫn từ đó." },
+      { title: "can và can't", detail_vi: "can yếu là /kən/, động từ sau được nhấn. can't luôn giữ /æ/ đầy đủ và được nhấn, dù /t/ có thể không bật. Hãy nghe nguyên âm, đừng chờ /t/." },
+    ],
+    registers: { clear_vi: "Khi cần chắc chắn (an toàn, y lệnh): nói cannot thay cho can't để tránh nhầm.", natural_vi: "Khi trò chuyện: dùng dạng yếu ở mọi chỗ không nhấn. Đọc mạnh hết nghe như đang gay gắt hoặc đọc từng chữ." },
+    examples: [
+      ex({ id: "weak-can", word_or_phrase: "I can do it.", ipa_ga: "/aɪ kæn duː ɪt/", ipa_ga_natural: "[aɪ kən ˈduːʷ ɪt]", stress_or_linking_mark: "I °can ↘ˈdo‿ʷit.", vn_pitfall: "Nhấn can nên người nghe tưởng là can't.", context_note: "Nhận việc. Nhấn do, không nhấn can.", meaning_vi: "Tôi làm được." }),
+      ex({ id: "weak-cant", word_or_phrase: "I can't do it.", ipa_ga: "/aɪ kænt duː ɪt/", ipa_ga_natural: "[aɪ ˈkænt̚ ˈduːʷ ɪt]", ipa_rp_note: "can't là /kɑːnt/: khác hẳn nguyên âm.", stress_or_linking_mark: "I ˈcan't ↘ˈdo‿ʷit.", vn_pitfall: "Bỏ /t/ và đọc nhẹ nên thành can.", context_note: "Từ chối. Giữ /æ/ dài và rõ.", meaning_vi: "Tôi không làm được." }),
+      ex({ id: "weak-for", word_or_phrase: "Wait for me.", ipa_ga: "/weɪt fɔːr miː/", ipa_ga_natural: "[ˈweɪt̚ fər mi]", ipa_rp_note: "for yếu là /fə/.", stress_or_linking_mark: "↘ˈWait °for °me.", vn_pitfall: "Nhấn cả ba từ.", context_note: "Chỉ một nhịp mạnh ở wait.", meaning_vi: "Chờ tôi với." }),
+      ex({ id: "weak-from", word_or_phrase: "Where are you from?", ipa_ga: "/wer ɑːr juː frʌm/", ipa_ga_natural: "[ˈwer ər jə ˈfrʌm]", ipa_rp_note: "from mạnh là /frɒm/.", stress_or_linking_mark: "ˈWhere‿°are °you ↘ˈfrom?", vn_pitfall: "Đọc from yếu dù đứng cuối câu.", context_note: "Giới từ cuối câu luôn ở dạng mạnh.", meaning_vi: "Bạn từ đâu đến?" }),
+      ex({ id: "weak-have", word_or_phrase: "You should have called.", ipa_ga: "/juː ʃʊd hæv kɔːld/", ipa_ga_natural: "[jə ˈʃʊɾəv ˈkɔːld]", stress_or_linking_mark: "You ˈshould‿°(h)ave ↘ˈcalled.", vn_pitfall: "Nghe thành should of rồi viết sai theo.", context_note: "Trách nhẹ về việc đã qua. Khi viết luôn là should have.", meaning_vi: "Đáng ra bạn nên gọi." }),
+      ex({ id: "weak-and", word_or_phrase: "salt and pepper", ipa_ga: "/sɔːlt ænd ˈpepər/", ipa_ga_natural: "[ˌsɔːlt ən ˈpepər]", stress_or_linking_mark: "ˈsalt‿°an(d) ˈpe·pper", vn_pitfall: "Đọc and rõ và nhấn.", context_note: "Cặp từ cố định: and gần như chỉ còn /ən/.", meaning_vi: "muối và tiêu" }),
+    ],
+    minimal_pairs: [
+      pair("weak-can-cant", "Dạng yếu /kən/ và dạng nhấn /kænt/", ["I can go.", "/aɪ kæn ɡoʊ/", "Tôi đi được.", { stress_or_linking_mark: "I °can ↘ˈgo.", ipa_ga_natural: "[aɪ kən ˈɡoʊ]" }], ["I can't go.", "/aɪ kænt ɡoʊ/", "Tôi không đi được.", { stress_or_linking_mark: "I ˈcan't ↘ˈgo.", ipa_ga_natural: "[aɪ ˈkænt̚ ˈɡoʊ]", ipa_rp_note: "can't là /kɑːnt/." }], "Chỉ dựa vào /t/ cuối, trong khi /t/ thường không bật.", "Hai câu trái nghĩa. Nghe nguyên âm: nhẹ là can, đầy đủ là can't."),
+    ],
+    drills: [
+      { id: "weak-d1", kind: "listen", prompt_vi: "Bạn nghe thấy câu nào?", audio_text: "I can't go.", options: ["I can't go.", "I can go."], answer_index: 0, explain_vi: "/æ/ rõ và được nhấn: can't." },
+      { id: "weak-d2", kind: "read", prompt_vi: "Trong câu nào to đọc dạng mạnh?", options: ["I want to go.", "It's ten to six.", "Who are you talking to?"], answer_index: 2, explain_vi: "to đứng cuối câu nên dùng dạng mạnh /tuː/." },
+      { id: "weak-d3", kind: "read", prompt_vi: "Chọn cách viết đúng của [ˈʃʊɾəv].", options: ["should of", "should have"], answer_index: 1, explain_vi: "have yếu là /əv/, nghe giống of nhưng viết là have." },
+      { id: "weak-d4", kind: "listen", prompt_vi: "Nghe câu. Từ nào được nhấn?", audio_text: "I can do it.", options: ["can", "do", "it"], answer_index: 1, explain_vi: "Câu khẳng định: nhấn động từ chính, can đọc nhẹ." },
+    ],
+    shadowing: ["weak-can", "weak-cant", "weak-from", "weak-have"],
+    self_check: ["Người nghe không hỏi lại khi tôi nói can hoặc can't.", "Tôi chỉ nhấn từ nội dung trong Wait for me.", "Tôi dùng dạng mạnh khi giới từ đứng cuối câu."],
+    sources: [src.AUCKLAND, src.OXFORD_KEY],
+  },
+  {
+    id: "p-intonation",
+    intro_vi: "Ngữ điệu nằm trên cả cụm ý, không nằm trên từng tiếng như thanh điệu. Giọng đổi hướng ở từ quan trọng nhất của cụm.",
+    sounds: [],
+    rules: [
+      { title: "Xuống ↘: chốt thông tin", detail_vi: "Câu kể, mệnh lệnh, và câu hỏi có từ để hỏi (what, where, why) khi hỏi thông tin mới." },
+      { title: "Lên ↗: mở, chờ trả lời", detail_vi: "Câu hỏi có/không khi chưa biết đáp án, và khi hỏi lại điều vừa nghe chưa rõ. Lên giọng ở câu kể nghe như chưa chắc hoặc chưa nói xong." },
+      { title: "Xuống-lên ↘↗: còn điều chưa nói", detail_vi: "Dùng khi dè dặt, đối chiếu ngầm, hoặc báo rằng câu chưa hết. Người nghe chờ một chữ but." },
+      { title: "Đây là xu hướng, không phải luật cứng", detail_vi: "Câu hỏi có/không vẫn có thể xuống giọng khi người hỏi đã đoán được câu trả lời." },
+    ],
+    registers: { clear_vi: "Khi trình bày: mỗi cụm một điểm đổi giọng rõ, và xuống hẳn ở cuối ý để người nghe biết bạn đã nói xong.", natural_vi: "Khi trò chuyện: biên độ nhỏ hơn. Nói quá phẳng nghe như không quan tâm." },
+    examples: [
+      ex({ id: "tone-where-work", word_or_phrase: "Where do you work?", ipa_ga: "/wer duː juː wɜːrk/", ipa_ga_natural: "[ˈwer də jə ˈwɜːrk]", ipa_rp_note: "/weə duː juː wɜːk/", stress_or_linking_mark: "ˈWhere °do °you ↘ˈwork?", vn_pitfall: "Lên giọng ở mọi câu hỏi.", context_note: "Hỏi thông tin mới: xuống giọng là bình thường, không hề cộc.", meaning_vi: "Bạn làm việc ở đâu?" }),
+      ex({ id: "tone-do-you", word_or_phrase: "Do you work here?", ipa_ga: "/duː juː wɜːrk hɪr/", ipa_ga_natural: "[də jə ˈwɜːrk ˈhɪr]", ipa_rp_note: "/duː juː wɜːk hɪə/", stress_or_linking_mark: "°Do °you ↗ˈwork here?", vn_pitfall: "Đặt thanh sắc lên từ cuối thay vì nâng dần từ work.", context_note: "Hỏi có/không, chưa biết đáp án.", meaning_vi: "Bạn làm ở đây à?" }),
+      ex({ id: "tone-where-again", word_or_phrase: "Sorry, where?", ipa_ga: "/ˈsɑːri wer/", ipa_rp_note: "/ˈsɒri weə/", stress_or_linking_mark: "ˈSo·rry, | ↗ˈwhere?", vn_pitfall: "Xuống giọng nên nghe như hỏi thêm chi tiết.", context_note: "Lên giọng để xin nhắc lại. ↘Where? thì là hỏi cụ thể hơn.", meaning_vi: "Xin lỗi, ở đâu cơ?" }),
+      ex({ id: "tone-its-good", word_or_phrase: "It's good, but it's expensive.", ipa_ga: "/ɪts ɡʊd bʌt ɪts ɪkˈspensɪv/", ipa_ga_natural: "[ɪts ˈɡʊd | bəɾ ɪts ɪkˈspensɪv]", stress_or_linking_mark: "It's ↘↗ˈgood, | °but‿it's‿ex·↘ˈpen·sive.", vn_pitfall: "Xuống giọng hẳn ở good nên vế sau bị bất ngờ.", context_note: "Góp ý khéo: xuống-lên ở good báo trước rằng có điểm trừ.", meaning_vi: "Nó tốt, nhưng đắt." }),
+      ex({ id: "tone-not-all", word_or_phrase: "I don't agree with everything.", ipa_ga: "/aɪ doʊnt əˈɡriː wɪð ˈevriθɪŋ/", ipa_rp_note: "don't là /dəʊnt/.", stress_or_linking_mark: "I ˈdon't‿a·ˈgree with ↘↗ˈeve·ry·thing.", vn_pitfall: "Đọc phẳng nên mất ý chỉ không đồng ý một phần.", context_note: "Phản biện lịch sự: ngụ ý vẫn đồng ý vài điểm.", meaning_vi: "Tôi không đồng ý với tất cả (nhưng có vài điểm đồng ý)." }),
+    ],
+    minimal_pairs: [
+      pair("tone-ready", "Lên và xuống trên cùng một từ", ["Ready?", "/ˈredi/", "Sẵn sàng chưa?", { stress_or_linking_mark: "↗ˈRea·dy?" }], ["Ready.", "/ˈredi/", "Sẵn sàng rồi.", { stress_or_linking_mark: "↘ˈRea·dy." }], "Dùng thanh điệu cố định của tiếng Việt cho cả hai.", "Cùng chữ, cùng âm; chỉ khác hướng giọng."),
+    ],
+    drills: [
+      { id: "tone-d1", kind: "read", prompt_vi: "Bạn hỏi giá lần đầu: How much is it? Ngữ điệu thường gặp là gì?", options: ["Xuống ↘", "Lên ↗", "Phẳng"], answer_index: 0, explain_vi: "Câu hỏi có từ để hỏi, hỏi thông tin mới: xuống giọng." },
+      { id: "tone-d2", kind: "read", prompt_vi: "Đồng nghiệp nói: The first part was ↘↗good. Họ có thể đang nghĩ gì?", options: ["Khen hết lời", "Không nghe rõ", "Phần sau chưa ổn"], answer_index: 2, explain_vi: "Xuống-lên gợi ra một chữ but chưa nói." },
+      { id: "tone-d3", kind: "read", prompt_vi: "Bạn chưa nghe rõ địa điểm. Nói thế nào?", options: ["↘Where?", "↗Where?"], answer_index: 1, explain_vi: "Lên giọng để xin nhắc lại; xuống giọng là hỏi cụ thể hơn." },
+      { id: "tone-d4", kind: "listen", prompt_vi: "Nghe rồi cho biết: hỏi hay khẳng định?", audio_text: "Ready?", options: ["Hỏi", "Khẳng định"], answer_index: 0, explain_vi: "Giọng đi lên. Giọng máy có thể thể hiện ngữ điệu không rõ bằng người thật." },
+    ],
+    shadowing: ["tone-where-work", "tone-do-you", "tone-its-good", "tone-not-all"],
+    self_check: ["Tôi xuống giọng ở câu hỏi Where, What, Why thông thường.", "Tôi đổi giọng ở một từ trong mỗi cụm, không phải từng từ.", "Tôi dùng được xuống-lên để góp ý nhẹ nhàng."],
+    sources: [src.INTONATION],
+  },
+  {
+    id: "p-elision-assimilation",
+    intro_vi: "Khi nói nhanh, âm ở ranh giới từ bị rút bớt hoặc giống với âm bên cạnh. Mục tiêu chính là nghe hiểu; nói theo là tùy chọn.",
+    sounds: [],
+    rules: [
+      { title: "Nuốt /t/ và /d/ giữa hai phụ âm", detail_vi: "next day, last night, must be: /t/ kẹt giữa hai phụ âm nên mất. Trước nguyên âm thì /t/ vẫn còn: next hour." },
+      { title: "Nuốt /h/ ở đại từ và trợ động từ", detail_vi: "tell him, should have: /h/ mất khi từ không nhấn và không đứng đầu câu." },
+      { title: "Đồng hóa vị trí", detail_vi: "/t d n/ đổi theo phụ âm sau: thành /p b m/ trước âm môi (ten patients), thành /k ɡ ŋ/ trước âm ngạc mềm (good care). /s z/ thành /ʃ ʒ/ trước /ʃ/ (this shift)." },
+      { title: "Hợp âm với /j/", detail_vi: "/d/ + you thành [dʒ], /t/ + you thành [tʃ] khi you không nhấn: did you, don't you." },
+    ],
+    registers: { clear_vi: "Khi trình bày hoặc nói với người không phải bản ngữ: giữ đủ âm. Không ai trách bạn vì nói rõ.", natural_vi: "Khi trò chuyện nhanh: các hiện tượng trên xảy ra tự nhiên. Đừng nuốt âm cuối câu hoặc âm trước nguyên âm." },
+    examples: [
+      ex({ id: "elide-last-night", word_or_phrase: "last night", ipa_ga: "/læst naɪt/", ipa_ga_natural: "[ˌlæs ˈnaɪt]", ipa_rp_note: "/lɑːst naɪt/", stress_or_linking_mark: "las(t) ˈnight", vn_pitfall: "Bỏ luôn /s/, chỉ còn nguyên âm.", context_note: "Kể việc tối qua. Giữ /s/, chỉ nuốt /t/.", meaning_vi: "tối qua" }),
+      ex({ id: "elide-must-be", word_or_phrase: "It must be true.", ipa_ga: "/ɪt mʌst biː truː/", ipa_ga_natural: "[ɪt ˈmʌs bi ˈtruː]", stress_or_linking_mark: "It ˈmus(t) be ↘ˈtrue.", vn_pitfall: "Nghe thành mus rồi không nhận ra must.", context_note: "Suy đoán chắc chắn.", meaning_vi: "Chắc hẳn là đúng." }),
+      ex({ id: "elide-tell-him", word_or_phrase: "Tell him I called.", ipa_ga: "/tel hɪm aɪ kɔːld/", ipa_ga_natural: "[ˈtel ɪm aɪ ˈkɔːld]", stress_or_linking_mark: "ˈTell‿°(h)im‿I ↘ˈcalled.", vn_pitfall: "Chờ nghe /h/ nên lẫn him với them.", context_note: "Nhắn lại qua điện thoại.", meaning_vi: "Nhắn anh ấy là tôi đã gọi." }),
+      ex({ id: "assim-ten-patients", word_or_phrase: "ten patients", ipa_ga: "/ten ˈpeɪʃnts/", ipa_ga_natural: "[tem ˈpeɪʃnts]", stress_or_linking_mark: "ˈten ˈpa·tients", vn_pitfall: "Bỏ hẳn /n/ trước /p/.", context_note: "Môi khép sớm cho /p/ nên /n/ thành [m]. Nói rõ /n/ cũng đúng.", meaning_vi: "mười người bệnh" }),
+      ex({ id: "assim-did-you", word_or_phrase: "Did you see it?", ipa_ga: "/dɪd juː siː ɪt/", ipa_ga_natural: "[ˈdɪdʒə ˈsiːʲ ɪt]", stress_or_linking_mark: "Did‿°you ↗ˈsee‿ʲit?", vn_pitfall: "Không nhận ra you khi nghe nhanh.", context_note: "Hỏi thân mật. Không dùng khi đọc diễn văn.", meaning_vi: "Bạn có thấy không?" }),
+      ex({ id: "assim-this-shift", word_or_phrase: "this shift", ipa_ga: "/ðɪs ʃɪft/", ipa_ga_natural: "[ðɪʃ ˈʃɪft]", stress_or_linking_mark: "this ˈshift", vn_pitfall: "Ngắt giữa hai từ, hoặc bỏ cụm /ft/ cuối.", context_note: "Bàn giao ca trực.", meaning_vi: "ca trực này" }),
+    ],
+    minimal_pairs: [],
+    drills: [
+      { id: "elide-d1", kind: "read", prompt_vi: "Cụm nào KHÔNG nên nuốt /t/?", options: ["next week", "next door", "next hour"], answer_index: 2, explain_vi: "hour bắt đầu bằng nguyên âm (h câm), nên /t/ nối sang: next‿hour." },
+      { id: "elide-d2", kind: "read", prompt_vi: "[ˈdɪdʒə ˈsiːʲ ɪt] là câu nào?", options: ["Did you see it?", "Did he see it?", "Do you see it?"], answer_index: 0, explain_vi: "/d/ + /j/ hợp thành [dʒ]." },
+      { id: "elide-d3", kind: "read", prompt_vi: "/n/ trong ten patients nghe thành âm nào?", options: ["[m]", "[ŋ]", "[l]"], answer_index: 0, explain_vi: "/p/ là âm hai môi nên kéo /n/ thành [m]." },
+      { id: "elide-d4", kind: "listen", prompt_vi: "Bạn nghe thấy câu nào?", audio_text: "Tell him I called.", options: ["Tell them I called.", "Tell him I called."], answer_index: 1, explain_vi: "him không nhấn: /ɪm/, có /ɪ/. them không nhấn: /ðəm/ hoặc /əm/." },
+    ],
+    shadowing: ["elide-must-be", "elide-tell-him", "assim-did-you"],
+    self_check: ["Tôi nghe ra did you, don't you ở tốc độ 1×.", "Khi nuốt /t/, tôi vẫn giữ âm đứng trước nó.", "Tôi chuyển được về cách đọc rõ khi người nghe chưa hiểu."],
+    sources: [src.CONNECTED, src.ASSIMILATION, src.PALATALIZATION],
+  },
+  {
+    id: "p-thought-groups",
+    intro_vi: "Câu C1 dài nhưng người nghe chỉ xử lý từng cụm ý. Chia đúng cụm và chọn đúng từ nhấn quan trọng hơn nói nhanh.",
+    sounds: [],
+    rules: [
+      { title: "Một cụm ý, một trọng âm chính", detail_vi: "Mỗi đoạn giữa hai dấu | là một cụm ngữ pháp trọn vẹn. Trọng âm chính thường ở từ nội dung cuối cụm, trừ khi cần đối chiếu." },
+      { title: "Ngữ điệu giữa câu và cuối câu", detail_vi: "Cụm chưa hết câu: xuống-lên hoặc giữ ngang. Cụm cuối: xuống hẳn." },
+      { title: "Cách shadowing", detail_vi: "Vòng 1: nghe từng cụm rồi lặp lại trong khoảng nghỉ. Vòng 2: tắt chú thích, nói chồng theo giọng mẫu. Vòng 3: ghi âm rồi so với mẫu." },
+    ],
+    registers: { clear_vi: "Hội nghị, báo cáo: cụm ngắn, nghỉ rõ, giữ đủ âm cuối ở từ khóa.", natural_vi: "Thảo luận: cụm dài hơn, nghỉ ngắn, dùng đủ dạng yếu và nối âm." },
+    examples: [
+      ex({ id: "c1-caution", word_or_phrase: "Although the results are promising, they should be interpreted with caution.", ipa_ga: "/ɔːlˈðoʊ ðə rɪˈzʌlts ɑːr ˈprɑːmɪsɪŋ ðeɪ ʃʊd biː ɪnˈtɜːrprətɪd wɪð ˈkɔːʃn/", ipa_ga_natural: "[ɔːlˈðoʊ ðə rɪˈzʌlts ər ˈprɑːmɪsɪŋ | ðeɪ ʃəd bi‿ɪnˈtɜːrprəɾɪd wɪð ˈkɔːʃn]", ipa_rp_note: "promising /ˈprɒmɪsɪŋ/; interpreted /ɪnˈtɜːprətɪd/.", stress_or_linking_mark: "Al·ˈthough °the re·ˈsults‿°are ↘↗ˈpro·mi·sing, | they °should be‿ʲin·ˈter·pre·ted with ↘ˈcau·tion.", vn_pitfall: "Nhấn âm tiết ba của interpreted; nhấn cả are, should, be.", context_note: "Rào đón trong bài báo và báo cáo khoa học.", meaning_vi: "Tuy kết quả hứa hẹn, cần diễn giải thận trọng." }),
+      ex({ id: "c1-surprised", word_or_phrase: "What surprised us most was how quickly they recovered.", ipa_ga: "/wʌt sərˈpraɪzd ʌs moʊst wʌz haʊ ˈkwɪkli ðeɪ rɪˈkʌvərd/", ipa_ga_natural: "[wət sərˈpraɪzd əs ˈmoʊst | wəz haʊ ˈkwɪkli ðeɪ rɪˈkʌvərd]", ipa_rp_note: "what /wɒt/; was mạnh /wɒz/; most /məʊst/.", stress_or_linking_mark: "What sur·ˈprised‿°us ↘↗ˈmost | °was how ˈquick·ly they re·↘ˈco·vered.", vn_pitfall: "Nghỉ sau surprised, làm vỡ cụm chủ ngữ.", context_note: "Câu chẻ với what: cả mệnh đề what là một cụm.", meaning_vi: "Điều làm chúng tôi ngạc nhiên nhất là họ hồi phục nhanh đến vậy." }),
+      ex({ id: "c1-opposite", word_or_phrase: "If anything, the data suggest the opposite.", ipa_ga: "/ɪf ˈeniθɪŋ ðə ˈdeɪtə səˈdʒest ðiː ˈɑːpəzɪt/", ipa_ga_natural: "[ɪf ˈeniθɪŋ | ðə ˈdeɪɾə səˈdʒest ði‿ˈɑːpəzɪt]", ipa_rp_note: "opposite /ˈɒpəzɪt/. suggest ở giọng Mỹ còn có dạng /səɡˈdʒest/.", stress_or_linking_mark: "If ↘↗ˈa·ny·thing, | °the ˈda·ta su·ˈggest the‿ʲ↘ˈo·ppo·site.", vn_pitfall: "Đọc the là /ðə/ trước nguyên âm rồi chặn hơi.", context_note: "Phản biện: nếu có gì thì dữ liệu còn cho thấy điều ngược lại.", meaning_vi: "Nếu có gì thì dữ liệu lại gợi ý điều ngược lại." }),
+      ex({ id: "c1-not-method", word_or_phrase: "The problem isn't the method; it's the sample.", ipa_ga: "/ðə ˈprɑːbləm ˈɪznt ðə ˈmeθəd ɪts ðə ˈsæmpl/", ipa_rp_note: "problem /ˈprɒbləm/; sample /ˈsɑːmpl/.", stress_or_linking_mark: "°The ˈpro·blem‿ˈisn't °the ↘↗ˈme·thod; | it's °the ↘ˈsam·ple.", vn_pitfall: "Nhấn đều các danh từ nên mất ý đối chiếu.", context_note: "Trọng âm tương phản: method và sample đối nhau.", meaning_vi: "Vấn đề không nằm ở phương pháp mà ở mẫu." }),
+      ex({ id: "c1-had-we-known", word_or_phrase: "Had we known earlier, we would have acted differently.", ipa_ga: "/hæd wiː noʊn ˈɜːrliər wiː wʊd hæv ˈæktɪd ˈdɪfrəntli/", ipa_ga_natural: "[həd wi ˈnoʊn ˈɜːrliər | wi ˈwʊɾəv ˈæktɪd ˈdɪfrəntli]", ipa_rp_note: "known /nəʊn/; earlier /ˈɜːliə(r)/.", stress_or_linking_mark: "Had we ˈknown ↘↗ˈear·li·er, | we ˈwould‿°(h)ave‿ˈac·ted ↘ˈdiff·erent·ly.", vn_pitfall: "Lên giọng ở vế đầu như câu hỏi vì thấy Had đứng đầu.", context_note: "Đảo ngữ thay cho if: vế đầu là điều kiện, không phải câu hỏi.", meaning_vi: "Nếu biết sớm hơn, chúng tôi đã xử lý khác." }),
+    ],
+    minimal_pairs: [],
+    drills: [
+      { id: "c1-d1", kind: "read", prompt_vi: "Chỗ nghỉ nào hợp lý nhất?", options: ["What surprised | us most was how quickly they recovered.", "What surprised us most | was how quickly they recovered.", "What surprised us most was | how quickly they recovered."], answer_index: 1, explain_vi: "Mệnh đề what… most là chủ ngữ trọn vẹn, nghỉ ngay sau nó." },
+      { id: "c1-d2", kind: "read", prompt_vi: "The problem isn't the method; it's the sample. Hai từ nào cần nổi bật nhất?", options: ["method, sample", "problem, it's", "isn't, the"], answer_index: 0, explain_vi: "Hai từ đối nhau nhận trọng âm chính của hai cụm." },
+      { id: "c1-d3", kind: "listen", prompt_vi: "Trọng âm của interpreted rơi vào đâu?", audio_text: "interpreted", options: ["IN-ter-pre-ted", "in-TER-pre-ted", "in-ter-PRE-ted"], answer_index: 1, explain_vi: "/ɪnˈtɜːrprətɪd/: nhấn âm tiết hai." },
+      { id: "c1-d4", kind: "read", prompt_vi: "Cuối vế Had we known earlier, giọng nên thế nào?", options: ["Xuống-lên, báo câu chưa hết", "Lên cao như câu hỏi", "Xuống hẳn"], answer_index: 0, explain_vi: "Đây là vế điều kiện, câu chính còn ở sau." },
+    ],
+    shadowing: ["c1-caution", "c1-surprised", "c1-opposite", "c1-not-method", "c1-had-we-known"],
+    self_check: ["Tôi chỉ nghỉ ở dấu |.", "Mỗi cụm của tôi có một từ nổi nhất.", "Tôi tắt hết chú thích và vẫn giữ được nhịp.", "Tôi xuống giọng hẳn ở cuối câu."],
+    sources: [src.INTONATION, src.AUCKLAND],
+  },
+];

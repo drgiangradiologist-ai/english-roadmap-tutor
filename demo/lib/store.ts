@@ -5,6 +5,7 @@ import type { Correction } from "@/lib/ai/schemas";
 import type { LearnerProfileRow, LessonRow, ProgressRow, UnitRow, VocabRow } from "@/lib/curriculum/types";
 import { GRAMMAR_STATUSES, type GrammarProgressRow } from "@/lib/grammar/types";
 import { emptyFlashcards, FlashcardStateSchema, type FlashcardState, type FlashcardStore } from "@/lib/flashcards/storage";
+import { emptyPronunciation, PronunciationStateSchema, type PronunciationState, type PronunciationStore } from "@/lib/pronunciation/storage";
 import { NEW_CARD_STATE, type SrsState } from "@/lib/srs/sm2";
 import { LEGACY_VOCAB_KEYS } from "./legacy-vocab";
 
@@ -40,6 +41,8 @@ export interface DemoState {
   grammar?: GrammarProgressRow[];
   /** B2 flashcard progress. Missing until the learner first uses that page. */
   flashcards?: FlashcardState;
+  /** Pronunciation module progress. Missing until the learner first uses that page. */
+  pronunciation?: PronunciationState;
 }
 
 /** Storage key stays the same forever so saved progress is never lost; the shape is versioned instead. */
@@ -110,6 +113,7 @@ export function parseImport(text: string): DemoState {
   if (!s.cards.every((c) => c && typeof c.ref === "string" && typeof c.due_at === "string")) throw new Error("Dữ liệu thẻ ôn không hợp lệ.");
   if (s.grammar !== undefined && !(Array.isArray(s.grammar) && s.grammar.every((g) => g && typeof g.topic_id === "string" && (GRAMMAR_STATUSES as readonly string[]).includes(g.status)))) throw new Error("Dữ liệu tiến độ ngữ pháp không hợp lệ.");
   if (s.flashcards !== undefined && !FlashcardStateSchema.safeParse(s.flashcards).success) throw new Error("Dữ liệu flashcard từ vựng không hợp lệ.");
+  if (s.pronunciation !== undefined && !PronunciationStateSchema.safeParse(s.pronunciation).success) throw new Error("Dữ liệu tiến độ phát âm không hợp lệ.");
   return migrate(s as DemoState);
 }
 
@@ -126,6 +130,18 @@ export const demoFlashcardStore: FlashcardStore = {
   },
   save(flashcards) {
     save({ ...load(), flashcards });
+  },
+};
+
+/** Pronunciation progress inside the demo state, for the same reason. */
+export const demoPronunciationStore: PronunciationStore = {
+  load() {
+    const state = load();
+    const parsed = PronunciationStateSchema.safeParse(state.pronunciation);
+    return parsed.success ? parsed.data : emptyPronunciation();
+  },
+  save(pronunciation) {
+    save({ ...load(), pronunciation });
   },
 };
 

@@ -1,0 +1,686 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "vowel",
+              "r-vowel",
+              "diphthong",
+              "consonant"
+            ]
+          },
+          "voiced": {
+            "type": "boolean"
+          },
+          "articulation": {
+            "type": "object",
+            "properties": {
+              "lips": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tongue": {
+                "type": "string",
+                "minLength": 1
+              },
+              "airflow": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "lips",
+              "tongue",
+              "airflow"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "word_or_phrase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ipa_ga": {
+                "type": "string",
+                "pattern": "^\\/[^/]+\\/$"
+              },
+              "ipa_ga_natural": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\[[^\\]]+\\]$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ipa_rp_note": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "stress_or_linking_mark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "vn_pitfall": {
+                "type": "string",
+                "minLength": 1
+              },
+              "context_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "meaning_vi": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ipa_source": {
+                "type": "string",
+                "enum": [
+                  "oxford",
+                  "oxford-bre",
+                  "cmu",
+                  "unverified"
+                ]
+              },
+              "tts_text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "word_or_phrase",
+              "ipa_ga",
+              "ipa_ga_natural",
+              "ipa_rp_note",
+              "stress_or_linking_mark",
+              "vn_pitfall",
+              "context_note",
+              "meaning_vi",
+              "ipa_source"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "symbol",
+          "kind",
+          "voiced",
+          "articulation",
+          "example"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^p-[a-z0-9-]+$"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "foundations",
+              "segmentals",
+              "word",
+              "connected",
+              "practice"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2",
+              "C1"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority_error": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "tier",
+          "level",
+          "title",
+          "title_vi",
+          "outcome",
+          "priority_error"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^p-[a-z0-9-]+$"
+          },
+          "intro_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sounds": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "all"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            ]
+          },
+          "rules": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "detail_vi": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "title",
+                "detail_vi"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "registers": {
+            "type": "object",
+            "properties": {
+              "clear_vi": {
+                "type": "string",
+                "minLength": 1
+              },
+              "natural_vi": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "clear_vi",
+              "natural_vi"
+            ],
+            "additionalProperties": false
+          },
+          "examples": {
+            "minItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "word_or_phrase": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ipa_ga": {
+                  "type": "string",
+                  "pattern": "^\\/[^/]+\\/$"
+                },
+                "ipa_ga_natural": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\[[^\\]]+\\]$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ipa_rp_note": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "stress_or_linking_mark": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "vn_pitfall": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "context_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "meaning_vi": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ipa_source": {
+                  "type": "string",
+                  "enum": [
+                    "oxford",
+                    "oxford-bre",
+                    "cmu",
+                    "unverified"
+                  ]
+                },
+                "tts_text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "word_or_phrase",
+                "ipa_ga",
+                "ipa_ga_natural",
+                "ipa_rp_note",
+                "stress_or_linking_mark",
+                "vn_pitfall",
+                "context_note",
+                "meaning_vi",
+                "ipa_source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "minimal_pairs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "contrast": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "a": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$"
+                    },
+                    "word_or_phrase": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "ipa_ga": {
+                      "type": "string",
+                      "pattern": "^\\/[^/]+\\/$"
+                    },
+                    "ipa_ga_natural": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\[[^\\]]+\\]$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "ipa_rp_note": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "stress_or_linking_mark": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vn_pitfall": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "context_note": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "meaning_vi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "ipa_source": {
+                      "type": "string",
+                      "enum": [
+                        "oxford",
+                        "oxford-bre",
+                        "cmu",
+                        "unverified"
+                      ]
+                    },
+                    "tts_text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "word_or_phrase",
+                    "ipa_ga",
+                    "ipa_ga_natural",
+                    "ipa_rp_note",
+                    "stress_or_linking_mark",
+                    "vn_pitfall",
+                    "context_note",
+                    "meaning_vi",
+                    "ipa_source"
+                  ],
+                  "additionalProperties": false
+                },
+                "b": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$"
+                    },
+                    "word_or_phrase": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "ipa_ga": {
+                      "type": "string",
+                      "pattern": "^\\/[^/]+\\/$"
+                    },
+                    "ipa_ga_natural": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\[[^\\]]+\\]$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "ipa_rp_note": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "stress_or_linking_mark": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vn_pitfall": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "context_note": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "meaning_vi": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "ipa_source": {
+                      "type": "string",
+                      "enum": [
+                        "oxford",
+                        "oxford-bre",
+                        "cmu",
+                        "unverified"
+                      ]
+                    },
+                    "tts_text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "word_or_phrase",
+                    "ipa_ga",
+                    "ipa_ga_natural",
+                    "ipa_rp_note",
+                    "stress_or_linking_mark",
+                    "vn_pitfall",
+                    "context_note",
+                    "meaning_vi",
+                    "ipa_source"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "contrast",
+                "a",
+                "b"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "drills": {
+            "minItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "listen",
+                    "read"
+                  ]
+                },
+                "prompt_vi": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "audio_text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "options": {
+                  "minItems": 2,
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "answer_index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "explain_vi": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "prompt_vi",
+                "options",
+                "answer_index",
+                "explain_vi"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "shadowing": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          },
+          "self_check": {
+            "minItems": 3,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "sources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "intro_vi",
+          "sounds",
+          "rules",
+          "registers",
+          "examples",
+          "minimal_pairs",
+          "drills",
+          "shadowing",
+          "self_check",
+          "sources"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label_vi": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label_vi"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sounds",
+    "topics",
+    "lessons",
+    "packs"
+  ],
+  "additionalProperties": false
+}

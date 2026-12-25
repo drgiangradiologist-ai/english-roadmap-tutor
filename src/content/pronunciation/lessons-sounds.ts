@@ -1,0 +1,161 @@
+import type { PronLesson } from "@/lib/pronunciation/types";
+import { ex, pair } from "./build";
+import * as src from "./sources";
+
+/** Tiers 1 and 2: conventions and single sounds. */
+export const soundLessons: PronLesson[] = [
+  {
+    id: "p-ipa-key",
+    intro_vi: "Chữ viết tiếng Anh không cho biết chắc cách đọc. IPA thì có: mỗi ký hiệu là một âm. Bài này giúp bạn tra, chưa cần thuộc ngay.",
+    sounds: "all",
+    rules: [
+      { title: "Chữ viết và phiên âm là hai thứ khác nhau", detail_vi: "Chữ viết không có dấu ngoặc. Phiên âm luôn nằm trong / / (cách đọc rõ, theo từ điển) hoặc trong [ ] (chi tiết khi nói tự nhiên)." },
+      { title: "Dấu ː là độ dài", detail_vi: "Các âm có dấu ː thường dài hơn, nhưng khác biệt chính với âm ngắn là vị trí lưỡi và độ căng, không phải độ dài." },
+      { title: "Quy ước của phân hệ", detail_vi: "Giọng Mỹ (General American) là chuẩn. Có /r/ sau nguyên âm; /oʊ/ thay cho /əʊ/ của giọng Anh; hot dùng /ɑː/. Ghi chú RP chỉ hiện khi khác biệt dễ gây nhầm." },
+    ],
+    registers: { clear_vi: "Phiên âm trong / / là cách đọc rõ từng từ, dùng khi tra từ, đọc chính tả hoặc nơi ồn.", natural_vi: "Khi nói liền, vài âm đổi: /t/ trong water thành âm vỗ [ɾ]. Phân hệ ghi riêng dạng này trong [ ]." },
+    examples: [
+      ex({ id: "key-enough", word_or_phrase: "enough", ipa_ga: "/ɪˈnʌf/", stress_or_linking_mark: "e·ˈnough", vn_pitfall: "Đoán theo chữ gh nên bỏ mất /f/ cuối.", context_note: "Chữ gh đọc /f/ ở đây nhưng câm trong high, though.", meaning_vi: "đủ" }),
+      ex({ id: "key-water", word_or_phrase: "water", ipa_ga: "/ˈwɔːtər/", ipa_ga_natural: "[ˈwɔːɾər]", ipa_rp_note: "/ˈwɔːtə(r)/: /t/ rõ, /r/ cuối câm trước phụ âm hoặc cuối câu.", stress_or_linking_mark: "ˈwa·ter", vn_pitfall: "Chờ nghe /t/ rõ nên không nhận ra từ khi người Mỹ nói.", context_note: "Gọi nước ở quán: nói [ɾ] hay /t/ đều hiểu được.", meaning_vi: "nước" }),
+      ex({ id: "key-thought", word_or_phrase: "thought", ipa_ga: "/θɔːt/", stress_or_linking_mark: "thought", vn_pitfall: "Đọc từng chữ; thực ra 7 chữ cái chỉ có 3 âm.", context_note: "Quá khứ của think; chữ ough có nhiều cách đọc nên cần tra.", meaning_vi: "đã nghĩ" }),
+      ex({ id: "key-women", word_or_phrase: "women", ipa_ga: "/ˈwɪmɪn/", stress_or_linking_mark: "ˈwo·men", vn_pitfall: "Đọc giống số ít woman /ˈwʊmən/.", context_note: "Khác biệt nằm ở nguyên âm đầu, không ở đuôi -men.", meaning_vi: "những người phụ nữ" }),
+      ex({ id: "key-busy", word_or_phrase: "busy", ipa_ga: "/ˈbɪzi/", stress_or_linking_mark: "ˈbu·sy", vn_pitfall: "Đọc chữ u thành /uː/ hoặc /ʌ/, chữ s thành /s/.", context_note: "Dùng khi từ chối lịch hẹn: Sorry, I'm busy.", meaning_vi: "bận" }),
+    ],
+    minimal_pairs: [
+      pair("key-bad-bed", "/æ/ và /e/", ["bad", "/bæd/", "tệ"], ["bed", "/bed/", "giường"], "Miệng mở chưa đủ cho /æ/ nên hai từ trùng nhau.", "Nghe hai từ rồi nhìn ký hiệu: khác một nguyên âm, chữ viết cũng khác một chữ."),
+      pair("key-right-write", "Khác chữ, cùng âm", ["right", "/raɪt/", "đúng, bên phải"], ["write", "/raɪt/", "viết"], "Tưởng chữ khác thì âm phải khác.", "Cặp này đọc giống hệt nhau; chỉ ngữ cảnh mới phân biệt được."),
+    ],
+    drills: [
+      { id: "key-d1", kind: "read", prompt_vi: "Phiên âm nào là của từ enough?", options: ["/ɪˈnʌɡ/", "/ɪˈnʌf/", "/ɪˈnuː/"], answer_index: 1, explain_vi: "Chữ gh cuối từ enough đọc /f/." },
+      { id: "key-d2", kind: "read", prompt_vi: "/ʃiː/ là từ nào?", options: ["she", "see", "shy"], answer_index: 0, explain_vi: "/ʃ/ thường viết sh, còn /iː/ ở đây viết e." },
+      { id: "key-d3", kind: "listen", prompt_vi: "Nghe rồi chọn phiên âm đúng.", audio_text: "women", options: ["/ˈwʊmən/", "/ˈwɪmɪn/"], answer_index: 1, explain_vi: "women (số nhiều) có /ɪ/ ở cả hai âm tiết." },
+      { id: "key-d4", kind: "read", prompt_vi: "Dạng [ˈwɔːɾər] cho biết điều gì?", options: ["Cách viết khác của water", "Cách đọc sai", "Cách nói tự nhiên của giọng Mỹ"], answer_index: 2, explain_vi: "Ngoặc vuông ghi chi tiết khi nói tự nhiên; [ɾ] là âm vỗ." },
+    ],
+    shadowing: ["key-water", "key-enough", "key-busy"],
+    self_check: ["Tôi phân biệt được chữ viết và phiên âm của cùng một từ.", "Tôi biết / / khác [ ] ở đâu.", "Tôi tra được phiên âm một từ mới và đọc thử trước khi bấm nghe."],
+    sources: [src.OXFORD_KEY, src.CONSONANTS],
+  },
+  {
+    id: "p-marks",
+    intro_vi: "Câu có chú thích giống bản nhạc: cho biết chỗ nhấn, chỗ nối, chỗ nghỉ. Bật từng lớp khi học, tắt hết khi đã quen để đọc chữ sạch.",
+    sounds: [],
+    rules: [
+      { title: "Trọng âm: ˈ và ˌ", detail_vi: "ˈ đặt trước âm tiết nhấn chính, ˌ đặt trước âm tiết nhấn phụ. Dấu · tách âm tiết. Âm tiết nhấn chính được in đậm." },
+      { title: "Nối và nuốt: ‿ ʷ ʲ ( )", detail_vi: "‿ là đọc liền hai từ. ʷ và ʲ là âm lướt xuất hiện giữa hai nguyên âm. Chữ trong ( ) thường không nghe thấy khi nói tự nhiên." },
+      { title: "Dạng yếu: chữ nhạt", detail_vi: "Từ chức năng đọc nhẹ được làm nhạt và gạch chấm bên dưới. Trong dữ liệu, chúng có dấu ° đứng trước." },
+      { title: "Ngữ điệu và ngắt nhịp: ↘ ↗ |", detail_vi: "Mũi tên đứng trước âm tiết mà giọng đổi hướng. ↘↗ là xuống rồi lên. Dấu | là chỗ nghỉ ngắn giữa hai cụm ý." },
+    ],
+    registers: { clear_vi: "Khi trình bày hoặc nơi ồn: giữ trọng âm và chỗ nghỉ, bỏ bớt nối và nuốt âm.", natural_vi: "Khi trò chuyện: dùng cả nối âm, dạng yếu và nuốt âm. Không bắt buộc phải nói như vậy, nhưng cần nghe được." },
+    examples: [
+      ex({ id: "marks-radiology", word_or_phrase: "radiology", ipa_ga: "/ˌreɪdiˈɑːlədʒi/", ipa_rp_note: "/ˌreɪdiˈɒlədʒi/", stress_or_linking_mark: "ˌra·di·ˈo·lo·gy", vn_pitfall: "Đọc năm âm tiết mạnh bằng nhau.", context_note: "Tên khoa: the radiology department. Nhấn chính ở o, nhấn phụ ở ra.", meaning_vi: "chẩn đoán hình ảnh" }),
+      ex({ id: "marks-pick-it-up", word_or_phrase: "Pick it up.", ipa_ga: "/pɪk ɪt ʌp/", ipa_ga_natural: "[ˌpɪk ɪɾ ˈʌp]", stress_or_linking_mark: "Pick‿it‿↘ˈup.", vn_pitfall: "Ngắt trước it và up.", context_note: "Cụm động từ có đại từ ở giữa: trọng âm rơi vào up.", meaning_vi: "Nhặt nó lên." }),
+      ex({ id: "marks-go-on", word_or_phrase: "Go on.", ipa_ga: "/ɡoʊ ɑːn/", ipa_ga_natural: "[ˌɡoʊʷ ˈɑːn]", ipa_rp_note: "/ɡəʊ ɒn/", stress_or_linking_mark: "Go‿ʷ↘ˈon.", vn_pitfall: "Chặn hơi ở họng giữa hai nguyên âm.", context_note: "Mời người khác nói tiếp.", meaning_vi: "Nói tiếp đi." }),
+      ex({ id: "marks-next-day", word_or_phrase: "the next day", ipa_ga: "/ðə nekst deɪ/", ipa_ga_natural: "[ðə ˌneks ˈdeɪ]", stress_or_linking_mark: "°the nex(t) ˈday", vn_pitfall: "Bỏ cả /ks/ chứ không chỉ /t/.", context_note: "Kể chuyện theo trình tự thời gian.", meaning_vi: "ngày hôm sau" }),
+      ex({ id: "marks-ready", word_or_phrase: "If you're ready, we can start.", ipa_ga: "/ɪf jʊr ˈredi wiː kæn stɑːrt/", ipa_ga_natural: "[ɪf jər ˈredi | wi kən ˈstɑːrt]", stress_or_linking_mark: "If °you're ↘↗ˈrea·dy, | we °can ↘ˈstart.", vn_pitfall: "Không nghỉ ở dấu phẩy và nhấn can.", context_note: "Mở đầu buổi họp. Giọng xuống-lên ở vế đầu báo rằng câu chưa hết.", meaning_vi: "Nếu bạn đã sẵn sàng, ta bắt đầu được rồi." }),
+    ],
+    minimal_pairs: [],
+    drills: [
+      { id: "marks-d1", kind: "read", prompt_vi: "Trong ˌra·di·ˈo·lo·gy, âm tiết nào nhấn chính?", options: ["ra", "o", "gy"], answer_index: 1, explain_vi: "Dấu ˈ đứng ngay trước o. Dấu ˌ trước ra là nhấn phụ." },
+      { id: "marks-d2", kind: "read", prompt_vi: "Trong nex(t) day, chữ t trong ngoặc nghĩa là gì?", options: ["Thường không nghe thấy /t/", "Đọc /t/ thật rõ", "Đọc thành âm vỗ"], answer_index: 0, explain_vi: "/t/ kẹt giữa hai phụ âm nên hay bị nuốt." },
+      { id: "marks-d3", kind: "listen", prompt_vi: "Nghe rồi chọn từ được nhấn.", audio_text: "Pick it up.", options: ["pick", "it", "up"], answer_index: 2, explain_vi: "Với cụm động từ có đại từ ở giữa, tiểu từ up nhận trọng âm." },
+    ],
+    shadowing: ["marks-pick-it-up", "marks-go-on", "marks-ready"],
+    self_check: ["Tôi đọc được câu khi bật đủ lớp chú thích.", "Tôi tắt lớp chú thích và vẫn giữ đúng chỗ nhấn.", "Tôi nghỉ ở dấu | mà không nghỉ thêm chỗ khác."],
+    sources: [src.OXFORD_KEY, src.CONNECTED],
+  },
+  {
+    id: "p-i-vowels",
+    intro_vi: "Hai âm này khác nhau ở độ căng và vị trí lưỡi. Độ dài chỉ là phần phụ.",
+    sounds: ["iː", "ɪ"],
+    rules: [
+      { title: "Căng và lỏng", detail_vi: "/iː/: khóe môi kéo ngang, lưỡi cao và căng. /ɪ/: môi và lưỡi thả lỏng, lưỡi thấp hơn một chút." },
+      { title: "Cách kiểm tra", detail_vi: "Giữ /iː/ thật dài, rồi từ từ thả lỏng hàm và môi. Âm chuyển dần sang /ɪ/ dù độ dài không đổi." },
+      { title: "Chữ viết gợi ý", detail_vi: "ee, ea thường là /iː/; i trong âm tiết đóng thường là /ɪ/. Có ngoại lệ: machine có /iː/, busy có /ɪ/." },
+    ],
+    registers: { clear_vi: "Nơi ồn hoặc khi đọc số: kéo dài /iː/ thêm một chút để người nghe chắc chắn.", natural_vi: "Khi nói nhanh /iː/ ngắn lại, nhưng độ căng vẫn còn nên hai âm không lẫn." },
+    examples: [
+      ex({ id: "i-week", word_or_phrase: "week", ipa_ga: "/wiːk/", stress_or_linking_mark: "week", vn_pitfall: "Đọc lỏng nên nghe thành wick.", context_note: "Hẹn lịch: next week.", meaning_vi: "tuần" }),
+      ex({ id: "i-clinic", word_or_phrase: "clinic", ipa_ga: "/ˈklɪnɪk/", stress_or_linking_mark: "ˈcli·nic", vn_pitfall: "Đọc cả hai âm tiết bằng /iː/ và nhấn đều.", context_note: "Nơi khám ngoại trú, khác hospital.", meaning_vi: "phòng khám" }),
+      ex({ id: "i-minute", word_or_phrase: "minute", ipa_ga: "/ˈmɪnɪt/", stress_or_linking_mark: "ˈmi·nute", vn_pitfall: "Đọc đuôi theo chữ u, hoặc bỏ /t/ cuối.", context_note: "Just a minute là câu xin chờ.", meaning_vi: "phút" }),
+      ex({ id: "i-sit-seat", word_or_phrase: "Please sit in this seat.", ipa_ga: "/pliːz sɪt ɪn ðɪs siːt/", ipa_ga_natural: "[ˈpliːz ˈsɪɾ ɪn ðɪs ˈsiːt]", stress_or_linking_mark: "ˈPlease ˈsit‿in this ↘ˈseat.", vn_pitfall: "sit và seat nghe giống nhau.", context_note: "Mời người khác ngồi. Câu có cả hai âm nên dùng để tự kiểm tra.", meaning_vi: "Mời ngồi vào ghế này." }),
+      ex({ id: "i-feel-ill", word_or_phrase: "Do you still feel ill?", ipa_ga: "/duː juː stɪl fiːl ɪl/", ipa_ga_natural: "[də jə ˈstɪl fiːl ˈɪl]", stress_or_linking_mark: "Do °you ˈstill feel‿↗ˈill?", vn_pitfall: "feel ill thành hai âm tiết giống nhau; bỏ /l/ cuối.", context_note: "Hỏi thăm người bệnh.", meaning_vi: "Bạn vẫn thấy không khỏe à?" }),
+    ],
+    minimal_pairs: [
+      pair("i-sheep-ship", "/iː/ và /ɪ/", ["sheep", "/ʃiːp/", "con cừu"], ["ship", "/ʃɪp/", "con tàu"], "Chỉ đổi độ dài, giữ nguyên độ căng.", "Cả hai là danh từ nên ngữ cảnh ít khi cứu được."),
+      pair("i-leave-live", "/iː/ và /ɪ/", ["leave", "/liːv/", "rời đi"], ["live", "/lɪv/", "sống", { tts_text: "to live" }], "Lẫn hai động từ và bỏ /v/ cuối.", "I live here và I leave here có nghĩa trái ngược."),
+      pair("i-heat-hit", "/iː/ và /ɪ/", ["heat", "/hiːt/", "hơi nóng"], ["hit", "/hɪt/", "đánh"], "Chỉ đổi độ dài, giữ nguyên độ căng.", "Tập đổi qua lại 5 lần, chú ý môi kéo rồi thả."),
+      pair("i-feel-fill", "/iː/ và /ɪ/", ["feel", "/fiːl/", "cảm thấy"], ["fill", "/fɪl/", "làm đầy"], "Bỏ /l/ nên càng khó phân biệt.", "Fill in the form là điền vào mẫu đơn."),
+    ],
+    drills: [
+      { id: "i-d1", kind: "listen", prompt_vi: "Bạn nghe thấy từ nào?", audio_text: "ship", options: ["sheep", "ship"], answer_index: 1, explain_vi: "/ʃɪp/: âm lỏng, môi không kéo." },
+      { id: "i-d2", kind: "listen", prompt_vi: "Bạn nghe thấy câu nào?", audio_text: "I want to leave here.", options: ["I want to leave here.", "I want to live here."], answer_index: 0, explain_vi: "leave có /iː/ căng." },
+      { id: "i-d3", kind: "listen", prompt_vi: "Bạn nghe thấy từ nào?", audio_text: "fill", options: ["fill", "feel"], answer_index: 0, explain_vi: "/fɪl/: nguyên âm lỏng, vẫn có /l/ cuối." },
+      { id: "i-d4", kind: "read", prompt_vi: "Từ nào có /ɪ/?", options: ["machine", "please", "busy"], answer_index: 2, explain_vi: "busy /ˈbɪzi/. Hai từ còn lại có /iː/." },
+    ],
+    shadowing: ["i-sit-seat", "i-feel-ill"],
+    self_check: ["Môi tôi kéo ngang khi nói /iː/ và thả lỏng khi nói /ɪ/.", "Tôi giữ được phụ âm cuối trong sheep, leave, feel.", "Nghe lại bản ghi, tôi phân biệt được sit và seat của chính mình."],
+    sources: [src.OXFORD_KEY, src.VN_INTELLIGIBILITY],
+  },
+  {
+    id: "p-th",
+    intro_vi: "Tiếng Việt không có hai âm này. Điểm mấu chốt: lưỡi ra tới răng và hơi phải chảy liên tục.",
+    sounds: ["θ", "ð"],
+    rules: [
+      { title: "Hơi chảy, không chặn", detail_vi: "Nếu kéo dài được âm trong 2 giây thì đúng cách. Không kéo dài được nghĩa là bạn đang chặn hơi." },
+      { title: "Vô thanh và hữu thanh", detail_vi: "Đặt tay lên cổ. /θ/ (think) không rung, /ð/ (this) có rung. Vị trí lưỡi giống nhau." },
+      { title: "Từ nào dùng âm nào", detail_vi: "Từ chức năng đầu th thường là /ð/: the, this, that, they, then. Danh từ, động từ, số đếm đầu th thường là /θ/: thing, think, three." },
+    ],
+    registers: { clear_vi: "Khi trình bày: để đầu lưỡi chạm rõ mép răng, nhất là ở số đếm (three, thirteen, thirty).", natural_vi: "Trong the, them, that nói nhanh, /ð/ rất ngắn và nhẹ, nhưng lưỡi vẫn hướng về răng." },
+    examples: [
+      ex({ id: "th-three", word_or_phrase: "three", ipa_ga: "/θriː/", stress_or_linking_mark: "three", vn_pitfall: "Đọc thành tree, hoặc bỏ /r/.", context_note: "Đọc số đo và liều thuốc: cần rõ vì dễ nhầm.", meaning_vi: "số ba" }),
+      ex({ id: "th-health", word_or_phrase: "health", ipa_ga: "/helθ/", stress_or_linking_mark: "health", vn_pitfall: "Bỏ /θ/, hoặc bỏ /l/ rồi kết thúc bằng âm tắc.", context_note: "health care, mental health.", meaning_vi: "sức khỏe" }),
+      ex({ id: "th-breathe", word_or_phrase: "breathe", ipa_ga: "/briːð/", stress_or_linking_mark: "breathe", vn_pitfall: "Đọc giống danh từ breath /breθ/.", context_note: "Hướng dẫn người bệnh: Breathe in, breathe out.", meaning_vi: "thở (động từ)" }),
+      ex({ id: "th-both-of-them", word_or_phrase: "both of them", ipa_ga: "/boʊθ əv ðem/", ipa_ga_natural: "[ˈboʊθ əv ðəm]", ipa_rp_note: "both là /bəʊθ/.", stress_or_linking_mark: "ˈboth‿°of °them", vn_pitfall: "Dùng một âm cho cả /θ/ trong both và /ð/ trong them.", context_note: "Nói về hai người hoặc hai vật.", meaning_vi: "cả hai" }),
+      ex({ id: "th-think-this", word_or_phrase: "I think this is the third one.", ipa_ga: "/aɪ θɪŋk ðɪs ɪz ðə θɜːrd wʌn/", ipa_rp_note: "third là /θɜːd/.", stress_or_linking_mark: "I ˈthink this‿is °the ↘ˈthird one.", vn_pitfall: "Đến giữa câu thì lưỡi không còn ra tới răng.", context_note: "Câu có đủ hai âm, dùng để tự ghi âm.", meaning_vi: "Tôi nghĩ đây là cái thứ ba." }),
+    ],
+    minimal_pairs: [
+      pair("th-think-sink", "/θ/ và /s/", ["think", "/θɪŋk/", "nghĩ"], ["sink", "/sɪŋk/", "chìm, bồn rửa"], "Rút lưỡi vào sau răng thành /s/.", "Nhìn gương: với think phải thấy đầu lưỡi."),
+      pair("th-three-tree", "/θ/ và /t/", ["three", "/θriː/", "số ba"], ["tree", "/triː/", "cái cây"], "Chặn hơi nên three thành tree.", "Kéo dài /θ/ một giây rồi mới sang /r/."),
+      pair("th-they-day", "/ð/ và /d/", ["they", "/ðeɪ/", "họ"], ["day", "/deɪ/", "ngày"], "Chặn hơi nên they thành day.", "Với they, hơi thoát ra trước khi miệng mở."),
+      pair("th-breathe-breeze", "/ð/ và /z/ cuối từ", ["breathe", "/briːð/", "thở"], ["breeze", "/briːz/", "gió nhẹ"], "Rút lưỡi vào ở cuối từ thành /z/.", "Giữ lưỡi ở răng đến hết từ."),
+    ],
+    drills: [
+      { id: "th-d1", kind: "listen", prompt_vi: "Bạn nghe thấy từ nào?", audio_text: "sink", options: ["sink", "think"], answer_index: 0, explain_vi: "/s/ sắc và cao hơn /θ/." },
+      { id: "th-d2", kind: "listen", prompt_vi: "Bạn nghe thấy từ nào?", audio_text: "three", options: ["tree", "three"], answer_index: 1, explain_vi: "/θr/ có hơi xát trước /r/." },
+      { id: "th-d3", kind: "read", prompt_vi: "Từ nào bắt đầu bằng /ð/?", options: ["thing", "thousand", "those"], answer_index: 2, explain_vi: "those là từ chức năng nên dùng âm hữu thanh /ð/." },
+      { id: "th-d4", kind: "read", prompt_vi: "breath (danh từ) và breathe (động từ) khác nhau thế nào?", options: ["Chỉ khác chữ viết", "Khác nguyên âm và khác âm cuối", "Chỉ khác âm cuối"], answer_index: 1, explain_vi: "/breθ/ có /e/ và /θ/; /briːð/ có /iː/ và /ð/." },
+    ],
+    shadowing: ["th-both-of-them", "th-think-this"],
+    self_check: ["Tôi kéo dài được /θ/ và /ð/ trong 2 giây.", "Tôi thấy cổ rung khi nói this và không rung khi nói think.", "Tôi đọc 3, 13, 30, 33 mà người nghe không hỏi lại."],
+    sources: [src.CONSONANTS, src.VN_ERRORS],
+  },
+  {
+    id: "p-schwa",
+    intro_vi: "Schwa là âm xuất hiện nhiều nhất trong tiếng Anh. Nó làm âm tiết không nhấn nhẹ đi, nhờ đó âm tiết nhấn nổi lên.",
+    sounds: ["ə", "ər"],
+    rules: [
+      { title: "Chỉ ở âm tiết không nhấn", detail_vi: "Chữ a, e, i, o, u đều có thể thành /ə/ khi không được nhấn. Vì thế phải biết trọng âm trước rồi mới biết chỗ nào là schwa." },
+      { title: "Miệng nghỉ", detail_vi: "Không kéo môi, không tròn môi, hàm hé nhẹ. Nếu cảm thấy phải cố gắng thì đó không phải schwa." },
+      { title: "Schwa có thể biến mất", detail_vi: "Trước /n/ và /l/ cuối từ, phụ âm có thể tự làm thành âm tiết: patient /ˈpeɪʃnt/, hospital /ˈhɑːspɪtl/." },
+    ],
+    registers: { clear_vi: "Kể cả khi nói rõ và chậm, vẫn giữ schwa. Đọc rõ mọi nguyên âm làm mất trọng âm và khó hiểu hơn.", natural_vi: "Khi nói nhanh, schwa ngắn thêm và nhiều từ chức năng cũng chuyển sang schwa: of, to, a, for." },
+    examples: [
+      ex({ id: "schwa-banana", word_or_phrase: "banana", ipa_ga: "/bəˈnænə/", ipa_rp_note: "/bəˈnɑːnə/: nguyên âm nhấn khác.", stress_or_linking_mark: "ba·ˈna·na", vn_pitfall: "Đọc ba chữ a giống nhau.", context_note: "Ví dụ rõ nhất: ba chữ a, chỉ một chữ đọc đầy đủ.", meaning_vi: "quả chuối" }),
+      ex({ id: "schwa-support", word_or_phrase: "support", ipa_ga: "/səˈpɔːrt/", ipa_rp_note: "/səˈpɔːt/", stress_or_linking_mark: "su·ˈpport", vn_pitfall: "Đọc âm tiết đầu theo chữ u và nhấn nó.", context_note: "Dùng được cả danh từ và động từ, trọng âm không đổi.", meaning_vi: "hỗ trợ" }),
+      ex({ id: "schwa-patient", word_or_phrase: "patient", ipa_ga: "/ˈpeɪʃnt/", stress_or_linking_mark: "ˈpa·tient", vn_pitfall: "Đọc rõ đuôi -ent, hoặc bỏ /nt/ cuối.", context_note: "Số nhiều patients thêm /s/: /ˈpeɪʃnts/.", meaning_vi: "người bệnh" }),
+      ex({ id: "schwa-comfortable", word_or_phrase: "comfortable", ipa_ga: "/ˈkʌmfərtəbl/", ipa_ga_natural: "[ˈkʌmftərbl]", ipa_rp_note: "/ˈkʌmftəbl/", stress_or_linking_mark: "ˈcom·for·ta·ble", vn_pitfall: "Nhấn vào -ta- và đọc như có từ table.", context_note: "Hỏi người bệnh: Are you comfortable?", meaning_vi: "thoải mái" }),
+      ex({ id: "schwa-cup-of-tea", word_or_phrase: "a cup of tea", ipa_ga: "/ə kʌp əv tiː/", stress_or_linking_mark: "°a ˈcup‿°of ˈtea", vn_pitfall: "Đọc a và of rõ như cup và tea.", context_note: "Bốn từ nhưng chỉ hai nhịp mạnh.", meaning_vi: "một tách trà" }),
+    ],
+    minimal_pairs: [
+      pair("schwa-man-woman", "Đuôi -man: đầy đủ và giảm nhẹ", ["man", "/mæn/", "người đàn ông"], ["woman", "/ˈwʊmən/", "người phụ nữ", { stress_or_linking_mark: "ˈwo·man" }], "Đọc -man trong woman giống từ man.", "Cùng ba chữ m-a-n, nhưng không nhấn thì thành /mən/."),
+    ],
+    drills: [
+      { id: "schwa-d1", kind: "read", prompt_vi: "Chữ nào trong support đọc là /ə/?", options: ["u", "o"], answer_index: 0, explain_vi: "Trọng âm ở âm tiết hai, nên u giảm thành /ə/." },
+      { id: "schwa-d2", kind: "listen", prompt_vi: "Nghe từ banana. Âm tiết nào đọc đầy đủ?", audio_text: "banana", options: ["Thứ nhất", "Thứ hai", "Thứ ba"], answer_index: 1, explain_vi: "/bəˈnænə/: hai âm tiết còn lại là schwa." },
+      { id: "schwa-d3", kind: "read", prompt_vi: "Câu nào đúng về schwa?", options: ["Có thể được nhấn mạnh", "Chỉ viết bằng chữ e", "Viết được bằng nhiều chữ nguyên âm"], answer_index: 2, explain_vi: "about, patient, doctor, support: bốn chữ khác nhau, cùng một âm /ə/ ở âm tiết không nhấn." },
+    ],
+    shadowing: ["schwa-comfortable", "schwa-cup-of-tea"],
+    self_check: ["Âm tiết nhấn của tôi dài và rõ hơn hẳn các âm tiết còn lại.", "Môi tôi không tròn khi nói âm tiết đầu của support.", "Tôi nói a cup of tea với hai nhịp mạnh."],
+    sources: [src.OXFORD_KEY, src.AUCKLAND],
+  },
+];

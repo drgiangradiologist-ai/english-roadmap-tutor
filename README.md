@@ -152,6 +152,14 @@ Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một t�
 - **Lưu tiến độ:** bản demo lưu ở trường `flashcards` trong khóa `ert-demo-v1` (xuất/nhập JSON có kèm); bản đầy đủ hiện lưu trong trình duyệt ở khóa `ert-flashcards-v1`, chưa đồng bộ Supabase.
 - Ảnh 3D: Microsoft Fluent Emoji (giấy phép MIT).
 
+### Phân hệ Phát âm A1–C1 (trang `/pronunciation`)
+
+- **Tài liệu:** `docs/pronunciation/README.md` (ma trận chương trình, schema, dữ liệu mẫu, đặc tả giao diện). Các bảng trong đó, `schema.json` và `seed.json` sinh bằng `npm run pron:docs`, không sửa tay.
+- **Nội dung** ở `src/content/pronunciation/`: `topics.ts` (danh mục 5 tầng), `sounds.ts` (41 âm giọng Mỹ), `lessons-*.ts` (bài học), `packs/` (gói chuyên ngành). Chủ điểm chưa có bài tự hiện nhãn "Sắp có".
+- **Thêm bài:** thêm một mục có `id` trùng với `topics.ts` rồi chạy `npm test`. **Thêm gói chuyên ngành:** tạo file trong `packs/` và đăng ký ở `pronPacks` trong `index.ts`.
+- **Đối chiếu IPA:** `npm run ipa:check -- <đường dẫn cmudict.dict>` so từng từ của `ipa_ga` với từ điển CMU. Dạng tự nhiên `[ ]` và ghi chú RP không nằm trong phép so này.
+- **Lưu tiến độ:** bản demo lưu ở trường `pronunciation` trong khóa `ert-demo-v1`; bản đầy đủ lưu trong trình duyệt ở khóa `ert-pronunciation-v1`, chưa đồng bộ Supabase. Bản ghi âm chỉ nằm trong bộ nhớ của trang.
+
 ## 6. Giới hạn hiện tại của MVP
 
 - Chấm phát âm dựa trên văn bản STT của trình duyệt (Chrome/Edge), không phân tích âm vị từ audio; được trình bày là "gợi ý".

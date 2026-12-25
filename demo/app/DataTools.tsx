@@ -36,7 +36,7 @@ export function DataTools({ hasData, onChange }: { hasData: boolean; onChange: (
     importState(state);
     setPending(null);
     onChange();
-    setMessage({ ok: true, text: `Đã nhập: ${state.progress.length} bài, ${state.grammar?.length ?? 0} chủ điểm ngữ pháp, ${Object.keys(state.flashcards?.progress ?? {}).length} từ B2, ${state.cards.length} thẻ ôn, ${state.errors.length} lỗi.` });
+    setMessage({ ok: true, text: `Đã nhập: ${state.progress.length} bài, ${state.grammar?.length ?? 0} chủ điểm ngữ pháp, ${Object.keys(state.flashcards?.progress ?? {}).length} từ B2, ${Object.keys(state.pronunciation?.lessons ?? {}).length} bài phát âm, ${state.cards.length} thẻ ôn, ${state.errors.length} lỗi.` });
   }
 
   return (
