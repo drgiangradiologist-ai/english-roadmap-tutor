@@ -6,6 +6,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "đáng kể, có ý nghĩa quan trọng",
     "example": "There has been a significant improvement in her health.",
+    "example_vi": "Sức khoẻ của cô ấy đã cải thiện đáng kể.",
+    "note": "Trong nghiên cứu, significant nghĩa là \"có ý nghĩa thống kê\". substantial chỉ nói về độ lớn.",
+    "topic": "health",
+    "grammar": [
+      "g-present-perfect-basic",
+      "g-there-is"
+    ],
     "collocations": [
       "a significant difference",
       "statistically significant"
@@ -25,6 +32,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nhất quán; phù hợp với",
     "example": "The scan findings are consistent with pneumonia.",
+    "example_vi": "Hình ảnh chụp phù hợp với viêm phổi.",
+    "note": "consistent with: phù hợp với (cách viết quen dùng trong báo cáo hình ảnh). consistent đứng một mình: nhất quán.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "consistent with the results",
       "a consistent approach"
@@ -43,6 +56,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nghiêm trọng, dữ dội",
     "example": "He went to hospital with severe chest pain.",
+    "example_vi": "Anh ấy vào viện vì đau ngực dữ dội.",
+    "note": "severe: dữ dội về mức độ (đau, thời tiết). serious: nghiêm trọng, đáng lo. acute: mới xảy ra, diễn tiến nhanh.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "severe pain",
       "severe weather"
@@ -61,6 +80,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "tiếp theo, sau đó",
     "example": "Subsequent scans showed that the lesion had disappeared.",
+    "example_vi": "Những lần chụp sau cho thấy tổn thương đã biến mất.",
+    "topic": "health",
+    "grammar": [
+      "g-sequence-of-tenses"
+    ],
     "collocations": [
       "subsequent events",
       "in subsequent years"
@@ -78,6 +102,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "miễn cưỡng, ngần ngại",
     "example": "She was reluctant to talk about her problems.",
+    "example_vi": "Cô ấy ngại nói về những vấn đề của mình.",
+    "note": "reluctant: không muốn làm. hesitant: còn do dự, chưa chắc.",
+    "topic": "mind",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "reluctant to admit",
       "reluctant to accept"
@@ -95,6 +125,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "chính xác",
     "example": "We need accurate information to make a decision.",
+    "example_vi": "Chúng ta cần thông tin chính xác để ra quyết định.",
+    "note": "accurate: đúng sự thật. precise: chi tiết, cụ thể đến từng chút.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "an accurate diagnosis",
       "highly accurate"
@@ -114,6 +150,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "có liên quan, thích hợp",
     "example": "Please bring any relevant documents to the interview.",
+    "example_vi": "Vui lòng mang theo các giấy tờ liên quan đến buổi phỏng vấn.",
+    "topic": "work",
+    "grammar": [
+      "g-imperatives"
+    ],
     "collocations": [
       "relevant information",
       "directly relevant to"
@@ -131,6 +172,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "trừu tượng",
     "example": "Abstract ideas are hard to explain to children.",
+    "example_vi": "Những ý tưởng trừu tượng khó giải thích cho trẻ em.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "an abstract concept",
       "abstract art"
@@ -147,6 +193,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "cấp tính; gay gắt",
     "example": "She was admitted with acute abdominal pain.",
+    "example_vi": "Bà ấy nhập viện vì đau bụng cấp.",
+    "note": "acute: cấp tính, mới và nhanh. chronic: mạn tính, kéo dài. Không nói về độ nặng.",
+    "topic": "health",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "acute pain",
       "an acute shortage"
@@ -163,6 +215,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "tham vọng",
     "example": "This is an ambitious plan for such a small team.",
+    "example_vi": "Đây là một kế hoạch tham vọng đối với một nhóm nhỏ như vậy.",
+    "topic": "work",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "an ambitious target",
       "highly ambitious"
@@ -180,6 +237,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "lo lắng",
     "example": "He is anxious about the test results.",
+    "example_vi": "Anh ấy lo lắng về kết quả xét nghiệm.",
+    "note": "anxious about: lo về. anxious to V: nóng lòng muốn làm.",
+    "topic": "mind",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "feel anxious",
       "an anxious wait"
@@ -198,6 +261,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "phù hợp, thích hợp",
     "example": "These clothes are not appropriate for work.",
+    "example_vi": "Bộ đồ này không phù hợp để đi làm.",
+    "note": "appropriate: đúng mực, đúng hoàn cảnh. suitable: hợp với mục đích, đối tượng.",
+    "topic": "work",
+    "grammar": [
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "appropriate treatment",
       "an appropriate time"
@@ -216,6 +285,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "có sẵn, rảnh",
     "example": "The results will be available to patients tomorrow.",
+    "example_vi": "Ngày mai bệnh nhân sẽ nhận được kết quả.",
+    "topic": "health",
+    "grammar": [
+      "g-will"
+    ],
     "collocations": [
       "freely available",
       "readily available"
@@ -234,6 +308,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhận thức được",
     "example": "Are you aware of the risks?",
+    "example_vi": "Bạn có biết các rủi ro không?",
+    "topic": "health",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "well aware",
       "become aware of"
@@ -252,6 +331,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "có khả năng",
     "example": "The machine is capable of taking very fast images.",
+    "example_vi": "Chiếc máy có thể chụp ảnh rất nhanh.",
+    "note": "capable of + V-ing, nhưng able to + V.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "highly capable",
       "perfectly capable of"
@@ -269,6 +354,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "đầy thử thách",
     "example": "Learning anatomy in English is challenging.",
+    "example_vi": "Học giải phẫu bằng tiếng Anh là một thử thách.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "a challenging task",
       "extremely challenging"
@@ -286,6 +376,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "mạn tính, kéo dài",
     "example": "He suffers from chronic back pain.",
+    "example_vi": "Anh ấy bị đau lưng mạn tính.",
+    "note": "chronic: kéo dài. acute: cấp, mới xảy ra.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a chronic disease",
       "chronic pain"
@@ -302,6 +398,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "phức tạp",
     "example": "The instructions were too complicated for me.",
+    "example_vi": "Hướng dẫn này quá phức tạp đối với tôi.",
+    "note": "complicated: rối, khó hiểu. complex: nhiều phần liên kết, không hẳn chê.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "a complicated case",
       "highly complicated"
@@ -319,6 +421,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "toàn diện",
     "example": "The website is a comprehensive guide to the city.",
+    "example_vi": "Trang web là cẩm nang đầy đủ về thành phố.",
+    "note": "Khác với comprehensible (có thể hiểu được).",
+    "topic": "daily",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "a comprehensive review",
       "comprehensive care"
@@ -336,6 +444,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "lo ngại, quan tâm",
     "example": "We are concerned about your blood pressure.",
+    "example_vi": "Chúng tôi lo ngại về huyết áp của bạn.",
+    "note": "concerned about: lo ngại về. concerned with: nói về, liên quan đến.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "deeply concerned",
       "as far as I'm concerned"
@@ -353,6 +467,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "thuyết phục",
     "example": "There is no convincing evidence for this claim.",
+    "example_vi": "Không có bằng chứng thuyết phục cho nhận định này.",
+    "note": "convincing: có sức thuyết phục (bằng chứng). convinced: tin chắc (người).",
+    "topic": "argument",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "convincing evidence",
       "a convincing argument"
@@ -371,6 +491,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "cực kỳ quan trọng",
     "example": "Early diagnosis is crucial to survival.",
+    "example_vi": "Chẩn đoán sớm có ý nghĩa sống còn.",
+    "note": "Mạnh hơn important. Không nói \"very crucial\"; nói \"absolutely crucial\".",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "play a crucial role",
       "a crucial moment"
@@ -388,6 +514,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "tò mò",
     "example": "Children are naturally curious about the world.",
+    "example_vi": "Trẻ em vốn tò mò về thế giới.",
+    "topic": "mind",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "curious to know",
       "a curious look"
@@ -405,6 +536,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "mỏng manh; tế nhị",
     "example": "The skin around the eyes is very delicate.",
+    "example_vi": "Da quanh mắt rất mỏng manh.",
+    "topic": "health",
+    "grammar": [
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "a delicate operation",
       "a delicate balance"
@@ -423,6 +559,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "phụ thuộc",
     "example": "The country is dependent on imported oil.",
+    "example_vi": "Đất nước này phụ thuộc vào dầu nhập khẩu.",
+    "note": "dependent on nhưng independent of.",
+    "topic": "society",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "heavily dependent on",
       "become dependent on"
@@ -442,6 +584,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "tuyệt vọng; rất cần",
     "example": "They were desperate for help.",
+    "example_vi": "Họ rất cần được giúp đỡ.",
+    "topic": "mind",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "desperate for money",
       "a desperate attempt"
@@ -460,6 +607,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "khác biệt, rõ rệt",
     "example": "The two diseases are quite distinct from each other.",
+    "example_vi": "Hai bệnh này khá khác biệt với nhau.",
+    "note": "distinct: khác hẳn, tách bạch. distinctive: có nét riêng dễ nhận ra.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a distinct advantage",
       "two distinct groups"
@@ -477,6 +630,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "đa dạng",
     "example": "Our team is young and culturally diverse.",
+    "example_vi": "Nhóm chúng tôi trẻ và đa dạng về văn hoá.",
+    "topic": "work",
+    "grammar": [
+      "g-parallelism"
+    ],
     "collocations": [
       "a diverse range of",
       "culturally diverse"
@@ -493,6 +651,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "chiếm ưu thế",
     "example": "He writes with his dominant hand.",
+    "example_vi": "Anh ấy viết bằng tay thuận.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a dominant position",
       "the dominant hand"
@@ -510,6 +673,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "đột ngột, mạnh mẽ",
     "example": "There was a dramatic fall in temperature.",
+    "example_vi": "Nhiệt độ giảm đột ngột.",
+    "topic": "society",
+    "grammar": [
+      "g-there-is",
+      "g-nominalisation"
+    ],
     "collocations": [
       "a dramatic change",
       "a dramatic increase"
@@ -527,6 +696,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "hiệu quả, năng suất",
     "example": "The new system is faster and more efficient.",
+    "example_vi": "Hệ thống mới nhanh hơn và hiệu quả hơn.",
+    "note": "efficient: đỡ tốn thời gian, công sức. effective: đạt kết quả mong muốn.",
+    "topic": "work",
+    "grammar": [
+      "g-comparison",
+      "g-parallelism"
+    ],
     "collocations": [
       "energy efficient",
       "highly efficient"
@@ -544,6 +720,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "to lớn, khổng lồ",
     "example": "They live in an enormous house.",
+    "example_vi": "Họ sống trong một ngôi nhà khổng lồ.",
+    "note": "Đã mang nghĩa \"rất lớn\" nên không nói \"very enormous\".",
+    "topic": "daily",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "an enormous amount of",
       "enormous pressure"
@@ -561,6 +743,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "thiết yếu",
     "example": "Good light is essential for this kind of work.",
+    "example_vi": "Ánh sáng tốt là điều thiết yếu cho loại công việc này.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "absolutely essential",
       "an essential part of"
@@ -579,6 +766,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "rõ ràng, hiển nhiên",
     "example": "It was evident from her face that she was in pain.",
+    "example_vi": "Nhìn mặt cô ấy là thấy rõ cô ấy đang đau.",
+    "note": "evident: rõ nhờ dấu hiệu, bằng chứng, trang trọng hơn. obvious: ai cũng thấy ngay, dùng hằng ngày.",
+    "topic": "mind",
+    "grammar": [
+      "g-sequence-of-tenses"
+    ],
     "collocations": [
       "clearly evident",
       "it is evident that"
@@ -596,6 +789,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "quá mức",
     "example": "Excessive drinking can damage the liver.",
+    "example_vi": "Uống rượu quá mức có thể gây hại cho gan.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-basic-modals"
+    ],
     "collocations": [
       "excessive use",
       "excessive force"
@@ -614,6 +813,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "rộng rãi, sâu rộng",
     "example": "The storm caused extensive damage.",
+    "example_vi": "Cơn bão gây thiệt hại trên diện rộng.",
+    "note": "extensive: rộng về phạm vi. intensive: tập trung, cường độ cao.",
+    "topic": "society",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "extensive research",
       "extensive experience"
@@ -633,6 +838,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "quen thuộc",
     "example": "Are you familiar with this software?",
+    "example_vi": "Bạn có quen dùng phần mềm này không?",
+    "note": "familiar with: biết rõ về thứ gì. familiar to: quen đối với ai.",
+    "topic": "work",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "look familiar",
       "a familiar face"
@@ -651,6 +862,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "linh hoạt; dẻo",
     "example": "My working hours are quite flexible.",
+    "example_vi": "Giờ làm việc của tôi khá linh hoạt.",
+    "topic": "work",
+    "grammar": [
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "flexible working",
       "a flexible approach"
@@ -669,6 +885,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "cơ bản, nền tảng",
     "example": "Trust is fundamental to a good relationship.",
+    "example_vi": "Lòng tin là nền tảng của một mối quan hệ tốt.",
+    "topic": "mind",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a fundamental difference",
       "fundamental rights"
@@ -686,6 +907,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "hào phóng",
     "example": "He is always generous with his time.",
+    "example_vi": "Anh ấy luôn sẵn lòng dành thời gian cho người khác.",
+    "topic": "mind",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a generous offer",
       "generous support"
@@ -704,6 +930,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "do dự",
     "example": "She was hesitant about taking the job.",
+    "example_vi": "Cô ấy do dự về việc nhận công việc đó.",
+    "note": "hesitant: chưa chắc nên chần chừ. reluctant: không muốn.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "hesitant to speak",
       "a hesitant smile"
@@ -721,6 +953,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "không thể tránh khỏi",
     "example": "Some mistakes are inevitable.",
+    "example_vi": "Có những sai lầm không thể tránh khỏi.",
+    "topic": "mind",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "an inevitable result",
       "almost inevitable"
@@ -737,6 +974,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "ban đầu",
     "example": "My initial reaction was surprise.",
+    "example_vi": "Phản ứng đầu tiên của tôi là ngạc nhiên.",
+    "topic": "mind",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "the initial stage",
       "initial treatment"
@@ -754,6 +996,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "đổi mới, sáng tạo",
     "example": "The company is known for its innovative products.",
+    "example_vi": "Công ty nổi tiếng vì các sản phẩm sáng tạo.",
+    "topic": "work",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "an innovative idea",
       "an innovative approach"
@@ -771,6 +1018,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "dữ dội, mãnh liệt",
     "example": "He felt an intense pain in his chest.",
+    "example_vi": "Anh ấy cảm thấy đau dữ dội ở ngực.",
+    "note": "intense: mạnh, dữ dội. intensive: tập trung cao trong thời gian ngắn (intensive care).",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "intense pressure",
       "intense heat"
@@ -790,6 +1043,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "không liên quan",
     "example": "His age is irrelevant to this discussion.",
+    "example_vi": "Tuổi của anh ấy không liên quan đến cuộc thảo luận này.",
+    "note": "irrelevant to. Phủ định của relevant là irrelevant, không phải \"unrelevant\".",
+    "topic": "argument",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "completely irrelevant",
       "irrelevant details"
@@ -807,6 +1066,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhẹ, ôn hòa",
     "example": "Most patients have only mild symptoms.",
+    "example_vi": "Hầu hết bệnh nhân chỉ có triệu chứng nhẹ.",
+    "topic": "health",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "mild symptoms",
       "mild weather"
@@ -823,6 +1087,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhỏ, không nghiêm trọng",
     "example": "He had a minor injury to his hand.",
+    "example_vi": "Anh ấy bị một vết thương nhẹ ở tay.",
+    "note": "minor nói về mức quan trọng, mild nói về cường độ: a minor injury, mild pain.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "a minor problem",
       "minor surgery"
@@ -840,6 +1110,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "rõ ràng, hiển nhiên",
     "example": "It was obvious to everyone that he was tired.",
+    "example_vi": "Ai cũng thấy rõ là anh ấy mệt.",
+    "note": "obvious: ai cũng thấy ngay. evident: rõ nhờ bằng chứng, trang trọng hơn.",
+    "topic": "mind",
+    "grammar": [
+      "g-sequence-of-tenses"
+    ],
     "collocations": [
       "an obvious reason",
       "fairly obvious"
@@ -856,6 +1132,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "vĩnh viễn, lâu dài",
     "example": "The accident caused permanent damage to his eyes.",
+    "example_vi": "Tai nạn đã gây tổn thương vĩnh viễn cho mắt anh ấy.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "a permanent job",
       "permanent damage"
@@ -873,6 +1154,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "dai dẳng, kiên trì",
     "example": "See a doctor if you have a persistent cough.",
+    "example_vi": "Hãy đi khám nếu bạn bị ho dai dẳng.",
+    "topic": "health",
+    "grammar": [
+      "g-conditionals",
+      "g-imperatives"
+    ],
     "collocations": [
       "a persistent problem",
       "a persistent cough"
@@ -891,6 +1178,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "chính xác, tỉ mỉ",
     "example": "Can you give me the precise location of the pain?",
+    "example_vi": "Bạn chỉ chính xác chỗ đau cho tôi được không?",
+    "note": "precise: chi tiết, cụ thể. accurate: đúng sự thật.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals",
+      "g-questions"
+    ],
     "collocations": [
       "precise details",
       "to be precise"
@@ -908,6 +1202,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "chính, nguyên phát",
     "example": "Our primary aim is to help patients.",
+    "example_vi": "Mục tiêu chính của chúng tôi là giúp đỡ bệnh nhân.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "the primary cause",
       "primary care"
@@ -924,6 +1223,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "nổi bật",
     "example": "She is a prominent figure in medicine.",
+    "example_vi": "Bà ấy là một nhân vật nổi bật trong ngành y.",
+    "topic": "health",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "a prominent role",
       "a prominent feature"
@@ -941,6 +1245,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhanh chóng",
     "example": "The patient made a rapid recovery.",
+    "example_vi": "Bệnh nhân hồi phục nhanh chóng.",
+    "note": "rapid nói về sự thay đổi, thường trong văn viết. fast, quick dùng hằng ngày.",
+    "topic": "health",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "rapid growth",
       "rapid change"
@@ -957,6 +1267,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "hợp lý",
     "example": "The hotel is clean and the price is reasonable.",
+    "example_vi": "Khách sạn sạch sẽ và giá hợp lý.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a reasonable price",
       "a reasonable explanation"
@@ -975,6 +1290,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "đáng tin cậy",
     "example": "We need a more reliable method.",
+    "example_vi": "Chúng ta cần một phương pháp đáng tin cậy hơn.",
+    "topic": "study",
+    "grammar": [
+      "g-comparison"
+    ],
     "collocations": [
       "a reliable source",
       "highly reliable"
@@ -994,6 +1314,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "chịu trách nhiệm",
     "example": "Who is responsible for checking the images?",
+    "example_vi": "Ai chịu trách nhiệm kiểm tra hình ảnh?",
+    "topic": "work",
+    "grammar": [
+      "g-questions",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "be held responsible",
       "directly responsible for"
@@ -1012,6 +1338,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhạy cảm",
     "example": "This test is very sensitive to small changes.",
+    "example_vi": "Xét nghiệm này rất nhạy với những thay đổi nhỏ.",
+    "note": "sensitive: nhạy cảm. sensible: hợp lý, biết suy nghĩ.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "highly sensitive",
       "a sensitive issue"
@@ -1030,6 +1362,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "cụ thể, đặc hiệu",
     "example": "Could you be more specific, please?",
+    "example_vi": "Bạn có thể nói cụ thể hơn không?",
+    "topic": "argument",
+    "grammar": [
+      "g-questions",
+      "g-basic-modals",
+      "g-comparison"
+    ],
     "collocations": [
       "a specific example",
       "specific to"
@@ -1047,6 +1386,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "ổn định",
     "example": "The patient is now in a stable condition.",
+    "example_vi": "Tình trạng bệnh nhân hiện đã ổn định.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a stable condition",
       "remain stable"
@@ -1065,6 +1409,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "đáng kể, lớn",
     "example": "They spent a substantial amount of money.",
+    "example_vi": "Họ đã chi một khoản tiền lớn.",
+    "note": "substantial: lớn về lượng. significant: đáng kể, có ý nghĩa.",
+    "topic": "daily",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "a substantial number of",
       "substantial evidence"
@@ -1082,6 +1432,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "đủ",
     "example": "There is not sufficient evidence for a diagnosis.",
+    "example_vi": "Chưa có đủ bằng chứng để chẩn đoán.",
+    "note": "sufficient trang trọng hơn enough và luôn đứng trước danh từ.",
+    "topic": "health",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "sufficient time",
       "sufficient evidence"
@@ -1100,6 +1456,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "phù hợp",
     "example": "This book is suitable for beginners.",
+    "example_vi": "Cuốn sách này phù hợp cho người mới bắt đầu.",
+    "note": "suitable: hợp với mục đích, đối tượng. appropriate: đúng mực, đúng hoàn cảnh.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a suitable candidate",
       "suitable for children"
@@ -1118,6 +1480,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "tạm thời",
     "example": "This is only a temporary solution.",
+    "example_vi": "Đây chỉ là giải pháp tạm thời.",
+    "topic": "work",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "a temporary job",
       "temporary relief"
@@ -1135,6 +1502,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "dễ bị tổn thương",
     "example": "Old people are vulnerable to infection.",
+    "example_vi": "Người già dễ bị nhiễm trùng.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "vulnerable groups",
       "particularly vulnerable"
@@ -1151,6 +1523,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "phổ biến, lan rộng",
     "example": "There is widespread support for the plan.",
+    "example_vi": "Nhiều người ủng hộ kế hoạch này.",
+    "topic": "society",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "widespread use",
       "widespread concern"

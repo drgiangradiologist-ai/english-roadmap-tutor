@@ -7,6 +7,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "loại trừ (khả năng)",
     "example": "The X-ray helped us rule out a fracture.",
+    "example_vi": "Phim X-quang giúp chúng tôi loại trừ gãy xương.",
+    "note": "rule out: loại một khả năng, một chẩn đoán. exclude: không đưa vào danh sách, nghiên cứu.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "rule out a diagnosis",
       "rule out the possibility"
@@ -21,6 +27,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "giải thích cho; chiếm (tỷ lệ)",
     "example": "Older adults account for half of all admissions.",
+    "example_vi": "Người lớn tuổi chiếm một nửa số ca nhập viện.",
+    "note": "Khi nói tỷ lệ: account for và make up đều được. Nghĩa \"giải thích\" chỉ có account for.",
+    "topic": "health",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "account for the difference",
       "account for 20% of"
@@ -35,6 +47,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "tiến hành, thực hiện",
     "example": "Researchers carried out a survey of 500 patients.",
+    "example_vi": "Các nhà nghiên cứu đã khảo sát 500 bệnh nhân.",
+    "target": "carried out",
+    "note": "carry out dùng rộng: carry out a test, a plan. conduct trang trọng hơn, thường cho nghiên cứu, khảo sát.",
+    "topic": "study",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "carry out a study",
       "carry out an examination"
@@ -49,6 +68,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "chỉ ra, lưu ý",
     "example": "She pointed out a mistake in my report.",
+    "example_vi": "Cô ấy chỉ ra một lỗi trong báo cáo của tôi.",
+    "target": "pointed out",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "point out a problem",
       "point out that"
@@ -63,6 +88,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "nghĩ ra, đưa ra (ý tưởng)",
     "example": "We need to come up with a better plan.",
+    "example_vi": "Chúng ta cần nghĩ ra một kế hoạch tốt hơn.",
+    "topic": "work",
+    "grammar": [
+      "g-comparison",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "come up with an idea",
       "come up with a solution"
@@ -77,6 +108,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "trì hoãn",
     "example": "Don't put off seeing a doctor if the pain continues.",
+    "example_vi": "Đừng trì hoãn việc đi khám nếu vẫn còn đau.",
+    "note": "put off + V-ing: dời lại. call off: huỷ hẳn.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-conditionals",
+      "g-imperatives"
+    ],
     "collocations": [
       "put off a decision",
       "put off a meeting"
@@ -91,6 +130,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "cắt giảm (lượng dùng)",
     "example": "My doctor told me to cut down on salt.",
+    "example_vi": "Bác sĩ bảo tôi giảm ăn muối.",
+    "note": "cut down on: giảm bớt. give up: bỏ hẳn.",
+    "topic": "health",
+    "grammar": [
+      "g-reported-speech",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "cut down on sugar",
       "cut down on smoking"
@@ -105,6 +151,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "ủng hộ, chứng minh; sao lưu",
     "example": "You need evidence to back up your opinion.",
+    "example_vi": "Bạn cần bằng chứng để bảo vệ ý kiến của mình.",
+    "topic": "argument",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "back up a claim",
       "back up your files"
@@ -119,6 +170,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "hỏng; chia nhỏ",
     "example": "My car broke down on the way to work.",
+    "example_vi": "Xe tôi hỏng trên đường đi làm.",
+    "target": "broke down",
+    "note": "break down: hỏng, ngừng chạy. break up: chia tay, tan ra.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "break down a task",
       "negotiations break down"
@@ -133,6 +191,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "gây ra, mang lại",
     "example": "The new law brought about many changes.",
+    "example_vi": "Luật mới đã mang lại nhiều thay đổi.",
+    "target": "brought about",
+    "note": "Trang trọng, nghĩa \"gây ra\" sự thay đổi. bring up: nêu ra, nuôi dạy.",
+    "topic": "society",
+    "grammar": [
+      "g-past-simple",
+      "g-quantifiers"
+    ],
     "collocations": [
       "bring about change",
       "bring about a result"
@@ -147,6 +213,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "nêu ra (vấn đề); nuôi dạy",
     "example": "She brought up an important question at the meeting.",
+    "example_vi": "Cô ấy nêu ra một câu hỏi quan trọng trong cuộc họp.",
+    "target": "brought up",
+    "note": "bring up children: nuôi dạy con. grow up: lớn lên (không có tân ngữ).",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "bring up a topic",
       "bring up children"
@@ -161,6 +234,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "hủy bỏ",
     "example": "They called off the match because of rain.",
+    "example_vi": "Họ huỷ trận đấu vì mưa.",
+    "target": "called off",
+    "note": "call off: huỷ hẳn. put off: dời lại.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple",
+      "g-linkers"
+    ],
     "collocations": [
       "call off a meeting",
       "call off a search"
@@ -175,6 +256,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "đuổi kịp",
     "example": "I missed a week, so I have to catch up with the class.",
+    "example_vi": "Tôi nghỉ một tuần nên phải học bù cho kịp lớp.",
+    "note": "catch up with: đang chậm và đuổi cho kịp. keep up with: giữ cho không bị tụt lại.",
+    "topic": "study",
+    "grammar": [
+      "g-basic-modals",
+      "g-linkers"
+    ],
     "collocations": [
       "catch up with friends",
       "catch up with work"
@@ -189,6 +277,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "tình cờ gặp, bắt gặp",
     "example": "I came across an interesting article yesterday.",
+    "example_vi": "Hôm qua tôi tình cờ thấy một bài báo thú vị.",
+    "target": "came across",
+    "note": "come across: tình cờ gặp. find out: biết được thông tin.",
+    "topic": "study",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "come across a word",
       "come across a problem"
@@ -203,6 +298,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "đương đầu, xoay xở với",
     "example": "How do you cope with stress at work?",
+    "example_vi": "Bạn đối phó với căng thẳng trong công việc thế nào?",
+    "note": "cope with: xoay xở được với chuyện khó. deal with: xử lý, giải quyết.",
+    "topic": "mind",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "cope with pressure",
       "cope with change"
@@ -217,6 +318,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "giải quyết, xử lý",
     "example": "Nurses deal with emergencies every day.",
+    "example_vi": "Các y tá xử lý tình huống khẩn cấp mỗi ngày.",
+    "note": "deal with: xử lý. cope with: chịu đựng và xoay xở được.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "deal with a problem",
       "deal with patients"
@@ -231,6 +338,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "rốt cuộc, kết cục",
     "example": "We missed the train and ended up taking a taxi.",
+    "example_vi": "Chúng tôi lỡ tàu và rốt cuộc phải đi taxi.",
+    "target": "ended up",
+    "note": "end up + V-ing: ended up taking.",
+    "topic": "daily",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-past-simple"
+    ],
     "collocations": [
       "end up in hospital",
       "end up doing"
@@ -245,6 +360,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "tìm ra, hiểu ra",
     "example": "I can't figure out how to use this machine.",
+    "example_vi": "Tôi không tài nào hiểu ra cách dùng cái máy này.",
+    "note": "figure out: tự suy nghĩ mà ra. find out: biết được nhờ hỏi, tra cứu.",
+    "topic": "daily",
+    "grammar": [
+      "g-basic-modals",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "figure out a problem",
       "figure out why"
@@ -259,6 +381,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "điền vào",
     "example": "Please fill in this form before the scan.",
+    "example_vi": "Vui lòng điền vào mẫu này trước khi chụp.",
+    "topic": "health",
+    "grammar": [
+      "g-imperatives"
+    ],
     "collocations": [
       "fill in a form",
       "fill in the gaps"
@@ -273,6 +400,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "tìm ra, biết được",
     "example": "We need to find out what caused the pain.",
+    "example_vi": "Chúng ta cần tìm ra nguyên nhân gây đau.",
+    "note": "find out: biết được thông tin. find: tìm thấy đồ vật. figure out: tự suy ra.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "find out the truth",
       "find out more"
@@ -287,6 +420,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "vượt qua, khỏi (bệnh)",
     "example": "It took me two weeks to get over the flu.",
+    "example_vi": "Tôi mất hai tuần mới khỏi cúm.",
+    "note": "get over: khỏi bệnh, hết buồn. overcome: vượt qua bằng nỗ lực.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "get over an illness",
       "get over a shock"
@@ -301,6 +440,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "từ bỏ",
     "example": "My father gave up smoking ten years ago.",
+    "example_vi": "Bố tôi bỏ thuốc lá mười năm trước.",
+    "target": "gave up",
+    "note": "give up + V-ing: bỏ hẳn.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-past-simple"
+    ],
     "collocations": [
       "give up hope",
       "give up a job"
@@ -315,6 +462,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "trải qua; xem kỹ",
     "example": "She is going through a difficult time.",
+    "example_vi": "Cô ấy đang trải qua giai đoạn khó khăn.",
+    "target": "going through",
+    "note": "go through: trải qua, thân mật. undergo: trang trọng, cho điều trị.",
+    "topic": "mind",
+    "grammar": [
+      "g-present-continuous"
+    ],
     "collocations": [
       "go through a process",
       "go through the details"
@@ -329,6 +483,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "nộp",
     "example": "You must hand in your report by Friday.",
+    "example_vi": "Bạn phải nộp báo cáo trước thứ Sáu.",
+    "note": "hand in: nộp. hand out: phát ra.",
+    "topic": "study",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "hand in homework",
       "hand in your notice"
@@ -343,6 +503,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "theo kịp",
     "example": "It's hard to keep up with new research.",
+    "example_vi": "Rất khó theo kịp các nghiên cứu mới.",
+    "note": "keep up with: giữ cho không tụt lại. catch up with: đuổi theo khi đã chậm.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "keep up with the news",
       "keep up with demand"
@@ -357,6 +523,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "dẫn đến",
     "example": "Smoking can lead to lung cancer.",
+    "example_vi": "Hút thuốc có thể dẫn đến ung thư phổi.",
+    "note": "\"to\" là giới từ: lead to + danh từ / V-ing.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "lead to problems",
       "lead to a conclusion"
@@ -371,6 +544,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "bỏ sót, bỏ ra",
     "example": "You left out an important detail in the report.",
+    "example_vi": "Bạn đã bỏ sót một chi tiết quan trọng trong báo cáo.",
+    "target": "left out",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "leave out a word",
       "feel left out"
@@ -385,6 +564,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "chăm sóc",
     "example": "Who looks after your children when you work?",
+    "example_vi": "Ai chăm con cho bạn khi bạn đi làm?",
+    "target": "looks after",
+    "note": "look after = take care of. look for: tìm. look at: nhìn.",
+    "topic": "daily",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "look after a patient",
       "look after yourself"
@@ -399,6 +585,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "tìm kiếm",
     "example": "I am looking for my glasses.",
+    "example_vi": "Tôi đang tìm kính của mình.",
+    "target": "looking for",
+    "note": "look for: quá trình tìm. find: tìm thấy.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-continuous"
+    ],
     "collocations": [
       "look for a job",
       "look for signs of"
@@ -413,6 +606,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "mong chờ",
     "example": "I look forward to hearing from you.",
+    "example_vi": "Tôi mong nhận được hồi âm của anh/chị.",
+    "note": "\"to\" là giới từ: look forward to hearing, không phải \"to hear\".",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "look forward to seeing",
       "look forward to the weekend"
@@ -427,6 +626,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "xem xét, điều tra",
     "example": "We will look into the problem right away.",
+    "example_vi": "Chúng tôi sẽ xem xét vấn đề ngay.",
+    "note": "look into: tìm hiểu, điều tra. Thân mật hơn investigate.",
+    "topic": "work",
+    "grammar": [
+      "g-will"
+    ],
     "collocations": [
       "look into a matter",
       "look into a complaint"
@@ -441,6 +646,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "bịa ra; chiếm, tạo thành",
     "example": "Women make up 60 per cent of our staff.",
+    "example_vi": "Phụ nữ chiếm 60 phần trăm nhân viên của chúng tôi.",
+    "note": "Nghĩa \"chiếm\": A makes up 60% of B, hoặc B is made up of A.",
+    "topic": "society",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "make up a story",
       "make up your mind"
@@ -455,6 +666,13 @@
     "ipa_source": "unverified",
     "meaning_vi": "nhặt, đón; học lỏm được",
     "example": "I'll pick you up at the airport.",
+    "example_vi": "Tôi sẽ đón bạn ở sân bay.",
+    "target": "pick … up",
+    "note": "Đại từ phải đứng giữa: pick you up, không phải \"pick up you\".",
+    "topic": "daily",
+    "grammar": [
+      "g-will"
+    ],
     "collocations": [
       "pick up a language",
       "pick up the phone"
@@ -469,6 +687,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "hết, cạn kiệt",
     "example": "We have run out of clean gloves.",
+    "example_vi": "Chúng tôi đã hết găng tay sạch.",
+    "topic": "work",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "run out of time",
       "run out of money"
@@ -483,6 +706,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "thiết lập, thành lập",
     "example": "They set up a new clinic in the village.",
+    "example_vi": "Họ đã mở một phòng khám mới ở làng.",
+    "note": "set up: lập ra, lắp đặt. Danh từ viết liền: setup.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "set up a business",
       "set up a meeting"
@@ -497,6 +726,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "giải quyết, sắp xếp",
     "example": "I need to sort out my papers.",
+    "example_vi": "Tôi cần sắp xếp lại giấy tờ.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "sort out a problem",
       "get sorted out"
@@ -511,6 +745,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "viết tắt của, tượng trưng cho",
     "example": "What does MRI stand for?",
+    "example_vi": "MRI là viết tắt của gì?",
+    "topic": "health",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "stand for a principle",
       "stand for something"
@@ -525,6 +764,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "tiếp quản",
     "example": "Dr Minh will take over from me at six.",
+    "example_vi": "Bác sĩ Minh sẽ thay ca cho tôi lúc sáu giờ.",
+    "note": "take over: tiếp quản. overtake: vượt xe.",
+    "topic": "work",
+    "grammar": [
+      "g-will"
+    ],
     "collocations": [
       "take over a company",
       "take over a role"
@@ -539,6 +784,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "bắt đầu (sở thích); chiếm chỗ",
     "example": "He took up swimming after his operation.",
+    "example_vi": "Ông ấy bắt đầu tập bơi sau ca mổ.",
+    "target": "took up",
+    "note": "take up + V-ing: bắt đầu một sở thích. give up: từ bỏ.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "take up a hobby",
       "take up space"
@@ -553,6 +806,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "từ chối; vặn nhỏ",
     "example": "She turned down the job because of the salary.",
+    "example_vi": "Cô ấy từ chối công việc vì mức lương.",
+    "target": "turned down",
+    "note": "turn down: từ chối, thân mật hơn decline, refuse.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple",
+      "g-linkers"
+    ],
     "collocations": [
       "turn down an offer",
       "turn down the volume"
@@ -567,6 +828,14 @@
     "ipa_source": "unverified",
     "meaning_vi": "hóa ra là",
     "example": "The lump turned out to be harmless.",
+    "example_vi": "Khối u hoá ra là lành tính.",
+    "target": "turned out",
+    "note": "turn out to be: hoá ra là. end up: rốt cuộc rơi vào tình trạng nào.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-past-simple"
+    ],
     "collocations": [
       "turn out well",
       "turn out to be"

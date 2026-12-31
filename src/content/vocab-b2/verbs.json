@@ -6,6 +6,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "đánh giá, thẩm định",
     "example": "The team assessed the patient's condition before surgery.",
+    "example_vi": "Nhóm đã đánh giá tình trạng của bệnh nhân trước ca mổ.",
+    "note": "assess: xem xét rồi nhận định mức độ (rủi ro, tình trạng). evaluate: cân nhắc giá trị, hiệu quả. estimate: ước tính con số.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "assess the risk",
       "assess the damage"
@@ -24,6 +30,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "phân biệt",
     "example": "It can be hard to distinguish a cold from the flu.",
+    "example_vi": "Đôi khi khó phân biệt cảm lạnh với cúm.",
+    "note": "Đi với \"A from B\" hoặc \"between A and B\". Trang trọng hơn \"tell the difference\".",
+    "topic": "argument",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-basic-modals"
+    ],
     "collocations": [
       "distinguish clearly",
       "distinguish between fact and opinion"
@@ -43,6 +56,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "góp phần, đóng góp",
     "example": "Lack of sleep contributes to poor concentration.",
+    "example_vi": "Thiếu ngủ góp phần làm giảm khả năng tập trung.",
+    "note": "Đi với \"to + danh từ / V-ing\": contribute to solving the problem, không phải \"to solve\".",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "contribute to a problem",
       "contribute ideas"
@@ -62,6 +81,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "dựa vào, tin cậy vào",
     "example": "Many older people rely on public transport.",
+    "example_vi": "Nhiều người lớn tuổi phụ thuộc vào phương tiện công cộng.",
+    "note": "Luôn có \"on\": rely on somebody. depend on dùng rộng hơn, cả nghĩa \"tuỳ vào\".",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple",
+      "g-quantifiers"
+    ],
     "collocations": [
       "rely heavily on",
       "rely on evidence"
@@ -81,6 +107,13 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "trải qua (điều trị, thay đổi)",
     "example": "She underwent surgery on her knee last month.",
+    "example_vi": "Tháng trước cô ấy đã phải phẫu thuật đầu gối.",
+    "target": "underwent",
+    "note": "Trang trọng, dùng cho điều trị hoặc thay đổi lớn, không có \"to\": undergo surgery. go through thân mật hơn.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "undergo treatment",
       "undergo a major change"
@@ -95,6 +128,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "loại trừ, không bao gồm",
     "example": "Two patients were excluded from the study.",
+    "example_vi": "Hai bệnh nhân đã bị loại khỏi nghiên cứu.",
+    "note": "exclude from: không đưa vào. Loại trừ một chẩn đoán thì thường nói rule out.",
+    "topic": "study",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "exclude a possibility",
       "exclude from the analysis"
@@ -114,6 +153,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "hồi phục, bình phục",
     "example": "He is still recovering from a serious illness.",
+    "example_vi": "Anh ấy vẫn đang hồi phục sau một cơn bệnh nặng.",
+    "note": "Đi với \"from\". Danh từ là recovery.",
+    "topic": "health",
+    "grammar": [
+      "g-present-continuous"
+    ],
     "collocations": [
       "recover fully",
       "recover from an injury"
@@ -132,6 +177,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "hấp thụ; tiếp thu",
     "example": "Plants absorb water through their roots.",
+    "example_vi": "Cây hấp thụ nước qua rễ.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "absorb information",
       "absorb heat"
@@ -150,6 +200,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "đi kèm, đi cùng",
     "example": "The fever was accompanied by a dry cough.",
+    "example_vi": "Cơn sốt đi kèm với ho khan.",
+    "note": "Không thêm \"with\" ở thể chủ động: She accompanied me, không phải \"accompanied with me\".",
+    "topic": "health",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "accompany a patient",
       "accompanied by"
@@ -167,6 +223,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "đạt được, thu được",
     "example": "She acquired new skills during her training.",
+    "example_vi": "Cô ấy đã học được những kỹ năng mới trong thời gian đào tạo.",
+    "note": "acquire: có được dần dần (kỹ năng, kiến thức). obtain: xin hoặc lấy được (giấy phép, thông tin).",
+    "topic": "study",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "acquire knowledge",
       "acquire a skill"
@@ -184,6 +246,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "thích nghi, điều chỉnh",
     "example": "It took me a month to adapt to the night shift.",
+    "example_vi": "Tôi mất một tháng để thích nghi với ca đêm.",
+    "note": "adapt: thay đổi bản thân hoặc thiết kế cho hợp hoàn cảnh. adjust: chỉnh một chút. adopt: áp dụng hoặc nhận nuôi.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "adapt quickly",
       "adapt to change"
@@ -202,6 +270,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "điều chỉnh",
     "example": "You can adjust the brightness of the screen.",
+    "example_vi": "Bạn có thể điều chỉnh độ sáng của màn hình.",
+    "note": "adjust: chỉnh một chút cho vừa. adapt: thay đổi để thích nghi. modify: sửa một phần thiết kế, kế hoạch.",
+    "topic": "daily",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "adjust the settings",
       "adjust the dose"
@@ -220,6 +294,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "áp dụng, thông qua; nhận nuôi",
     "example": "The hospital has adopted a new policy.",
+    "example_vi": "Bệnh viện đã áp dụng một chính sách mới.",
+    "note": "Dễ nhầm với adapt (thích nghi) vì chỉ khác một chữ.",
+    "topic": "work",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "adopt an approach",
       "adopt a child"
@@ -237,6 +317,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "thay đổi, sửa đổi",
     "example": "This medicine can alter your sense of taste.",
+    "example_vi": "Thuốc này có thể làm thay đổi vị giác của bạn.",
+    "note": "Trang trọng hơn change, thường là thay đổi một phần.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "alter the plan",
       "alter dramatically"
@@ -254,6 +340,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "lường trước, dự đoán",
     "example": "We don't anticipate any serious problems.",
+    "example_vi": "Chúng tôi không lường trước vấn đề nghiêm trọng nào.",
+    "note": "anticipate: đoán trước và chuẩn bị. expect: nghĩ là sẽ xảy ra. predict: nói trước dựa trên dữ liệu.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "anticipate problems",
       "widely anticipated"
@@ -271,6 +363,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "bổ nhiệm",
     "example": "Dr Lee was appointed as head of the department.",
+    "example_vi": "Bác sĩ Lee đã được bổ nhiệm làm trưởng khoa.",
+    "topic": "work",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "appoint a manager",
       "newly appointed"
@@ -288,6 +385,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "phân công, giao",
     "example": "Each student is assigned to a mentor.",
+    "example_vi": "Mỗi sinh viên được phân cho một người hướng dẫn.",
+    "topic": "study",
+    "grammar": [
+      "g-passive",
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "assign a task",
       "assign a role"
@@ -305,6 +408,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "cho rằng, giả định",
     "example": "I assumed that the clinic was open.",
+    "example_vi": "Tôi cứ nghĩ là phòng khám mở cửa.",
+    "note": "assume: cho là đúng dù chưa có bằng chứng. suppose nhẹ hơn, hay dùng khi nói chuyện.",
+    "topic": "argument",
+    "grammar": [
+      "g-sequence-of-tenses"
+    ],
     "collocations": [
       "assume responsibility",
       "wrongly assume"
@@ -322,6 +431,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "gắn, đính kèm",
     "example": "Please attach your CV to the email.",
+    "example_vi": "Vui lòng đính kèm CV của bạn vào email.",
+    "topic": "work",
+    "grammar": [
+      "g-imperatives"
+    ],
     "collocations": [
       "attach a file",
       "attach importance to"
@@ -339,6 +453,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "ghi lại, nắm bắt; bắt giữ",
     "example": "The camera captured the exact moment.",
+    "example_vi": "Máy ảnh đã ghi lại đúng khoảnh khắc đó.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "capture an image",
       "capture attention"
@@ -356,6 +475,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "làm rõ",
     "example": "Could you clarify the last point, please?",
+    "example_vi": "Anh/chị có thể làm rõ ý cuối cùng được không ạ?",
+    "topic": "argument",
+    "grammar": [
+      "g-basic-modals",
+      "g-questions"
+    ],
     "collocations": [
       "clarify the situation",
       "clarify a point"
@@ -373,6 +498,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "sụp đổ; ngã quỵ",
     "example": "The old bridge collapsed after the storm.",
+    "example_vi": "Cây cầu cũ sập sau cơn bão.",
+    "note": "Không dùng bị động cho nghĩa \"sập\": The bridge collapsed, không phải \"was collapsed\".",
+    "topic": "society",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "collapse suddenly",
       "a collapsed lung"
@@ -390,6 +521,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "cam kết; phạm (tội)",
     "example": "The government has committed to building more schools.",
+    "example_vi": "Chính phủ đã cam kết xây thêm trường học.",
+    "note": "commit to + V-ing: commit to building. commit a crime là phạm tội.",
+    "topic": "society",
+    "grammar": [
+      "g-present-perfect-basic",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "commit a crime",
       "commit to a goal"
@@ -407,6 +545,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "bù đắp, bồi thường",
     "example": "Nothing can compensate for the loss of a friend.",
+    "example_vi": "Không gì có thể bù đắp cho sự mất mát một người bạn.",
+    "topic": "mind",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "compensate for a loss",
       "fully compensate"
@@ -424,6 +567,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "kết luận, kết thúc",
     "example": "The study concluded that the drug was safe.",
+    "example_vi": "Nghiên cứu kết luận rằng thuốc này an toàn.",
+    "topic": "study",
+    "grammar": [
+      "g-reported-speech",
+      "g-sequence-of-tenses"
+    ],
     "collocations": [
       "conclude a meeting",
       "conclude from the data"
@@ -442,6 +591,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "tiến hành, thực hiện",
     "example": "We conducted interviews with fifty nurses.",
+    "example_vi": "Chúng tôi đã phỏng vấn năm mươi y tá.",
+    "note": "conduct và carry out cùng nghĩa \"tiến hành\". conduct trang trọng hơn, hay gặp trong bài nghiên cứu.",
+    "topic": "study",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "conduct a survey",
       "conduct research"
@@ -460,6 +615,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "xác nhận",
     "example": "The biopsy confirmed the diagnosis.",
+    "example_vi": "Kết quả sinh thiết đã khẳng định chẩn đoán.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "confirm a booking",
       "confirm the diagnosis"
@@ -477,6 +637,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "bao gồm",
     "example": "The course consists of ten short lessons.",
+    "example_vi": "Khoá học gồm mười bài học ngắn.",
+    "note": "consist of không dùng tiếp diễn và không dùng bị động: không nói \"is consisted of\".",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "consist mainly of",
       "consist entirely of"
@@ -491,6 +657,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "hỏi ý kiến, tham khảo",
     "example": "You should consult your doctor about the side effects.",
+    "example_vi": "Bạn nên hỏi bác sĩ về các tác dụng phụ.",
+    "note": "consult đi thẳng với tân ngữ: consult a doctor, không cần \"with\".",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "consult a specialist",
       "consult a dictionary"
@@ -509,6 +681,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "tiêu thụ; ăn, uống",
     "example": "This machine consumes a lot of electricity.",
+    "example_vi": "Chiếc máy này tiêu thụ rất nhiều điện.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple",
+      "g-quantifiers"
+    ],
     "collocations": [
       "consume energy",
       "consume alcohol"
@@ -527,6 +705,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "chuyển đổi",
     "example": "They converted the garage into a small office.",
+    "example_vi": "Họ đã cải tạo nhà để xe thành một văn phòng nhỏ.",
+    "note": "convert A into B: đổi công dụng hoặc định dạng. transform: thay đổi lớn, thấy rõ.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "convert files",
       "convert into"
@@ -545,6 +729,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "thuyết phục",
     "example": "She convinced me to see a specialist.",
+    "example_vi": "Cô ấy đã thuyết phục tôi đi khám bác sĩ chuyên khoa.",
+    "note": "convince: làm cho ai tin. persuade: làm cho ai chịu làm. Hiện nay cả hai đều đi được với \"sb to do sth\".",
+    "topic": "mind",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "convince the public",
       "be fully convinced"
@@ -563,6 +753,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "giảm sút; từ chối",
     "example": "The number of cases has declined this year.",
+    "example_vi": "Số ca bệnh đã giảm trong năm nay.",
+    "note": "Nghĩa \"từ chối\" thì trang trọng và lịch sự hơn turn down, refuse.",
+    "topic": "study",
+    "grammar": [
+      "g-present-perfect-basic",
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "decline sharply",
       "decline an offer"
@@ -580,6 +777,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "chứng minh, thể hiện",
     "example": "The images demonstrate a small fracture.",
+    "example_vi": "Các hình ảnh cho thấy một chỗ gãy nhỏ.",
+    "note": "demonstrate: chứng minh, cho thấy rõ. Trang trọng hơn show.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "demonstrate a skill",
       "clearly demonstrate"
@@ -597,6 +800,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "phủ nhận, từ chối",
     "example": "He denied making a mistake.",
+    "example_vi": "Anh ấy phủ nhận việc mắc lỗi.",
+    "note": "deny + V-ing: nói là mình không làm. refuse + to V: không chịu làm.",
+    "topic": "mind",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "deny an accusation",
       "deny access"
@@ -614,6 +823,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "bắt nguồn từ, thu được từ",
     "example": "Many medical words derive from Latin.",
+    "example_vi": "Nhiều từ y khoa bắt nguồn từ tiếng Latinh.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple",
+      "g-quantifiers"
+    ],
     "collocations": [
       "derive pleasure from",
       "derived from"
@@ -632,6 +847,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "phát hiện",
     "example": "The test can detect cancer at an early stage.",
+    "example_vi": "Xét nghiệm có thể phát hiện ung thư ở giai đoạn sớm.",
+    "note": "detect: tìm ra thứ khó thấy (bằng máy, xét nghiệm). discover: tìm ra điều chưa ai biết. notice: để ý thấy.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "detect a change",
       "detect early"
@@ -651,6 +872,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "xác định, quyết định",
     "example": "We need to determine the cause of the pain.",
+    "example_vi": "Chúng ta cần xác định nguyên nhân gây đau.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "determine the cause",
       "determine whether"
@@ -669,6 +895,13 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "dành (thời gian, công sức) cho",
     "example": "He devotes two hours a day to studying.",
+    "example_vi": "Anh ấy dành hai tiếng mỗi ngày để học.",
+    "note": "devote time to + V-ing: \"to\" ở đây là giới từ, nên không nói \"to study\".",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-present-simple"
+    ],
     "collocations": [
       "devote time to",
       "devote energy to"
@@ -687,6 +920,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "khác với",
     "example": "The two scans differ in quality.",
+    "example_vi": "Hai lần chụp khác nhau về chất lượng.",
+    "note": "differ là động từ, different là tính từ: They differ / They are different, không nói \"are differ\".",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "differ widely",
       "differ from"
@@ -705,6 +944,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "chi phối, thống trị",
     "example": "One topic dominated the whole meeting.",
+    "example_vi": "Một chủ đề đã chi phối cả cuộc họp.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "dominate the market",
       "dominate a conversation"
@@ -723,6 +967,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "loại bỏ",
     "example": "We can't eliminate the risk completely.",
+    "example_vi": "Chúng ta không thể loại bỏ hoàn toàn rủi ro.",
+    "note": "eliminate: xoá bỏ hẳn. reduce: chỉ làm giảm bớt.",
+    "topic": "work",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "eliminate errors",
       "eliminate waste"
@@ -740,6 +990,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "xuất hiện, nổi lên",
     "example": "New evidence has emerged from the study.",
+    "example_vi": "Bằng chứng mới đã xuất hiện từ nghiên cứu.",
+    "topic": "study",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "emerge from",
       "emerge as a leader"
@@ -758,6 +1013,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nhấn mạnh",
     "example": "The doctor emphasized the importance of sleep.",
+    "example_vi": "Bác sĩ nhấn mạnh tầm quan trọng của giấc ngủ.",
+    "note": "Không thêm \"on\" sau động từ: emphasize the need. Danh từ thì có: put emphasis on.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "emphasize the need for",
       "strongly emphasize"
@@ -776,6 +1037,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "gặp phải, bắt gặp",
     "example": "We encountered several problems on the way.",
+    "example_vi": "Chúng tôi gặp vài trở ngại trên đường đi.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple",
+      "g-quantifiers"
+    ],
     "collocations": [
       "encounter difficulties",
       "encounter resistance"
@@ -793,6 +1060,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "nâng cao, tăng cường",
     "example": "Contrast is used to enhance the image.",
+    "example_vi": "Chất tương phản được dùng để làm rõ hình ảnh hơn.",
+    "note": "enhance: làm cho thứ vốn tốt trở nên tốt hơn. improve dùng được cả với thứ đang kém.",
+    "topic": "health",
+    "grammar": [
+      "g-passive",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "enhance performance",
       "enhance quality"
@@ -810,6 +1084,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "đảm bảo",
     "example": "Please ensure that all doors are locked.",
+    "example_vi": "Vui lòng đảm bảo mọi cửa đều đã khoá.",
+    "note": "ensure: đảm bảo. assure sb: trấn an ai. insure: mua bảo hiểm.",
+    "topic": "work",
+    "grammar": [
+      "g-imperatives",
+      "g-passive"
+    ],
     "collocations": [
       "ensure safety",
       "ensure quality"
@@ -824,6 +1105,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "ước tính",
     "example": "The cost is estimated at two million dollars.",
+    "example_vi": "Chi phí ước tính là hai triệu đô la.",
+    "note": "Động từ đọc đuôi /meɪt/, danh từ đọc đuôi /mət/.",
+    "topic": "work",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "estimate the size",
       "estimate the cost"
@@ -842,6 +1129,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "đánh giá",
     "example": "We need to evaluate the results carefully.",
+    "example_vi": "Chúng ta cần đánh giá kỹ các kết quả.",
+    "note": "evaluate: cân nhắc giá trị, hiệu quả sau khi có dữ liệu. assess: nhận định mức độ, tình trạng.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "evaluate the evidence",
       "evaluate performance"
@@ -859,6 +1152,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "vượt quá",
     "example": "The total cost must not exceed the budget.",
+    "example_vi": "Tổng chi phí không được vượt quá ngân sách.",
+    "topic": "work",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "exceed the limit",
       "exceed expectations"
@@ -877,6 +1175,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "mở rộng, giãn nở",
     "example": "The company plans to expand into Asia.",
+    "example_vi": "Công ty dự định mở rộng sang châu Á.",
+    "note": "expand: to ra về quy mô, thể tích. extend: kéo dài thêm về thời gian, chiều dài.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "expand rapidly",
       "expand a business"
@@ -894,6 +1198,12 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "để tiếp xúc với; phơi bày",
     "example": "Staff should not be exposed to unnecessary radiation.",
+    "example_vi": "Nhân viên không nên tiếp xúc với bức xạ khi không cần thiết.",
+    "topic": "health",
+    "grammar": [
+      "g-passive",
+      "g-basic-modals"
+    ],
     "collocations": [
       "expose to risk",
       "exposed to radiation"
@@ -911,6 +1221,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "kéo dài, mở rộng",
     "example": "They extended the deadline by one week.",
+    "example_vi": "Họ đã gia hạn thời hạn thêm một tuần.",
+    "note": "extend: kéo dài thêm. expand: mở rộng quy mô.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "extend a visa",
       "extend beyond"
@@ -930,6 +1246,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "minh họa",
     "example": "This case illustrates the problem very well.",
+    "example_vi": "Trường hợp này minh hoạ vấn đề rất rõ.",
+    "topic": "argument",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "illustrate a point",
       "clearly illustrate"
@@ -947,6 +1268,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "ngụ ý, hàm ý",
     "example": "His tone implied that he was not happy.",
+    "example_vi": "Giọng nói của anh ấy hàm ý rằng anh ấy không vui.",
+    "note": "Người nói imply (ngụ ý), người nghe infer (suy ra).",
+    "topic": "mind",
+    "grammar": [
+      "g-sequence-of-tenses"
+    ],
     "collocations": [
       "strongly imply",
       "as the name implies"
@@ -965,6 +1292,11 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "áp đặt",
     "example": "The city imposed a limit on car use.",
+    "example_vi": "Thành phố đã áp đặt giới hạn sử dụng ô tô.",
+    "topic": "society",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "impose a ban",
       "impose restrictions"
@@ -982,6 +1314,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "cho thấy, chỉ ra",
     "example": "The results indicate that the treatment works.",
+    "example_vi": "Kết quả cho thấy phương pháp điều trị có hiệu quả.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "indicate a problem",
       "clearly indicate"
@@ -1001,6 +1338,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "khăng khăng, nhất quyết",
     "example": "She insisted on paying for the meal.",
+    "example_vi": "Cô ấy nhất quyết đòi trả tiền bữa ăn.",
+    "note": "insist on + V-ing. \"insist that he pay\" dùng động từ nguyên mẫu (thức giả định).",
+    "topic": "mind",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "insist on doing",
       "insist that"
@@ -1019,6 +1362,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "diễn giải, hiểu là",
     "example": "It takes years to learn to interpret a scan.",
+    "example_vi": "Phải mất nhiều năm mới học được cách đọc phim chụp.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "interpret the results",
       "interpret data"
@@ -1037,6 +1385,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "điều tra, khảo sát",
     "example": "Police are investigating the cause of the fire.",
+    "example_vi": "Cảnh sát đang điều tra nguyên nhân vụ cháy.",
+    "topic": "society",
+    "grammar": [
+      "g-present-continuous",
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "investigate a claim",
       "fully investigate"
@@ -1055,6 +1409,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "biện minh, chứng minh là đúng",
     "example": "How can you justify spending so much money?",
+    "example_vi": "Làm sao bạn có thể biện minh cho việc tiêu nhiều tiền như vậy?",
+    "topic": "argument",
+    "grammar": [
+      "g-questions",
+      "g-gerund-infinitive",
+      "g-basic-modals"
+    ],
     "collocations": [
       "justify a decision",
       "justify the cost"
@@ -1073,6 +1434,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "duy trì, bảo dưỡng",
     "example": "Regular exercise helps you maintain a healthy weight.",
+    "example_vi": "Tập thể dục đều đặn giúp bạn giữ cân nặng hợp lý.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "maintain a balance",
       "maintain contact"
@@ -1090,6 +1456,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "chỉnh sửa, điều chỉnh",
     "example": "We modified the plan after the first test.",
+    "example_vi": "Chúng tôi đã chỉnh sửa kế hoạch sau lần thử đầu tiên.",
+    "note": "modify: sửa một phần để tốt hơn. alter: thay đổi nói chung. adjust: chỉnh nhẹ cho vừa.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "modify behaviour",
       "slightly modify"
@@ -1107,6 +1479,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "theo dõi",
     "example": "Nurses monitored his heart rate all night.",
+    "example_vi": "Các y tá theo dõi nhịp tim của anh ấy suốt đêm.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "monitor progress",
       "closely monitor"
@@ -1124,6 +1501,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "bỏ bê, sao nhãng",
     "example": "Don't neglect your health when you are busy.",
+    "example_vi": "Đừng bỏ bê sức khoẻ khi bạn bận rộn.",
+    "topic": "health",
+    "grammar": [
+      "g-imperatives"
+    ],
     "collocations": [
       "neglect a duty",
       "neglect to mention"
@@ -1142,6 +1524,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "có được, thu được",
     "example": "You must obtain written permission first.",
+    "example_vi": "Bạn phải xin được giấy phép bằng văn bản trước.",
+    "note": "Trang trọng hơn get, thường là thứ phải xin hoặc nỗ lực mới có.",
+    "topic": "work",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "obtain information",
       "obtain consent"
@@ -1159,6 +1547,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "chiếm giữ, chiếm (chỗ, thời gian)",
     "example": "All the beds on the ward are occupied.",
+    "example_vi": "Tất cả giường trong khoa đều đã có người nằm.",
+    "topic": "health",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "occupy a position",
       "occupy space"
@@ -1177,6 +1570,14 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "vượt qua",
     "example": "He overcame his fear of speaking in public.",
+    "example_vi": "Anh ấy đã vượt qua nỗi sợ nói trước đám đông.",
+    "target": "overcame",
+    "note": "overcome: vượt qua khó khăn, nỗi sợ bằng nỗ lực. get over: hết bệnh, hết buồn.",
+    "topic": "mind",
+    "grammar": [
+      "g-past-simple",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "overcome a problem",
       "overcome fear"
@@ -1191,6 +1592,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "tham gia",
     "example": "Over 200 patients participated in the trial.",
+    "example_vi": "Hơn 200 bệnh nhân đã tham gia thử nghiệm.",
+    "note": "Đi với \"in\". Trang trọng hơn take part in; join thì không có \"in\" khi nói về nhóm.",
+    "topic": "study",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "participate actively",
       "participate in a study"
@@ -1209,6 +1616,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nhận thức, cảm nhận",
     "example": "Many people perceive the job as stressful.",
+    "example_vi": "Nhiều người xem công việc này là căng thẳng.",
+    "topic": "mind",
+    "grammar": [
+      "g-present-simple",
+      "g-quantifiers"
+    ],
     "collocations": [
       "perceive a difference",
       "widely perceived"
@@ -1226,6 +1639,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "thuyết phục",
     "example": "I persuaded him to stop smoking.",
+    "example_vi": "Tôi đã thuyết phục anh ấy bỏ thuốc lá.",
+    "note": "persuade: làm cho ai chịu làm việc gì. convince: làm cho ai tin điều gì.",
+    "topic": "mind",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "persuade a friend",
       "easily persuaded"
@@ -1244,6 +1663,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "dự đoán",
     "example": "It is difficult to predict the outcome.",
+    "example_vi": "Khó mà đoán trước được kết quả.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "predict the future",
       "accurately predict"
@@ -1262,6 +1686,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "bảo tồn, giữ gìn",
     "example": "We must preserve these old buildings.",
+    "example_vi": "Chúng ta phải giữ gìn những toà nhà cổ này.",
+    "topic": "society",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "preserve food",
       "preserve the environment"
@@ -1280,6 +1709,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "cấm",
     "example": "Smoking is prohibited in the hospital.",
+    "example_vi": "Cấm hút thuốc trong bệnh viện.",
+    "note": "Trang trọng, hay gặp trên biển báo. Cấu trúc: prohibit sb from + V-ing. forbid sb to V.",
+    "topic": "society",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "strictly prohibited",
       "prohibit the use of"
@@ -1297,6 +1732,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "thúc đẩy; thăng chức",
     "example": "The campaign promotes healthy eating.",
+    "example_vi": "Chiến dịch này khuyến khích ăn uống lành mạnh.",
+    "topic": "society",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "promote health",
       "get promoted"
@@ -1314,6 +1754,12 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "đề xuất",
     "example": "They proposed changing the opening hours.",
+    "example_vi": "Họ đề xuất thay đổi giờ mở cửa.",
+    "note": "propose: đề xuất chính thức. suggest: gợi ý thông thường.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "propose a solution",
       "propose a plan"
@@ -1331,6 +1777,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "theo đuổi",
     "example": "She decided to pursue a career in medicine.",
+    "example_vi": "Cô ấy quyết định theo đuổi sự nghiệp y khoa.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "pursue a career",
       "pursue a goal"
@@ -1348,6 +1799,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "điều chỉnh, quản lý",
     "example": "Hormones regulate many body functions.",
+    "example_vi": "Hormone điều hoà nhiều chức năng của cơ thể.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "regulate temperature",
       "strictly regulated"
@@ -1366,6 +1822,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "khôi phục",
     "example": "Surgery restored his sight.",
+    "example_vi": "Ca phẫu thuật đã giúp ông ấy nhìn lại được.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "restore order",
       "restore confidence"
@@ -1383,6 +1844,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "hạn chế",
     "example": "Access is restricted to hospital staff.",
+    "example_vi": "Chỉ nhân viên bệnh viện mới được vào.",
+    "note": "restrict: giới hạn bằng quy định. prohibit: cấm hẳn.",
+    "topic": "work",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "restrict access",
       "restrict movement"
@@ -1401,6 +1868,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "tiết lộ, cho thấy",
     "example": "The X-ray revealed a crack in the bone.",
+    "example_vi": "Phim X-quang cho thấy một vết nứt trong xương.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "reveal a secret",
       "reveal the truth"
@@ -1419,6 +1891,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "kích thích, thúc đẩy",
     "example": "The light stimulates plant growth.",
+    "example_vi": "Ánh sáng kích thích cây phát triển.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "stimulate growth",
       "stimulate interest"
@@ -1437,6 +1914,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "thay thế",
     "example": "You can substitute oil for butter.",
+    "example_vi": "Bạn có thể dùng dầu thay cho bơ.",
+    "note": "substitute A for B: dùng A thay cho B. replace B with A: thứ tự ngược lại.",
+    "topic": "daily",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "substitute for",
       "substitute a player"
@@ -1455,6 +1938,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "biến đổi hoàn toàn",
     "example": "The internet has transformed the way we work.",
+    "example_vi": "Internet đã thay đổi hoàn toàn cách chúng ta làm việc.",
+    "topic": "society",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "transform society",
       "completely transform"

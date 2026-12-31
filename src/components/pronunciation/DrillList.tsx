@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { PASS_SCORE } from "@/lib/pronunciation/storage";
+import { PASS_MARK } from "@/lib/curriculum/lesson-parts";
 import type { PronDrill } from "@/lib/pronunciation/types";
 
 export function DrillList({ drills, onSpeak, canSpeak, onScore }: { drills: PronDrill[]; onSpeak: (t: string) => void; canSpeak: boolean; onScore: (score: number) => void }) {
@@ -40,8 +40,8 @@ export function DrillList({ drills, onSpeak, canSpeak, onScore }: { drills: Pron
         })}
       </ol>
       {done && (
-        <div role="status" className={`flex animate-pop flex-wrap items-center justify-between gap-3 rounded-2xl p-4 ${right / drills.length >= PASS_SCORE ? "bg-mint" : "bg-lemon"}`}>
-          <p className="font-bold">{right}/{drills.length} câu đúng. {right / drills.length >= PASS_SCORE ? "Bài được ghi là “Đã nắm”." : "Cần đúng từ 70% để tính là đã nắm."}</p>
+        <div role="status" className={`flex animate-pop flex-wrap items-center justify-between gap-3 rounded-2xl p-4 ${right / drills.length >= PASS_MARK ? "bg-mint" : "bg-lemon"}`}>
+          <p className="font-bold">{right}/{drills.length} câu đúng. {right / drills.length >= PASS_MARK ? "Bài được ghi là “Đã nắm”." : "Cần đúng từ 70% để tính là đã nắm."}</p>
           <button type="button" className="btn-ghost" onClick={() => setAnswers(drills.map(() => null))}>Làm lại</button>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PASS_MARK } from "../curriculum/lesson-parts";
 import type { Accent } from "../curriculum/types";
 import type { ProgressMap } from "../flashcards/srs";
 import { CardProgressSchema } from "../flashcards/storage";
@@ -6,7 +7,6 @@ import { localStore, readRecord, type Read, type Store } from "../storage";
 import { ANNOTATED } from "./marks";
 
 export const RATES = [0.6, 0.8, 1] as const;
-export const PASS_SCORE = 0.7;
 
 const LessonRecordSchema = z.object({
   best_score: z.number().min(0).max(1).nullable(),
@@ -42,7 +42,7 @@ export const EMPTY_RECORD: LessonRecord = { best_score: null, checks: [], note: 
 export type PronStatus = "new" | "learning" | "mastered";
 export function statusOf(r: LessonRecord | undefined): PronStatus {
   if (!r) return "new";
-  return (r.best_score ?? 0) >= PASS_SCORE ? "mastered" : "learning";
+  return (r.best_score ?? 0) >= PASS_MARK ? "mastered" : "learning";
 }
 
 export function readPronunciation(raw: unknown): Read<PronunciationState> {

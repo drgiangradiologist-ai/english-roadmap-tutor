@@ -2,7 +2,7 @@ import { STAGE_CONFIG, STAGE_ORDER, stageIndex } from "../curriculum/levels";
 import type { LessonRow, ProgressRow, Skill, Stage, UnitRow } from "../curriculum/types";
 import { SKILLS } from "../curriculum/types";
 
-export const PASS_SCORE = 0.7;
+import { PASS_MARK } from "../curriculum/lesson-parts";
 /** Share of a stage's lessons that must be passed to unlock the next stage. */
 export const STAGE_UNLOCK_RATIO = 0.8;
 
@@ -25,7 +25,7 @@ export interface RoadmapStage {
 }
 
 function passed(p: ProgressRow | undefined): boolean {
-  return !!p && p.status === "completed" && (p.score ?? 0) >= PASS_SCORE;
+  return !!p && p.status === "completed" && (p.score ?? 0) >= PASS_MARK;
 }
 
 /**

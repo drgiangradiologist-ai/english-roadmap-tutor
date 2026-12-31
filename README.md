@@ -122,7 +122,7 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 
 Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một tệp: `verbs`, `nouns`, `adjectives`, `adverbs`, `connectors`, `phrasal-verbs`, `prepositional-phrases`.
 
-**Thêm từ:** mở tệp của nhóm, thêm một mục vào cuối danh sách (nhớ dấu phẩy sau mục trước), rồi chạy `npm test`. Test báo đúng tệp và mục nào sai.
+**Thêm từ:** mở tệp của nhóm, thêm một mục vào cuối danh sách (nhớ dấu phẩy sau mục trước), rồi chạy `npm test` và `npm run data:audit`. Hai lệnh báo đúng mục nào sai, trùng ID, trùng ví dụ hoặc trùng nghĩa.
 
 ```json
 {
@@ -132,6 +132,10 @@ Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một t�
   "ipa_uk": "/əˈliːvieɪt/",
   "meaning_vi": "làm giảm bớt",
   "example": "This drug helps to alleviate pain.",
+  "example_vi": "Thuốc này giúp làm giảm đau.",
+  "note": "alleviate: làm nhẹ bớt (đau, triệu chứng). cure: chữa khỏi hẳn.",
+  "topic": "health",
+  "grammar": ["g-gerund-infinitive"],
   "collocations": ["alleviate symptoms"],
   "family": ["n. alleviation"],
   "emoji": "💊"
@@ -140,7 +144,11 @@ Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một t�
 
 | Trường | Ghi chú |
 |---|---|
-| `word`, `ipa_us`, `ipa_uk`, `meaning_vi`, `example` | Bắt buộc. IPA nằm giữa hai dấu `/`. |
+| `word`, `ipa_us`, `ipa_uk`, `meaning_vi`, `example`, `example_vi` | Bắt buộc. IPA nằm giữa hai dấu `/`. `example_vi` là bản dịch tự nhiên của cả câu. |
+| `topic` | Bắt buộc: `health`, `work`, `study`, `society`, `daily`, `mind` hoặc `argument`. |
+| `grammar` | Bắt buộc: ID các chủ điểm ngữ pháp thấy trong câu ví dụ, rõ nhất đứng đầu. |
+| `note` | Phân biệt với từ dễ nhầm. Bắt buộc khi thẻ khác có cùng nghĩa tiếng Việt. |
+| `target` | Chỉ cần khi từ trong câu ví dụ ở dạng bất quy tắc hoặc bị tách: `"underwent"`, `"pick … up"`. |
 | `pattern`, `collocations`, `family` | Tuỳ chọn. `family` viết dạng `"n. recovery"` (n / v / adj / adv / prep). Bỏ trống thì thẻ tự ẩn phần đó. |
 | `ipa_source` | Ghi `"oxford"` khi đã đối chiếu cả hai giọng với Oxford Learner's Dictionaries, `"oxford-bre"` khi mới đối chiếu giọng Anh, `"cmu"` khi mới so giọng Mỹ với từ điển phát âm CMU. Bỏ trống thì thẻ ghi "IPA chưa kiểm chứng". |
 | `emoji`, `image` | `image` là địa chỉ ảnh `https://…` và được ưu tiên; ảnh lỗi thì thẻ dùng `emoji`. Emoji có trong `illustrations.ts` hiện bản 3D, còn lại hiện emoji thường. |
