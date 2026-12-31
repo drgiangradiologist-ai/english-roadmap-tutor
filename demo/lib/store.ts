@@ -4,9 +4,10 @@ import { vocabKey } from "@/content/vocab-key";
 import type { Correction } from "@/lib/ai/schemas";
 import type { LearnerProfileRow, LessonRow, ProgressRow, UnitRow, VocabRow } from "@/lib/curriculum/types";
 import { GRAMMAR_STATUSES, type GrammarProgressRow } from "@/lib/grammar/types";
-import { emptyFlashcards, FlashcardStateSchema, type FlashcardState, type FlashcardStore } from "@/lib/flashcards/storage";
-import { emptyPronunciation, PronunciationStateSchema, type PronunciationState, type PronunciationStore } from "@/lib/pronunciation/storage";
+import { FlashcardStateSchema, readFlashcards, type FlashcardState, type FlashcardStore } from "@/lib/flashcards/storage";
+import { PronunciationStateSchema, readPronunciation, type PronunciationState, type PronunciationStore } from "@/lib/pronunciation/storage";
 import { NEW_CARD_STATE, type SrsState } from "@/lib/srs/sm2";
+import { brokenCopy, keepBroken, type Read } from "@/lib/storage";
 import { LEGACY_VOCAB_KEYS } from "./legacy-vocab";
 
 /** Browser-only persistence for the static demo (localStorage). Mirrors the DB tables. */
@@ -57,7 +58,8 @@ const empty = (): DemoState => ({ version: STATE_VERSION, profile: null, progres
 
 /** Upgrades saved data in place. Version 1 cards pointed at vocab by array index ("v12"). */
 export function migrate(raw: DemoState): DemoState {
-  const state: DemoState = { ...empty(), ...raw, cards: raw.cards ?? [], progress: raw.progress ?? [], errors: raw.errors ?? [], grammar: raw.grammar ?? [] };
+  const list = <T>(x: T[] | undefined): T[] => (Array.isArray(x) ? x : []);
+  const state: DemoState = { ...empty(), ...raw, cards: list(raw.cards), progress: list(raw.progress), errors: list(raw.errors), grammar: list(raw.grammar) };
   if ((raw.version ?? 1) < 2) {
     state.cards = state.cards.map((c) => {
       const m = c.card_type === "vocab" ? /^v(\d+)$/.exec(c.ref) : null;
@@ -71,17 +73,24 @@ export function migrate(raw: DemoState): DemoState {
 
 export function load(): DemoState {
   if (typeof window === "undefined") return empty();
+  let raw: string | null = null;
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as DemoState;
-      const state = migrate(parsed);
-      if (parsed.version !== state.version) save(state);
-      return state;
-    }
-  } catch {}
-  return empty();
+    raw = localStorage.getItem(KEY);
+    if (raw === null) return empty();
+    const parsed = JSON.parse(raw) as DemoState | null;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not a saved state");
+    const state = migrate(parsed);
+    if (parsed.version !== state.version) save(state);
+    return state;
+  } catch {
+    // Unreadable data is set aside: the next save would otherwise erase it for good.
+    if (raw) keepBroken(KEY, raw);
+    return empty();
+  }
 }
+
+/** Saved data that could not be read, for the learner to download. */
+export const loadBroken = () => brokenCopy(KEY);
 
 export function save(state: DemoState) {
   localStorage.setItem(KEY, JSON.stringify(state));
@@ -121,29 +130,22 @@ export function importState(state: DemoState) {
   save(migrate(state));
 }
 
-/** Flashcard progress inside the demo state, so backup, restore and delete include it. */
-export const demoFlashcardStore: FlashcardStore = {
-  load() {
-    const state = load();
-    const parsed = FlashcardStateSchema.safeParse(state.flashcards);
-    return parsed.success ? parsed.data : emptyFlashcards(state.profile?.accent);
-  },
-  save(flashcards) {
-    save({ ...load(), flashcards });
-  },
-};
-
-/** Pronunciation progress inside the demo state, for the same reason. */
-export const demoPronunciationStore: PronunciationStore = {
-  load() {
-    const state = load();
-    const parsed = PronunciationStateSchema.safeParse(state.pronunciation);
-    return parsed.success ? parsed.data : emptyPronunciation();
-  },
-  save(pronunciation) {
-    save({ ...load(), pronunciation });
-  },
-};
+/** One part of the demo state as a store of its own, so backup, restore and delete include it. */
+function part<K extends "flashcards" | "pronunciation", T extends DemoState[K] & object>(key: K, read: (raw: unknown, state: DemoState) => Read<T>) {
+  return {
+    load(): T {
+      const all = load();
+      const { state, dropped } = read(all[key], all);
+      if (dropped) keepBroken(KEY, JSON.stringify(all));
+      return state;
+    },
+    save(value: T) {
+      save({ ...load(), [key]: value });
+    },
+  };
+}
+export const demoFlashcardStore: FlashcardStore = part("flashcards", (raw, s) => readFlashcards(raw, s.profile?.accent));
+export const demoPronunciationStore: PronunciationStore = part("pronunciation", (raw) => readPronunciation(raw));
 
 let counter = 0;
 export function uid(prefix: string) {

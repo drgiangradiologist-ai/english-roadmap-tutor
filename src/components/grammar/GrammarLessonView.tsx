@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { AudioButton } from "@/components/AudioButton";
+import { AudioButton } from "@/components/audio/AudioButton";
 import { TutorPane } from "@/components/TutorPane";
 import { getGrammarLesson, getGrammarTopic } from "@/content/grammar";
 import { grammarReviews } from "@/content/grammar/sources";

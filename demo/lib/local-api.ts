@@ -180,7 +180,12 @@ export function installLocalApi() {
     try {
       body = init?.body ? JSON.parse(String(init.body)) : {};
     } catch {}
-    const out = handler(body);
-    return out instanceof Response ? out : json(out);
+    try {
+      const out = handler(body);
+      return out instanceof Response ? out : json(out);
+    } catch {
+      // The only thing a handler does that can fail is saving: storage is full or blocked.
+      return json({ error: "storage_failed", message: "Trình duyệt không cho lưu dữ liệu. Hãy giải phóng bộ nhớ hoặc tắt chế độ ẩn danh, rồi thử lại." }, 507);
+    }
   };
 }

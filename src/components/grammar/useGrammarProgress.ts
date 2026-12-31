@@ -1,15 +1,12 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { postApi } from "@/lib/client-api";
 import type { GrammarProgressRow, GrammarStatus } from "@/lib/grammar/types";
 
 /** Calls /api/grammar (answered in the browser by the static demo). Null means the call failed. */
 export async function postGrammar<T>(body: unknown): Promise<T | null> {
-  try {
-    const res = await fetch("/api/grammar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    return res.ok ? ((await res.json()) as T) : null;
-  } catch {
-    return null;
-  }
+  const res = await postApi<T>("/api/grammar", body);
+  return res.ok ? res.data : null;
 }
 
 export function useGrammarProgress() {

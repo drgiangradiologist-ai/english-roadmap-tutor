@@ -7,7 +7,7 @@ import { GROUP_CONFIG, type VocabCard } from "@/lib/flashcards/types";
 import { Flashcard } from "./Flashcard";
 import { Picture } from "./Picture";
 import { Scenery } from "./Scenery";
-import { useSpeech } from "./useSpeech";
+import { useSpeech } from "../audio/useSpeech";
 
 export interface StudySessionProps {
   title: string;

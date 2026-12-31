@@ -4,7 +4,7 @@ import { useState } from "react";
 import { getPronLesson, getPronTopic, pronLessons, sounds } from "@/content/pronunciation";
 import { browserStore, EMPTY_RECORD, statusOf, type PronunciationState, type PronunciationStore } from "@/lib/pronunciation/storage";
 import { PRON_TIER_CONFIG, type PronLesson, type PronTopic } from "@/lib/pronunciation/types";
-import { useSpeech } from "../flashcards/useSpeech";
+import { useSpeech } from "../audio/useSpeech";
 import { LevelBadge } from "../grammar/badges";
 import { DrillList } from "./DrillList";
 import { ExampleCard } from "./ExampleCard";

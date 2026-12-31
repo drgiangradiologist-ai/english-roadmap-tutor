@@ -16,6 +16,7 @@ interface SpeechRecognitionLike {
   continuous: boolean;
   start(): void;
   stop(): void;
+  abort(): void;
   onresult: ((e: SpeechRecognitionEventLike) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
@@ -43,10 +44,21 @@ export function useSpeechRecognition(lang: "en-US" | "en-GB") {
     setReady(true);
   }, []);
 
+  /** Turns the microphone off and forgets the attempt; nothing may call back into a component that is gone. */
+  const discard = useCallback(() => {
+    const rec = recRef.current;
+    if (!rec) return;
+    recRef.current = null;
+    rec.onresult = rec.onerror = rec.onend = null;
+    rec.abort();
+  }, []);
+  useEffect(() => discard, [discard]);
+
   const start = useCallback(() => {
     const w = window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
     const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
     if (!Ctor) return;
+    discard();
     const rec = new Ctor();
     rec.lang = lang;
     rec.interimResults = true;
@@ -70,11 +82,19 @@ export function useSpeechRecognition(lang: "en-US" | "en-GB") {
       if (denied) setMicDenied(true);
       setError(denied ? "Không dùng được micro (chưa cấp quyền hoặc không có micro)." : `Lỗi nhận diện: ${e.error}`);
     };
-    rec.onend = () => setListening(false);
+    rec.onend = () => {
+      recRef.current = null;
+      setListening(false);
+    };
     recRef.current = rec;
-    setListening(true);
-    rec.start();
-  }, [lang]);
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      discard();
+      setError("Không bật được micro. Hãy thử lại.");
+    }
+  }, [lang, discard]);
 
   const stop = useCallback(() => recRef.current?.stop(), []);
 

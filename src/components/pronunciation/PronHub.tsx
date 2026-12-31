@@ -6,7 +6,7 @@ import { isDue, toDay } from "@/lib/flashcards/srs";
 import { browserStore, statusOf, type PronunciationStore, type PronStatus } from "@/lib/pronunciation/storage";
 import { PRON_LEVELS, PRON_TIER_CONFIG, PRON_TIERS, type PronExample, type PronLevel, type PronTopic } from "@/lib/pronunciation/types";
 import { Chip } from "../Chip";
-import { useSpeech } from "../flashcards/useSpeech";
+import { useSpeech } from "../audio/useSpeech";
 import { LevelBadge } from "../grammar/badges";
 import { PronDeck } from "./PronDeck";
 import { PronStatusBadge, SaveWarning } from "./PronStatusBadge";

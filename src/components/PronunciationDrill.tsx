@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import { isOpenPrompt } from "@/lib/curriculum/lesson-parts";
 import type { PronunciationFeedback } from "@/lib/ai/schemas";
 import type { DiffOp } from "@/lib/curriculum/text-diff";
-import { playTts, type Accent } from "./AudioButton";
+import { postApi } from "@/lib/client-api";
+import type { Accent } from "@/lib/curriculum/types";
+import { useSpeechRecognition } from "./audio/useSpeechRecognition";
+import { useTts } from "./audio/useTts";
 import { DiffView } from "./DiffView";
-import { useSpeechRecognition } from "./useSpeechRecognition";
 
 const SPEEDS = [0.6, 0.75, 0.9, 1.0];
 
@@ -20,6 +22,7 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
   const [speed, setSpeed] = useState(0.9);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const play = useTts();
   const sr = useSpeechRecognition(accent === "BrE" ? "en-GB" : "en-US");
   // Open prompts (fill-in, "Tell me…", "Paraphrase: …") are answered in the tutor, not scored for pronunciation.
   const isPlaceholder = isOpenPrompt(target);
@@ -31,22 +34,11 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
 
   async function check(transcript: string) {
     setBusy(true);
-    try {
-      const res = await fetch("/api/pronunciation", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lessonId, target, transcript, confidence: sr.confidence }),
-      });
-      if (res.status === 429) {
-        setResult({ accuracy: 0, diff: [], message: "Bạn đang luyện hơi nhanh — nghỉ 1 phút rồi thử lại nhé." });
-        return;
-      }
-      const json = (await res.json()) as Result;
-      setResult(json);
-      if (json.diff.length > 0) onScore?.(json.accuracy);
-    } finally {
-      setBusy(false);
-    }
+    const res = await postApi<Result>("/api/pronunciation", { lessonId, target, transcript, confidence: sr.confidence });
+    setBusy(false);
+    if (!res.ok) return setResult({ accuracy: 0, diff: [], message: res.message });
+    setResult(res.data);
+    if (res.data.diff.length > 0) onScore?.(res.data.accuracy);
   }
 
   return (
@@ -57,7 +49,7 @@ export function PronunciationDrill({ target, lessonId, accent, compact = false, 
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <button className="btn-ghost px-2 py-1" onClick={() => playTts(target, accent, speed)}>🔊 Nghe mẫu</button>
+            <button className="btn-ghost px-2 py-1" onClick={() => void play(target, accent, speed)}>🔊 Nghe mẫu</button>
             <span className="text-slate-600">Tốc độ shadowing:</span>
             {SPEEDS.map((s) => (
               <button key={s} onClick={() => setSpeed(s)} className={`rounded px-2 py-0.5 ${speed === s ? "bg-brand-600 text-white" : "bg-slate-100"}`}>{s}×</button>

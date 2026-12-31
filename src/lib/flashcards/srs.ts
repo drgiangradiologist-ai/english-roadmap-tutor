@@ -16,6 +16,10 @@ export interface CardProgress {
   nextReviewDate: Day;
   introducedOn: Day;
   reviewedOn: Day;
+  /** Days between the last two reviews, SM-2 ease and times forgotten. Missing on progress saved before 2026-12-31. */
+  interval?: number;
+  ease?: number;
+  lapses?: number;
 }
 export type ProgressMap = Record<string, CardProgress>;
 
