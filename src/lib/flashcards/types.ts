@@ -17,6 +17,19 @@ export const GROUP_CONFIG: Record<GroupId, { label: string; label_vi: string; ic
   "prepositional-phrases": { label: "Prepositional Phrases", label_vi: "Giới từ cố định", icon: "📍", target: "25–40", tone: "teal" },
 };
 
+/** What a word is mostly used to talk about. */
+export const TOPICS = ["health", "work", "study", "society", "daily", "mind", "argument"] as const;
+export type TopicId = (typeof TOPICS)[number];
+export const TOPIC_LABEL: Record<TopicId, string> = {
+  health: "Sức khoẻ, y khoa",
+  work: "Công việc",
+  study: "Học tập, nghiên cứu",
+  society: "Xã hội",
+  daily: "Đời sống",
+  mind: "Con người, cảm xúc",
+  argument: "Lập luận, trao đổi",
+};
+
 const ipa = z.string().regex(/^\/.+\/$/, "IPA phải nằm giữa hai dấu /");
 
 /** One entry in src/content/vocab-b2/*.json. Unknown keys are rejected so a typo in a key is caught by `npm test`. */
@@ -31,6 +44,15 @@ export const VocabEntrySchema = z.strictObject({
   ipa_source: z.enum(["oxford", "oxford-bre", "cmu", "unverified"]).optional(),
   meaning_vi: z.string().min(1),
   example: z.string().min(1),
+  /** Natural Vietnamese for the whole example sentence. */
+  example_vi: z.string().min(1),
+  /** The word as it is written in the example, when it is not a regular form of `word`. "…" marks a split phrase: "pick … up". */
+  target: z.string().min(1).optional(),
+  /** How it differs from words that are easily confused with it, or the mistake to avoid. */
+  note: z.string().min(1).optional(),
+  topic: z.enum(TOPICS),
+  /** Grammar topics the example sentence shows, the clearest one first. */
+  grammar: z.array(z.string().regex(/^g-/)).min(1),
   collocations: z.array(z.string().min(1)).optional(),
   /** Each item is "<part of speech> <word>", e.g. "n. recovery". */
   family: z.array(z.string().regex(/^(n|v|adj|adv|prep)\. .+/, 'Viết dạng "n. recovery"')).optional(),

@@ -1,8 +1,9 @@
-import { applyGrade, shuffle, type CardGrade, type CardProgress, type Day, type ProgressMap } from "./srs";
+import type { ReviewGrade } from "../srs/sm2";
+import { applyGrade, shuffle, type CardProgress, type Day, type ProgressMap } from "./srs";
 
 export interface SessionEntry {
   id: string;
-  grade?: CardGrade;
+  grade?: ReviewGrade;
   /** Progress before this entry was graded, so a wrong tap can be corrected. */
   before?: CardProgress | null;
 }
@@ -36,7 +37,7 @@ export function isLocked(s: Session): boolean {
  * Grades the current entry and moves to the next ungraded one.
  * "again" also puts the card at the end of the queue. Grading an entry a second time replaces the first grade.
  */
-export function gradeCurrent(s: Session, progress: ProgressMap, grade: CardGrade, today: Day): { session: Session; card: CardProgress | null } {
+export function gradeCurrent(s: Session, progress: ProgressMap, grade: ReviewGrade, today: Day): { session: Session; card: CardProgress | null } {
   const e = s.entries[s.index];
   if (!e || isLocked(s)) return { session: s, card: null };
   if (e.grade === grade) return { session: { ...s, index: nextIndex(s.entries, s.index) }, card: null };

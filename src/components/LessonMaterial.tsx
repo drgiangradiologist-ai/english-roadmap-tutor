@@ -4,8 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { PART_LABEL, PASS_MARK, requiredParts, scorablePrompts, type LessonPart } from "@/lib/curriculum/lesson-parts";
 import { alignWords, wordAccuracy } from "@/lib/curriculum/text-diff";
 import type { Accent, LessonRow, VocabRow } from "@/lib/curriculum/types";
-import { AudioButton, playTts } from "./AudioButton";
+import { postApi } from "@/lib/client-api";
+import { AudioButton } from "./audio/AudioButton";
+import { useTts } from "./audio/useTts";
 import { DiffView } from "./DiffView";
+import { GoDeeper } from "./GoDeeper";
 import { IpaStatus } from "./IpaStatus";
 import { PronunciationDrill } from "./PronunciationDrill";
 import { WritingCoach } from "./WritingCoach";
@@ -29,6 +32,7 @@ function IpaLine({ v, accent }: { v: VocabRow; accent: Accent }) {
 
 export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLessonId }: { lesson: LessonRow; vocab: VocabRow[]; accent: Accent; alreadyCompleted: boolean; nextLessonId: string | null }) {
   const c = lesson.content;
+  const play = useTts();
   const [showVi, setShowVi] = useState(false);
   // Listening lessons: listen first, the transcript is revealed on request.
   const [showText, setShowText] = useState(lesson.kind !== "listening");
@@ -57,30 +61,35 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    void fetch("/api/progress", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "start", lessonId: lesson.id }) });
+    void postApi("/api/progress", { action: "start", lessonId: lesson.id });
   }, [lesson.id]);
 
   async function complete() {
     setSaving(true);
     setError(null);
-    const res = await fetch("/api/progress", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        action: "complete",
-        lessonId: lesson.id,
-        listen_choose_answers: c.listen_choose ? listenAnswers : undefined,
-        comprehension_answers: checked ? answers : undefined,
-        dictation: c.dictation ? dictation : undefined,
-        writing_score: writingScore ?? undefined,
-        speaking_scores: scorable.length ? scorable.map((p) => speakingScores[p] ?? null) : undefined,
-        speaking_skipped: speakingSkipped || undefined,
-      }),
+    const res = await postApi<{ score: number | null; passed: boolean; skipped?: LessonPart[] }>("/api/progress", {
+      action: "complete",
+      lessonId: lesson.id,
+      listen_choose_answers: c.listen_choose ? listenAnswers : undefined,
+      comprehension_answers: checked ? answers : undefined,
+      dictation: c.dictation ? dictation : undefined,
+      writing_score: writingScore ?? undefined,
+      speaking_scores: scorable.length ? scorable.map((p) => speakingScores[p] ?? null) : undefined,
+      speaking_skipped: speakingSkipped || undefined,
     });
-    const json = await res.json();
     setSaving(false);
-    if (!res.ok) setError(json.message ?? "Không lưu được tiến độ.");
-    else setCompletion({ score: json.score, passed: json.passed, skipped: json.skipped ?? [] });
+    if (!res.ok) setError(res.message);
+    else setCompletion({ score: res.data.score, passed: res.data.passed, skipped: res.data.skipped ?? [] });
+  }
+
+  /** Clears the answers that were shown, so the second attempt is recall and not copying. */
+  function retry() {
+    setAnswers((a) => a.map(() => null));
+    setChecked(false);
+    setListenAnswers((a) => a.map(() => null));
+    setDictation((d) => d.map(() => ""));
+    setDictationChecked((d) => d.map(() => false));
+    setCompletion(null);
   }
 
   return (
@@ -128,7 +137,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
                 </div>
                 <p className="mt-1 text-slate-700">{v.meaning_vi}</p>
                 {v.collocation && <p className="mt-1 text-sm text-brand-800">🔗 {v.collocation}</p>}
-                <p className="mt-1 italic">“{v.example_en}” <button className="text-sm not-italic text-brand-600" onClick={() => playTts(v.example_en, accent)}>🔊</button></p>
+                <p className="mt-1 italic">“{v.example_en}” <button className="text-sm not-italic text-brand-600" aria-label={`Nghe: ${v.example_en}`} onClick={() => void play(v.example_en, accent)}>🔊</button></p>
               </li>
             ))}
           </ul>
@@ -283,20 +292,23 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
 
       {c.writing_task && <WritingCoach lessonId={lesson.id} task={c.writing_task} onScore={setWritingScore} />}
 
+      <GoDeeper lessonId={lesson.id} />
+
       <section className="card space-y-3">
         {completion ? (
           completion.passed ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p>🎉 Hoàn thành!{completion.score !== null ? <> Điểm bài: <strong>{Math.round(completion.score * 100)}%</strong></> : " (không có phần nào được chấm điểm)"}{completion.skipped.length > 0 && <> · Đã bỏ qua: {completion.skipped.map((p) => PART_LABEL[p]).join(", ")}</>}</p>
               <div className="flex gap-2">
-                <Link href="/review?quick=1" className="btn-ghost">Ôn tập nhanh</Link>
+                <Link href="/review" className="btn-ghost">Ôn tập</Link>
                 {nextLessonId ? <Link href={`/lesson/${nextLessonId}`} className="btn-primary">Bài tiếp theo</Link> : <Link href="/roadmap" className="btn-primary">Về lộ trình</Link>}
               </div>
             </div>
           ) : (
             <div className="space-y-2">
               <p>Điểm lần này: <strong>{Math.round((completion.score ?? 0) * 100)}%</strong>. Cần đạt từ {Math.round(PASS_MARK * 100)}% để tính là hoàn thành{alreadyCompleted ? " (bài vẫn giữ trạng thái đã hoàn thành từ lần trước)" : ""}.</p>
-              <p className="text-sm text-slate-600">Điểm cao nhất đã được lưu. Xem lại phần sai ở trên rồi tải lại trang để làm lại.</p>
+              <p className="text-sm text-slate-600">Điểm cao nhất đã được lưu. Xem lại phần sai ở trên rồi làm lại. Điểm nói và bài viết được giữ, bạn vẫn có thể làm lại từng phần.</p>
+              <button className="btn-primary" onClick={retry}>Làm lại phần nghe và câu hỏi</button>
             </div>
           )
         ) : (
@@ -318,7 +330,7 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
             </button>
           </>
         )}
-        {error && <p className="w-full text-sm text-rose-700">{error}</p>}
+        {error && <p role="alert" className="w-full text-sm text-rose-700">{error}</p>}
       </section>
     </div>
   );

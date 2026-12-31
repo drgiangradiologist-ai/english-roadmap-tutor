@@ -5,6 +5,7 @@ import { saveCorrections } from "@/lib/ai/vault";
 import { authedJson, jsonError } from "@/lib/api";
 import { applyScore, applyStatus, gradeQuickCheck } from "@/lib/grammar/progress";
 import { GRAMMAR_STATUSES, type GrammarProgressRow } from "@/lib/grammar/types";
+import { mistakeCorrection } from "@/lib/practice/questions";
 
 const BodySchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("list") }),
@@ -15,6 +16,8 @@ const BodySchema = z.discriminatedUnion("action", [
     /** Option index (multiple choice) or typed text (fill-in). */
     answers: z.array(z.union([z.number().int().min(0).max(10), z.string().max(200), z.null()])).max(5),
   }),
+  /** A sentence of the lesson's list of common mistakes that the learner could not correct. */
+  z.object({ action: z.literal("practice_mistake"), topicId: z.string().max(100), index: z.number().int().min(0).max(50) }),
 ]);
 
 const COLUMNS = "topic_id, status, best_score, last_score, attempts, updated_at";
@@ -32,6 +35,14 @@ export async function POST(req: Request) {
 
   const lesson = getGrammarLesson(body.topicId);
   if (!lesson) return jsonError(404, "grammar_lesson_not_found");
+
+  if (body.action === "practice_mistake") {
+    const mistake = mistakeCorrection(lesson, body.index);
+    if (!mistake) return jsonError(404, "mistake_not_found");
+    const saved = await saveCorrections(supabase, user.id, [mistake], "grammar", null);
+    return saved.length ? NextResponse.json({ mistakes: 1 }) : jsonError(500, "save_failed");
+  }
+
   const { data: prev, error: readError } = await supabase.from("grammar_progress").select(COLUMNS).eq("user_id", user.id).eq("topic_id", lesson.id).maybeSingle<GrammarProgressRow>();
   if (readError) return jsonError(500, "load_failed");
   const now = new Date().toISOString();

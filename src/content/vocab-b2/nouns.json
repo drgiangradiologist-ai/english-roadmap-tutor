@@ -6,6 +6,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "kết quả, kết cục",
     "example": "We were pleased with the outcome of the meeting.",
+    "example_vi": "Chúng tôi hài lòng với kết quả của cuộc họp.",
+    "note": "outcome: kết cục sau một quá trình. result: kết quả nói chung, cả số liệu xét nghiệm.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "a positive outcome",
       "the final outcome"
@@ -20,6 +26,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "tỷ lệ, phần",
     "example": "A large proportion of students work part-time.",
+    "example_vi": "Một tỷ lệ lớn sinh viên đi làm thêm.",
+    "topic": "study",
+    "grammar": [
+      "g-quantifiers",
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "a high proportion of",
       "in proportion to"
@@ -38,6 +50,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự hồi phục",
     "example": "She made a full recovery from the operation.",
+    "example_vi": "Cô ấy đã hồi phục hoàn toàn sau ca mổ.",
+    "note": "Đi với make: make a recovery, không phải \"do a recovery\".",
+    "topic": "health",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "make a full recovery",
       "economic recovery"
@@ -56,6 +74,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "tiêu chí, tiêu chuẩn",
     "example": "Cost was the main criterion for choosing the scanner.",
+    "example_vi": "Chi phí là tiêu chí chính để chọn máy chụp.",
+    "note": "Số ít criterion, số nhiều criteria: one criterion, two criteria.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "meet the criteria",
       "selection criteria"
@@ -70,6 +94,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự hiểu biết sâu sắc",
     "example": "The book gives us a real insight into village life.",
+    "example_vi": "Cuốn sách cho ta cái nhìn chân thực về đời sống làng quê.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "gain an insight into",
       "a valuable insight"
@@ -87,6 +116,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự đánh giá, bài đánh giá",
     "example": "The doctor made a quick assessment of the injury.",
+    "example_vi": "Bác sĩ đánh giá nhanh vết thương.",
+    "topic": "health",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "risk assessment",
       "carry out an assessment"
@@ -105,6 +139,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự nhấn mạnh, sự chú trọng",
     "example": "The course puts great emphasis on speaking skills.",
+    "example_vi": "Khoá học rất chú trọng kỹ năng nói.",
+    "topic": "study",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "place emphasis on",
       "a strong emphasis"
@@ -123,6 +162,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "quyền tiếp cận, lối vào",
     "example": "Everyone should have access to clean water.",
+    "example_vi": "Mọi người đều nên được tiếp cận nước sạch.",
+    "note": "Danh từ có \"to\": access to water. Động từ thì không: access the file.",
+    "topic": "society",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "gain access to",
       "easy access"
@@ -141,6 +186,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "độ chính xác",
     "example": "The accuracy of the test is very high.",
+    "example_vi": "Độ chính xác của xét nghiệm rất cao.",
+    "note": "accuracy: đúng với giá trị thật. precision: chi tiết, lặp lại được.",
+    "topic": "health",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "improve accuracy",
       "diagnostic accuracy"
@@ -159,6 +210,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự điều chỉnh",
     "example": "We made a small adjustment to the schedule.",
+    "example_vi": "Chúng tôi đã điều chỉnh lịch một chút.",
+    "topic": "work",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "make an adjustment",
       "a minor adjustment"
@@ -177,6 +233,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự tiến bộ, bước tiến",
     "example": "There have been major advances in cancer treatment.",
+    "example_vi": "Đã có những bước tiến lớn trong điều trị ung thư.",
+    "topic": "health",
+    "grammar": [
+      "g-present-perfect-basic",
+      "g-there-is"
+    ],
     "collocations": [
       "a major advance",
       "technological advances"
@@ -194,6 +256,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "cơ quan, đại lý",
     "example": "She works for a government agency.",
+    "example_vi": "Cô ấy làm việc cho một cơ quan chính phủ.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple",
+      "g-articles"
+    ],
     "collocations": [
       "a travel agency",
       "a news agency"
@@ -211,6 +279,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "tham vọng, hoài bão",
     "example": "His ambition is to become a surgeon.",
+    "example_vi": "Ước mơ của anh ấy là trở thành bác sĩ phẫu thuật.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "achieve an ambition",
       "a lifelong ambition"
@@ -228,6 +301,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự phân tích",
     "example": "A detailed analysis of the data is needed.",
+    "example_vi": "Cần có một bản phân tích dữ liệu chi tiết.",
+    "note": "Số nhiều là analyses, đọc đuôi /siːz/.",
+    "topic": "study",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "data analysis",
       "a detailed analysis"
@@ -247,6 +326,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự lo âu",
     "example": "Many patients feel anxiety about surgery.",
+    "example_vi": "Nhiều bệnh nhân lo lắng về việc phẫu thuật.",
+    "topic": "mind",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "reduce anxiety",
       "feel anxiety"
@@ -265,6 +349,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "cuộc hẹn; sự bổ nhiệm",
     "example": "I have an appointment with the dentist at ten.",
+    "example_vi": "Tôi có hẹn với nha sĩ lúc mười giờ.",
+    "note": "appointment: hẹn khám, hẹn công việc. date: hẹn hò. promise: lời hứa.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple",
+      "g-articles"
+    ],
     "collocations": [
       "make an appointment",
       "cancel an appointment"
@@ -282,6 +373,12 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "cách tiếp cận",
     "example": "We need a new approach to this problem.",
+    "example_vi": "Chúng ta cần một cách tiếp cận mới cho vấn đề này.",
+    "note": "Danh từ có \"to\": an approach to a problem. Động từ không có: approach a problem.",
+    "topic": "argument",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "take an approach",
       "a practical approach"
@@ -300,6 +397,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự chấp thuận",
     "example": "The project needs approval from the board.",
+    "example_vi": "Dự án cần được ban giám đốc phê duyệt.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "give approval",
       "seek approval"
@@ -317,6 +419,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "khía cạnh",
     "example": "Cost is only one aspect of the problem.",
+    "example_vi": "Chi phí chỉ là một khía cạnh của vấn đề.",
+    "topic": "argument",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "every aspect of",
       "an important aspect"
@@ -331,6 +438,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "giả định",
     "example": "The plan is based on the assumption that prices will fall.",
+    "example_vi": "Kế hoạch dựa trên giả định rằng giá sẽ giảm.",
+    "topic": "argument",
+    "grammar": [
+      "g-passive",
+      "g-will",
+      "g-nominalisation"
+    ],
     "collocations": [
       "make an assumption",
       "a false assumption"
@@ -348,6 +462,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nhận thức",
     "example": "The campaign raised awareness of heart disease.",
+    "example_vi": "Chiến dịch đã nâng cao nhận thức về bệnh tim.",
+    "note": "raise awareness of: nâng cao nhận thức về.",
+    "topic": "society",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "raise awareness",
       "public awareness"
@@ -365,6 +485,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "rào cản",
     "example": "Language can be a barrier to good care.",
+    "example_vi": "Ngôn ngữ có thể là rào cản đối với việc chăm sóc tốt.",
+    "note": "barrier: thứ ngăn cách, cản lối. obstacle: trở ngại phải vượt qua để đạt mục tiêu.",
+    "topic": "society",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "a language barrier",
       "break down barriers"
@@ -379,6 +505,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "lợi ích",
     "example": "The benefits of exercise are well known.",
+    "example_vi": "Lợi ích của việc tập thể dục ai cũng biết.",
+    "topic": "health",
+    "grammar": [
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "a health benefit",
       "gain benefit from"
@@ -397,6 +528,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "gánh nặng",
     "example": "Debt is a heavy burden on young families.",
+    "example_vi": "Nợ nần là gánh nặng lớn đối với các gia đình trẻ.",
+    "topic": "society",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a heavy burden",
       "ease the burden"
@@ -414,6 +550,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "sức chứa; năng lực",
     "example": "The hall has a seating capacity of 300.",
+    "example_vi": "Hội trường có sức chứa 300 chỗ.",
+    "note": "capacity: sức chứa hoặc năng lực tối đa. ability: khả năng làm được việc.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "at full capacity",
       "lung capacity"
@@ -428,6 +570,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "hoàn cảnh, tình huống",
     "example": "Under no circumstances should you open this door.",
+    "example_vi": "Trong bất kỳ hoàn cảnh nào cũng không được mở cánh cửa này.",
+    "note": "\"Under no circumstances\" đứng đầu câu thì đảo ngữ: should you, must you…",
+    "topic": "work",
+    "grammar": [
+      "g-inversion",
+      "g-basic-modals"
+    ],
     "collocations": [
       "under the circumstances",
       "personal circumstances"
@@ -445,6 +594,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự kết hợp",
     "example": "The pain is caused by a combination of factors.",
+    "example_vi": "Cơn đau do nhiều yếu tố kết hợp gây ra.",
+    "topic": "health",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "in combination with",
       "a rare combination"
@@ -462,6 +616,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự cam kết, tận tâm",
     "example": "Her commitment to her patients is impressive.",
+    "example_vi": "Sự tận tâm của cô ấy với bệnh nhân thật đáng khâm phục.",
+    "topic": "work",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "make a commitment",
       "a long-term commitment"
@@ -480,6 +639,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "lời phàn nàn",
     "example": "We received a complaint about the noise.",
+    "example_vi": "Chúng tôi nhận được một lời phàn nàn về tiếng ồn.",
+    "note": "Danh từ complaint, động từ complain. Đi với make: make a complaint.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "make a complaint",
       "a formal complaint"
@@ -497,6 +662,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự phức tạp",
     "example": "I was surprised by the complexity of the task.",
+    "example_vi": "Tôi ngạc nhiên vì nhiệm vụ này phức tạp đến vậy.",
+    "topic": "work",
+    "grammar": [
+      "g-passive",
+      "g-nominalisation"
+    ],
     "collocations": [
       "the complexity of",
       "increasing complexity"
@@ -514,6 +685,11 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "thành phần, bộ phận",
     "example": "Trust is a key component of teamwork.",
+    "example_vi": "Lòng tin là một phần quan trọng của làm việc nhóm.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a key component",
       "an essential component"
@@ -528,6 +704,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "khái niệm",
     "example": "The concept of time is hard for small children.",
+    "example_vi": "Khái niệm thời gian khó hiểu đối với trẻ nhỏ.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a basic concept",
       "grasp a concept"
@@ -545,6 +726,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "mối lo ngại",
     "example": "There is growing concern about air pollution.",
+    "example_vi": "Người ta ngày càng lo ngại về ô nhiễm không khí.",
+    "topic": "society",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "express concern",
       "a major concern"
@@ -563,6 +749,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "xung đột, mâu thuẫn",
     "example": "There is often conflict between work and family life.",
+    "example_vi": "Thường có mâu thuẫn giữa công việc và cuộc sống gia đình.",
+    "topic": "mind",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "resolve a conflict",
       "a conflict of interest"
@@ -580,6 +771,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "hậu quả",
     "example": "Late treatment can have serious consequences.",
+    "example_vi": "Điều trị muộn có thể gây hậu quả nghiêm trọng.",
+    "note": "consequence thường là hậu quả xấu. result trung tính.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "serious consequences",
       "as a consequence"
@@ -598,6 +795,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự đóng góp",
     "example": "She made an important contribution to the project.",
+    "example_vi": "Cô ấy đã đóng góp quan trọng cho dự án.",
+    "topic": "work",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "make a contribution",
       "a major contribution"
@@ -616,6 +818,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự tranh cãi",
     "example": "The decision caused a lot of controversy.",
+    "example_vi": "Quyết định đó gây ra nhiều tranh cãi.",
+    "topic": "society",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "cause controversy",
       "a heated controversy"
@@ -633,6 +840,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự tiện lợi",
     "example": "We provide online booking for your convenience.",
+    "example_vi": "Chúng tôi có dịch vụ đặt chỗ trực tuyến để bạn thuận tiện hơn.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "for convenience",
       "a convenience store"
@@ -651,6 +863,11 @@
     "ipa_source": "unverified",
     "meaning_vi": "thập kỷ",
     "example": "He has worked here for more than a decade.",
+    "example_vi": "Anh ấy đã làm ở đây hơn một thập kỷ.",
+    "topic": "work",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "the past decade",
       "over a decade"
@@ -665,6 +882,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự suy giảm",
     "example": "There has been a sharp decline in sales.",
+    "example_vi": "Doanh số đã giảm mạnh.",
+    "topic": "work",
+    "grammar": [
+      "g-there-is",
+      "g-present-perfect-basic",
+      "g-nominalisation"
+    ],
     "collocations": [
       "a sharp decline",
       "in decline"
@@ -682,6 +906,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "định nghĩa",
     "example": "What is the definition of high blood pressure?",
+    "example_vi": "Định nghĩa của huyết áp cao là gì?",
+    "topic": "health",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "a clear definition",
       "by definition"
@@ -700,6 +929,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự chậm trễ",
     "example": "There was a long delay in getting the results.",
+    "example_vi": "Việc lấy kết quả bị chậm rất lâu.",
+    "topic": "work",
+    "grammar": [
+      "g-there-is",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "without delay",
       "a slight delay"
@@ -717,6 +952,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nhu cầu, yêu cầu",
     "example": "Demand for home care is rising.",
+    "example_vi": "Nhu cầu chăm sóc tại nhà đang tăng.",
+    "note": "demand for: nhu cầu về. Động từ demand đi thẳng với tân ngữ: demand an answer.",
+    "topic": "society",
+    "grammar": [
+      "g-present-continuous"
+    ],
     "collocations": [
       "in demand",
       "meet a demand"
@@ -735,6 +976,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự phân biệt, khác biệt",
     "example": "There is a clear distinction between the two groups.",
+    "example_vi": "Có sự khác biệt rõ ràng giữa hai nhóm.",
+    "topic": "study",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "make a distinction",
       "a clear distinction"
@@ -753,6 +999,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự phân bố, phân phối",
     "example": "The map shows the distribution of the disease.",
+    "example_vi": "Bản đồ cho thấy sự phân bố của bệnh.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "even distribution",
       "food distribution"
@@ -771,6 +1022,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự đa dạng",
     "example": "The city is famous for its cultural diversity.",
+    "example_vi": "Thành phố nổi tiếng về sự đa dạng văn hoá.",
+    "topic": "society",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "cultural diversity",
       "promote diversity"
@@ -788,6 +1044,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "hiệu suất, tính hiệu quả",
     "example": "New software improved the efficiency of the clinic.",
+    "example_vi": "Phần mềm mới giúp phòng khám làm việc hiệu quả hơn.",
+    "note": "efficiency: ít tốn công sức, thời gian. effectiveness: đạt được mục đích.",
+    "topic": "work",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "improve efficiency",
       "energy efficiency"
@@ -806,6 +1068,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "yếu tố",
     "example": "Practice is a key element of success.",
+    "example_vi": "Luyện tập là yếu tố then chốt để thành công.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a key element",
       "an element of risk"
@@ -823,6 +1090,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "tình huống khẩn cấp",
     "example": "Call this number in an emergency.",
+    "example_vi": "Hãy gọi số này trong trường hợp khẩn cấp.",
+    "topic": "health",
+    "grammar": [
+      "g-imperatives"
+    ],
     "collocations": [
       "a medical emergency",
       "the emergency department"
@@ -837,6 +1109,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự động viên",
     "example": "My parents gave me a lot of encouragement.",
+    "example_vi": "Bố mẹ đã động viên tôi rất nhiều.",
+    "topic": "mind",
+    "grammar": [
+      "g-quantifiers",
+      "g-nominalisation"
+    ],
     "collocations": [
       "give encouragement",
       "words of encouragement"
@@ -855,6 +1133,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự nhiệt tình",
     "example": "He spoke with great enthusiasm for his work.",
+    "example_vi": "Anh ấy nói về công việc của mình một cách rất say mê.",
+    "topic": "mind",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "great enthusiasm",
       "lose enthusiasm"
@@ -873,6 +1156,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "con số ước tính",
     "example": "This is only a rough estimate of the cost.",
+    "example_vi": "Đây chỉ là ước tính sơ bộ về chi phí.",
+    "note": "Danh từ đọc đuôi /mət/, động từ đọc đuôi /meɪt/.",
+    "topic": "work",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "a rough estimate",
       "according to estimates"
@@ -891,6 +1180,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự tiến hóa, phát triển",
     "example": "The book describes the evolution of the computer.",
+    "example_vi": "Cuốn sách mô tả quá trình phát triển của máy tính.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "human evolution",
       "the theory of evolution"
@@ -909,6 +1203,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự mở rộng",
     "example": "The expansion of the hospital will take two years.",
+    "example_vi": "Việc mở rộng bệnh viện sẽ mất hai năm.",
+    "topic": "work",
+    "grammar": [
+      "g-will",
+      "g-nominalisation"
+    ],
     "collocations": [
       "rapid expansion",
       "economic expansion"
@@ -926,6 +1226,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "kỳ vọng",
     "example": "The results were better than our expectations.",
+    "example_vi": "Kết quả tốt hơn chúng tôi mong đợi.",
+    "topic": "work",
+    "grammar": [
+      "g-comparison"
+    ],
     "collocations": [
       "meet expectations",
       "high expectations"
@@ -944,6 +1249,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "chi phí",
     "example": "Rent is my biggest monthly expense.",
+    "example_vi": "Tiền thuê nhà là khoản chi hằng tháng lớn nhất của tôi.",
+    "note": "expense: khoản phải chi. cost: chi phí của một thứ. price: giá niêm yết.",
+    "topic": "daily",
+    "grammar": [
+      "g-comparison"
+    ],
     "collocations": [
       "at the expense of",
       "travel expenses"
@@ -961,6 +1272,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "chuyên môn",
     "example": "She has expertise in breast imaging.",
+    "example_vi": "Cô ấy có chuyên môn về chẩn đoán hình ảnh vú.",
+    "note": "Không đếm được: không nói \"expertises\".",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "technical expertise",
       "an area of expertise"
@@ -978,6 +1295,12 @@
     "ipa_source": "oxford-bre",
     "meaning_vi": "sự tiếp xúc, phơi nhiễm",
     "example": "Long exposure to loud noise can damage your hearing.",
+    "example_vi": "Tiếp xúc lâu với tiếng ồn lớn có thể gây hại cho thính lực.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals",
+      "g-nominalisation"
+    ],
     "collocations": [
       "radiation exposure",
       "exposure to sunlight"
@@ -995,6 +1318,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "mức độ, phạm vi",
     "example": "I agree with you to some extent.",
+    "example_vi": "Tôi đồng ý với bạn ở một mức độ nào đó.",
+    "topic": "argument",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "to a large extent",
       "the extent of the damage"
@@ -1013,6 +1341,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự thất bại; suy (cơ quan)",
     "example": "Failure to follow the rules can be dangerous.",
+    "example_vi": "Không tuân theo quy định có thể gây nguy hiểm.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive",
+      "g-nominalisation",
+      "g-basic-modals"
+    ],
     "collocations": [
       "heart failure",
       "a complete failure"
@@ -1030,6 +1365,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "khuôn khổ, khung",
     "example": "The report provides a framework for future research.",
+    "example_vi": "Báo cáo đưa ra khuôn khổ cho các nghiên cứu sau này.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a legal framework",
       "within a framework"
@@ -1044,6 +1384,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "tần suất",
     "example": "The frequency of his headaches has increased.",
+    "example_vi": "Các cơn đau đầu của anh ấy xảy ra thường xuyên hơn.",
+    "topic": "health",
+    "grammar": [
+      "g-present-perfect-basic",
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "high frequency",
       "with increasing frequency"
@@ -1062,6 +1408,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự hướng dẫn",
     "example": "The book offers guidance on writing reports.",
+    "example_vi": "Cuốn sách hướng dẫn cách viết báo cáo.",
+    "note": "Không đếm được: some guidance, a piece of guidance.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "under the guidance of",
       "seek guidance"
@@ -1080,6 +1432,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "sự do dự",
     "example": "She accepted the job without hesitation.",
+    "example_vi": "Cô ấy nhận việc mà không do dự.",
+    "topic": "mind",
+    "grammar": [
+      "g-nominalisation"
+    ],
     "collocations": [
       "without hesitation",
       "a moment's hesitation"
@@ -1098,6 +1455,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "tác động",
     "example": "Stress has a big impact on our health.",
+    "example_vi": "Căng thẳng ảnh hưởng lớn đến sức khoẻ của chúng ta.",
+    "note": "have an impact on: tác động mạnh. effect trung tính hơn. affect là động từ.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "have an impact on",
       "a negative impact"
@@ -1115,6 +1478,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "hệ quả, hàm ý",
     "example": "The study has important implications for treatment.",
+    "example_vi": "Nghiên cứu này có ý nghĩa quan trọng đối với việc điều trị.",
+    "note": "implications for: hệ quả có thể có trong tương lai. consequences: hậu quả đã hoặc sẽ xảy ra.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "have implications for",
       "serious implications"
@@ -1133,6 +1502,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự cải thiện",
     "example": "There is a clear improvement in his condition.",
+    "example_vi": "Tình trạng của anh ấy cải thiện rõ rệt.",
+    "topic": "health",
+    "grammar": [
+      "g-there-is",
+      "g-nominalisation"
+    ],
     "collocations": [
       "a significant improvement",
       "room for improvement"
@@ -1149,6 +1524,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự việc, sự cố",
     "example": "Please report any incident to the manager.",
+    "example_vi": "Vui lòng báo mọi sự cố cho quản lý.",
+    "note": "incident: sự việc, sự cố nói chung. accident: tai nạn ngoài ý muốn.",
+    "topic": "work",
+    "grammar": [
+      "g-imperatives"
+    ],
     "collocations": [
       "an isolated incident",
       "report an incident"
@@ -1167,6 +1548,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự độc lập",
     "example": "Old people want to keep their independence.",
+    "example_vi": "Người già muốn giữ sự độc lập của mình.",
+    "topic": "society",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "gain independence",
       "financial independence"
@@ -1185,6 +1571,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "dấu hiệu; chỉ định (y khoa)",
     "example": "There is no indication of infection.",
+    "example_vi": "Không có dấu hiệu nhiễm trùng.",
+    "topic": "health",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "a clear indication",
       "give an indication"
@@ -1202,6 +1593,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự nhiễm trùng",
     "example": "Wash your hands to prevent infection.",
+    "example_vi": "Hãy rửa tay để phòng nhiễm trùng.",
+    "topic": "health",
+    "grammar": [
+      "g-imperatives",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "a chest infection",
       "spread an infection"
@@ -1220,6 +1617,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sáng kiến; sự chủ động",
     "example": "She took the initiative and called the family.",
+    "example_vi": "Cô ấy chủ động gọi cho gia đình.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "take the initiative",
       "a new initiative"
@@ -1237,6 +1639,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "chấn thương",
     "example": "He suffered a serious injury to his knee.",
+    "example_vi": "Anh ấy bị chấn thương đầu gối nặng.",
+    "note": "injury: do tai nạn, va chạm. wound: vết thương hở do vũ khí, vật sắc. damage: hư hại đồ vật, cơ quan.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "suffer an injury",
       "a head injury"
@@ -1255,6 +1663,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "trường hợp, ví dụ",
     "example": "In this instance, surgery is not necessary.",
+    "example_vi": "Trong trường hợp này thì không cần phẫu thuật.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "for instance",
       "in most instances"
@@ -1269,6 +1682,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "ý định",
     "example": "I have no intention of changing my job.",
+    "example_vi": "Tôi không có ý định đổi việc.",
+    "note": "have no intention of + V-ing, nhưng intend to + V.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "good intentions",
       "have no intention of"
@@ -1287,6 +1706,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự diễn giải, đọc kết quả",
     "example": "Two doctors gave different interpretations of the scan.",
+    "example_vi": "Hai bác sĩ đọc phim ra hai kết luận khác nhau.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "image interpretation",
       "open to interpretation"
@@ -1305,6 +1729,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "cuộc điều tra; thăm dò",
     "example": "An investigation into the accident has begun.",
+    "example_vi": "Cuộc điều tra về vụ tai nạn đã bắt đầu.",
+    "topic": "society",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "under investigation",
       "further investigation"
@@ -1323,6 +1752,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "hạn chế, giới hạn",
     "example": "Every method has its limitations.",
+    "example_vi": "Phương pháp nào cũng có hạn chế.",
+    "topic": "study",
+    "grammar": [
+      "g-subject-verb-agreement"
+    ],
     "collocations": [
       "a major limitation",
       "despite its limitations"
@@ -1341,6 +1775,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "biện pháp",
     "example": "We must take measures to reduce waste.",
+    "example_vi": "Chúng ta phải có biện pháp để giảm lãng phí.",
+    "note": "Đi với take: take measures. Động từ measure nghĩa là đo.",
+    "topic": "society",
+    "grammar": [
+      "g-basic-modals",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "take measures",
       "safety measures"
@@ -1359,6 +1800,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "cơ chế",
     "example": "Pain is a defence mechanism of the body.",
+    "example_vi": "Đau là một cơ chế phòng vệ của cơ thể.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple",
+      "g-articles"
+    ],
     "collocations": [
       "a defence mechanism",
       "the exact mechanism"
@@ -1376,6 +1823,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự đàm phán",
     "example": "After long negotiations, they signed the contract.",
+    "example_vi": "Sau nhiều cuộc đàm phán kéo dài, họ đã ký hợp đồng.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "under negotiation",
       "peace negotiations"
@@ -1393,6 +1845,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "mục tiêu",
     "example": "Our main objective is to reduce waiting times.",
+    "example_vi": "Mục tiêu chính của chúng tôi là giảm thời gian chờ.",
+    "note": "objective: mục tiêu cụ thể, đo được. goal: đích lâu dài hơn. aim: ý định, mục đích.",
+    "topic": "work",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "achieve an objective",
       "the main objective"
@@ -1410,6 +1868,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "nghĩa vụ",
     "example": "Doctors have an obligation to protect their patients.",
+    "example_vi": "Bác sĩ có nghĩa vụ bảo vệ bệnh nhân.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "a legal obligation",
       "under no obligation"
@@ -1428,6 +1891,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "trở ngại",
     "example": "Lack of money is the main obstacle to progress.",
+    "example_vi": "Thiếu tiền là trở ngại chính cho sự tiến bộ.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "overcome an obstacle",
       "a major obstacle"
@@ -1442,6 +1910,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "người tham gia",
     "example": "All participants in the study signed a form.",
+    "example_vi": "Tất cả người tham gia nghiên cứu đều đã ký một mẫu đơn.",
+    "topic": "study",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "an active participant",
       "study participants"
@@ -1460,6 +1933,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "quan điểm, góc nhìn",
     "example": "Try to see it from the patient's perspective.",
+    "example_vi": "Hãy thử nhìn việc này từ góc độ của bệnh nhân.",
+    "note": "perspective: góc nhìn. prospect: triển vọng.",
+    "topic": "argument",
+    "grammar": [
+      "g-imperatives",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "from a different perspective",
       "put into perspective"
@@ -1474,6 +1954,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "hiện tượng",
     "example": "Lightning is a natural phenomenon.",
+    "example_vi": "Sét là một hiện tượng tự nhiên.",
+    "note": "Số ít phenomenon, số nhiều phenomena.",
+    "topic": "study",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "a natural phenomenon",
       "a rare phenomenon"
@@ -1491,6 +1977,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "tiềm năng",
     "example": "This drug has the potential to save lives.",
+    "example_vi": "Loại thuốc này có khả năng cứu sống nhiều người.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "reach your potential",
       "have great potential"
@@ -1509,6 +2000,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự ưu tiên",
     "example": "Emergency cases are given priority.",
+    "example_vi": "Các ca cấp cứu được ưu tiên.",
+    "topic": "health",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "a top priority",
       "give priority to"
@@ -1527,6 +2023,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "quy trình; thủ thuật",
     "example": "The procedure takes about thirty minutes.",
+    "example_vi": "Thủ thuật mất khoảng ba mươi phút.",
+    "note": "procedure: quy trình hoặc thủ thuật cụ thể. process: quá trình diễn ra nói chung.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a surgical procedure",
       "follow a procedure"
@@ -1545,6 +2047,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "phản ứng",
     "example": "She had an allergic reaction to the contrast agent.",
+    "example_vi": "Cô ấy bị dị ứng với thuốc cản quang.",
+    "topic": "health",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "an allergic reaction",
       "a chain reaction"
@@ -1563,6 +2070,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự công nhận, nhận ra",
     "example": "He received an award in recognition of his work.",
+    "example_vi": "Anh ấy được trao giải để ghi nhận công việc của mình.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple",
+      "g-nominalisation"
+    ],
     "collocations": [
       "in recognition of",
       "gain recognition"
@@ -1581,6 +2094,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự giảm bớt",
     "example": "There was a reduction in the size of the tumour.",
+    "example_vi": "Kích thước khối u đã giảm.",
+    "note": "Đi với \"in\": a reduction in pain, không phải \"reduction of\" khi nói thứ bị giảm.",
+    "topic": "health",
+    "grammar": [
+      "g-there-is",
+      "g-nominalisation"
+    ],
     "collocations": [
       "a significant reduction",
       "cost reduction"
@@ -1598,6 +2118,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự miễn cưỡng",
     "example": "I understand his reluctance to have surgery.",
+    "example_vi": "Tôi hiểu vì sao anh ấy ngại phẫu thuật.",
+    "topic": "mind",
+    "grammar": [
+      "g-nominalisation",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "show reluctance",
       "with great reluctance"
@@ -1616,6 +2142,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "yêu cầu, điều kiện",
     "example": "A degree is a requirement for this job.",
+    "example_vi": "Công việc này yêu cầu có bằng đại học.",
+    "topic": "work",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "meet the requirements",
       "a legal requirement"
@@ -1633,6 +2164,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự kháng cự, đề kháng",
     "example": "Some bacteria develop resistance to antibiotics.",
+    "example_vi": "Một số vi khuẩn trở nên kháng thuốc kháng sinh.",
+    "topic": "health",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "antibiotic resistance",
       "meet with resistance"
@@ -1651,6 +2187,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "trách nhiệm",
     "example": "Who has responsibility for patient safety?",
+    "example_vi": "Ai chịu trách nhiệm về an toàn của bệnh nhân?",
+    "topic": "work",
+    "grammar": [
+      "g-questions"
+    ],
     "collocations": [
       "take responsibility for",
       "a shared responsibility"
@@ -1669,6 +2210,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự hạn chế",
     "example": "There are restrictions on visiting hours.",
+    "example_vi": "Giờ thăm bệnh có giới hạn.",
+    "topic": "health",
+    "grammar": [
+      "g-there-is"
+    ],
     "collocations": [
       "impose restrictions",
       "travel restrictions"
@@ -1686,6 +2232,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "buổi, phiên",
     "example": "The training session lasts two hours.",
+    "example_vi": "Buổi tập huấn kéo dài hai tiếng.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "a training session",
       "in session"
@@ -1700,6 +2251,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "chiến lược",
     "example": "We need a clear strategy for learning new words.",
+    "example_vi": "Chúng ta cần một chiến lược rõ ràng để học từ mới.",
+    "topic": "study",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "develop a strategy",
       "a long-term strategy"
@@ -1718,6 +2274,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "xu hướng",
     "example": "He has a tendency to work too late.",
+    "example_vi": "Anh ấy hay làm việc đến quá khuya.",
+    "note": "tendency: thói quen hoặc khuynh hướng của một người, một vật. trend: xu hướng chung của xã hội, số liệu theo thời gian.",
+    "topic": "mind",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "have a tendency to",
       "a natural tendency"
@@ -1735,6 +2297,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "sự khoan dung; khả năng chịu đựng",
     "example": "Some people have a low tolerance for pain.",
+    "example_vi": "Một số người chịu đau kém.",
+    "topic": "health",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "a low tolerance",
       "religious tolerance"
@@ -1753,6 +2320,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "xu hướng",
     "example": "There is a trend towards working from home.",
+    "example_vi": "Đang có xu hướng làm việc tại nhà.",
+    "note": "trend: xu hướng chung theo thời gian. tendency: khuynh hướng của một người, một vật.",
+    "topic": "society",
+    "grammar": [
+      "g-there-is",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "a growing trend",
       "follow a trend"

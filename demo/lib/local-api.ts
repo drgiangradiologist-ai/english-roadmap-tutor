@@ -13,6 +13,8 @@ import { getGrammarLesson } from "@/content/grammar";
 import { applyScore, applyStatus, gradeQuickCheck } from "@/lib/grammar/progress";
 import { mockGrammarTurn } from "@/lib/grammar/tutor";
 import type { GrammarProgressRow } from "@/lib/grammar/types";
+import { mistakeCorrection } from "@/lib/practice/questions";
+import { buildOverview } from "@/lib/today/overview";
 import { addCard, lessons, load, recordErrors, save, units, vocab } from "./store";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -22,6 +24,11 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 
 const handlers: Record<string, Handler> = {
   "/api/tts": () => ({ provider: "browser" }),
+
+  "/api/overview": () => {
+    const { profile, progress, cards, errors, grammar = [] } = load();
+    return buildOverview({ profile, units, lessons, progress, cards, errors, grammar });
+  },
 
   "/api/placement": (body) => {
     const state = load();
@@ -60,6 +67,13 @@ const handlers: Record<string, Handler> = {
     if (body.action === "list") return { progress: rows };
     const lesson = getGrammarLesson(body.topicId);
     if (!lesson) return json({ error: "lesson_not_available" }, 409);
+    if (body.action === "practice_mistake") {
+      const mistake = mistakeCorrection(lesson, body.index);
+      if (!mistake) return json({ error: "mistake_not_found" }, 404);
+      recordErrors(state, [mistake], "grammar");
+      save(state);
+      return { mistakes: 1 };
+    }
     const prev = rows.find((r) => r.topic_id === lesson.id);
     const now = new Date().toISOString();
     const store = (row: GrammarProgressRow) => {
@@ -180,7 +194,12 @@ export function installLocalApi() {
     try {
       body = init?.body ? JSON.parse(String(init.body)) : {};
     } catch {}
-    const out = handler(body);
-    return out instanceof Response ? out : json(out);
+    try {
+      const out = handler(body);
+      return out instanceof Response ? out : json(out);
+    } catch {
+      // The only thing a handler does that can fail is saving: storage is full or blocked.
+      return json({ error: "storage_failed", message: "Trình duyệt không cho lưu dữ liệu. Hãy giải phóng bộ nhớ hoặc tắt chế độ ẩn danh, rồi thử lại." }, 507);
+    }
   };
 }

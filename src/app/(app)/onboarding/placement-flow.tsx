@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { playTts, type Accent } from "@/components/AudioButton";
+import { useTts } from "@/components/audio/useTts";
+import { postApi } from "@/lib/client-api";
+import type { Accent } from "@/lib/curriculum/types";
 import { shuffleForDisplay, type PublicPlacementItem } from "@/lib/placement/questions";
 
 const SECTION_LABEL = { vocab: "Từ vựng & ngữ pháp", listening: "Nghe", translation: "Dịch / viết ngắn", reflex: "Phản xạ (8 giây)" } as const;
@@ -26,6 +28,7 @@ function newSeed() {
 
 export function PlacementFlow({ items: baseItems, availableDomains }: { items: PublicPlacementItem[]; availableDomains: string[] }) {
   const router = useRouter();
+  const play = useTts();
   const [step, setStep] = useState<"profile" | "test" | "submitting" | "done">("profile");
   const [goal, setGoal] = useState<(typeof GOALS)[number]["v"]>("general");
   const [minutes, setMinutes] = useState(20);
@@ -52,7 +55,7 @@ export function PlacementFlow({ items: baseItems, availableDomains }: { items: P
     const startedAt = performance.now();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- start this item's clock when it is shown
     setClock({ itemId: item.id, startedAt, now: startedAt });
-    if (item.section === "listening" && "audio_text" in item && item.audio_text) void playTts(item.audio_text, accent, 0.9);
+    if (item.section === "listening" && "audio_text" in item && item.audio_text) void play(item.audio_text, accent, 0.9);
     if (!limitMs) return;
     const t = setInterval(() => setClock((c) => (c && c.itemId === item.id ? { ...c, now: performance.now() } : c)), 200);
     // Reflex items auto-advance when time runs out (counted as not answered).
@@ -61,7 +64,7 @@ export function PlacementFlow({ items: baseItems, availableDomains }: { items: P
       clearInterval(t);
       clearTimeout(timeout);
     };
-  }, [step, item, accent, limitMs]);
+  }, [step, item, accent, limitMs, play]);
 
   const remaining = useMemo(() => {
     if (!limitMs || !clock || clock.itemId !== item?.id) return limitMs ? Math.ceil(limitMs / 1000) : null;
@@ -92,22 +95,18 @@ export function PlacementFlow({ items: baseItems, availableDomains }: { items: P
   async function submit(finalChoices: ChoiceMap) {
     setStep("submitting");
     setError(null);
-    const res = await fetch("/api/placement", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        profile: { goal, daily_minutes: minutes, accent, domains },
-        choices: Object.entries(finalChoices).map(([item_id, v]) => ({ item_id, ...v })),
-        open: Object.entries(open).map(([item_id, text]) => ({ item_id, text })),
-        seed,
-      }),
+    const res = await postApi<Result>("/api/placement", {
+      profile: { goal, daily_minutes: minutes, accent, domains },
+      choices: Object.entries(finalChoices).map(([item_id, v]) => ({ item_id, ...v })),
+      open: Object.entries(open).map(([item_id, text]) => ({ item_id, text })),
+      seed,
     });
     if (!res.ok) {
-      setError("Không lưu được kết quả. Thử lại nhé.");
+      setError(`Không lưu được kết quả. ${res.message}`);
       setStep("test");
       return;
     }
-    setResult((await res.json()) as Result);
+    setResult(res.data);
     setStep("done");
   }
 
@@ -185,7 +184,7 @@ export function PlacementFlow({ items: baseItems, availableDomains }: { items: P
       <h2 className="text-xl font-bold">{item.prompt}</h2>
 
       {item.section === "listening" && "audio_text" in item && item.audio_text && (
-        <button type="button" className="btn-ghost" onClick={() => playTts(item.audio_text!, accent, 0.9)}>🔊 Nghe lại</button>
+        <button type="button" className="btn-ghost" onClick={() => void play(item.audio_text!, accent, 0.9)}>🔊 Nghe lại</button>
       )}
       {remaining !== null && (
         <p role="timer" aria-live="polite" className={`text-base font-bold ${remaining <= 3 ? "text-rose-700" : "text-slate-600"}`}>⏱ Còn {remaining} giây</p>

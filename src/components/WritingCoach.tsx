@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { postApi } from "@/lib/client-api";
 import type { WritingCheck } from "@/lib/ai/mock";
 import type { WritingFeedback } from "@/lib/ai/schemas";
 import { CorrectionList } from "./CorrectionList";
@@ -23,22 +24,16 @@ export function WritingCoach({ lessonId, task, onScore }: { lessonId: string; ta
   async function submit() {
     setBusy(true);
     setMessage(null);
-    try {
-      const res = await fetch("/api/writing", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lessonId, text }) });
-      const json = await res.json();
-      if (res.status === 422) setMessage(json.message);
-      else if (res.status === 429) setMessage(`Bạn đã dùng hết lượt chấm tạm thời. Thử lại sau ${json.retryAfterSeconds ?? 60} giây.`);
-      else if (json.fallback) setMessage(json.message);
-      else {
-        // AI mode returns rubric feedback + rewrites; demo/mock mode returns a form checklist only.
-        setFeedback(json.feedback ?? null);
-        setCheck(json.check ?? null);
-        onScore?.(json.score);
-      }
-    } catch {
-      setMessage("Mất kết nối, bài viết vẫn còn trong khung — hãy gửi lại.");
-    } finally {
-      setBusy(false);
+    const res = await postApi<{ fallback?: boolean; message?: string; feedback?: WritingFeedback; check?: WritingCheck; score: number; retryAfterSeconds?: number }>("/api/writing", { lessonId, text });
+    setBusy(false);
+    if (!res.ok) {
+      setMessage(res.status === 429 ? `Bạn đã dùng hết lượt chấm tạm thời. Thử lại sau ${res.data.retryAfterSeconds ?? 60} giây.` : res.status === 422 ? res.message : `${res.message} Bài viết vẫn còn trong khung.`);
+    } else if (res.data.fallback) setMessage(res.data.message ?? null);
+    else {
+      // AI mode returns rubric feedback + rewrites; demo/mock mode returns a form checklist only.
+      setFeedback(res.data.feedback ?? null);
+      setCheck(res.data.check ?? null);
+      onScore?.(res.data.score);
     }
   }
 

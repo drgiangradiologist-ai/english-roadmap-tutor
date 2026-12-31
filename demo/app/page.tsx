@@ -6,7 +6,7 @@ import { DataTools } from "./DataTools";
 
 export default function Home() {
   const [state, refresh] = useDemoState();
-  const started = !!state?.profile;
+  const hasData = !!state && (!!state.profile || state.progress.length > 0 || state.cards.length > 0 || !!state.grammar?.length || !!state.flashcards || !!state.pronunciation);
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-10 py-8">
       <section className="space-y-4">
@@ -16,10 +16,13 @@ export default function Home() {
           Học theo lộ trình CEFR chuẩn hoá, luyện nghe–nói–đọc–viết với trợ lý chỉ sửa tối đa 3 lỗi quan trọng nhất mỗi lượt, rồi ôn lại đúng lúc bằng SRS và sổ lỗi cá nhân.
         </p>
         <div className="flex flex-wrap gap-3">
-          {started ? (
-            <Link href="/roadmap" className="btn-primary">Tiếp tục học ({state?.profile?.level})</Link>
+          {hasData ? (
+            <Link href="/today" className="btn-primary min-h-14 px-8 text-lg">Học tiếp ngay</Link>
           ) : (
-            <Link href="/onboarding" className="btn-primary">Bắt đầu – làm bài xếp lớp</Link>
+            <>
+              <Link href="/onboarding" className="btn-primary">Bắt đầu – làm bài xếp lớp</Link>
+              <Link href="/today" className="btn-ghost">Học luôn, xếp lớp sau</Link>
+            </>
           )}
         </div>
       </section>
@@ -35,7 +38,7 @@ export default function Home() {
           );
         })}
       </section>
-      {state && <DataTools hasData={started || state.progress.length > 0 || state.cards.length > 0 || !!state.grammar?.length || !!state.flashcards || !!state.pronunciation} onChange={refresh} />}
+      {state && <DataTools hasData={hasData} onChange={refresh} />}
       <p className="text-sm text-slate-600">Mẹo: phần nói dùng nhận diện giọng nói của trình duyệt, chạy tốt nhất trên Chrome hoặc Edge.</p>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { postApi } from "@/lib/client-api";
 import type { TutorTurn } from "@/lib/ai/schemas";
 import type { Stage } from "@/lib/curriculum/types";
 import { CorrectionList } from "./CorrectionList";
@@ -61,29 +62,16 @@ export function TutorPane({ lessonId, hasRoleplay, roleplayGoal, stage, grammarI
     setInput("");
     setBusy(true);
     setNotice(null);
-    try {
-      const res = await fetch("/api/tutor", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lessonId, grammarId, mode, message: text, history }),
-      });
-      if (res.status === 429) {
-        const j = await res.json();
-        setNotice(`Bạn đang gửi hơi nhanh. Thử lại sau ${j.retryAfterSeconds ?? 60} giây nhé — trong lúc chờ hãy luyện phần học liệu.`);
-        return;
-      }
-      const json = (await res.json()) as { fallback: boolean; reply?: string; turn?: TutorTurn };
-      if (json.fallback || !json.turn) {
-        setMessages((m) => [...m, { role: "tutor", content: json.reply ?? "Có lỗi xảy ra.", fallback: true }]);
-      } else {
-        setMessages((m) => [...m, { role: "tutor", content: json.turn!.reply, turn: json.turn }]);
-      }
-    } catch {
-      setMessages((m) => [...m, { role: "tutor", content: "Mất kết nối. Câu của bạn chưa được chấm — hãy gửi lại.", fallback: true }]);
-    } finally {
-      setBusy(false);
-      requestAnimationFrame(() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }));
+    const res = await postApi<{ fallback: boolean; reply?: string; turn?: TutorTurn; retryAfterSeconds?: number }>("/api/tutor", { lessonId, grammarId, mode, message: text, history });
+    setBusy(false);
+    if (!res.ok && res.status === 429) {
+      setNotice(`Bạn đang gửi hơi nhanh. Thử lại sau ${res.data.retryAfterSeconds ?? 60} giây nhé — trong lúc chờ hãy luyện phần học liệu.`);
+      return;
     }
+    const { fallback, turn, reply } = res.data;
+    if (fallback || !turn) setMessages((m) => [...m, { role: "tutor", content: reply ?? `${res.ok ? "Có lỗi xảy ra." : res.message} Câu của bạn chưa được chấm.`, fallback: true }]);
+    else setMessages((m) => [...m, { role: "tutor", content: turn.reply, turn }]);
+    requestAnimationFrame(() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }));
   }
 
   return (

@@ -6,6 +6,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "đáng kể, nhiều (chỉ mức độ)",
     "example": "Prices have risen considerably this year.",
+    "example_vi": "Năm nay giá cả đã tăng đáng kể.",
+    "note": "Hay đứng trước so sánh hơn: considerably higher.",
+    "topic": "society",
+    "grammar": [
+      "g-present-perfect-basic"
+    ],
     "collocations": [
       "considerably higher",
       "vary considerably"
@@ -22,6 +28,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "nghe nói, có vẻ như",
     "example": "Apparently, the clinic is closed on Mondays.",
+    "example_vi": "Nghe nói phòng khám đóng cửa vào thứ Hai.",
+    "note": "Người nói nghe lại hoặc suy từ dấu hiệu, chưa chắc chắn. obviously thì chắc chắn.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "apparently not",
       "apparently healthy"
@@ -38,6 +50,12 @@
     "ipa_source": "oxford",
     "meaning_vi": "tương đối, khá",
     "example": "The test is relatively easy to use.",
+    "example_vi": "Xét nghiệm này tương đối dễ làm.",
+    "note": "relatively: khá, khi so với thứ khác hoặc với mong đợi. fairly: khá, chỉ nói mức độ vừa phải.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "relatively small",
       "relatively few"
@@ -55,6 +73,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "phần lớn, chủ yếu",
     "example": "His success was largely due to hard work.",
+    "example_vi": "Thành công của anh ấy phần lớn là nhờ chăm chỉ.",
+    "topic": "work",
+    "grammar": [
+      "g-linkers"
+    ],
     "collocations": [
       "largely because of",
       "largely responsible for"
@@ -71,6 +94,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "hơi, phần nào",
     "example": "I was somewhat surprised by the result.",
+    "example_vi": "Tôi hơi ngạc nhiên về kết quả.",
+    "topic": "mind",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "somewhat different",
       "somewhat limited"
@@ -84,6 +112,13 @@
     "ipa_source": "oxford",
     "meaning_vi": "có lẽ, chắc là (suy đoán hợp lý)",
     "example": "He's not answering, so he's presumably in a meeting.",
+    "example_vi": "Anh ấy không nghe máy, nên chắc là đang họp.",
+    "note": "presumably: suy đoán hợp lý. apparently: nghe nói, thấy có vẻ vậy.",
+    "topic": "work",
+    "grammar": [
+      "g-present-continuous",
+      "g-linkers"
+    ],
     "collocations": [
       "presumably because",
       "presumably due to"
@@ -101,6 +136,11 @@
     "ipa_source": "oxford",
     "meaning_vi": "gần như, hầu như",
     "example": "It is virtually impossible to park here at noon.",
+    "example_vi": "Buổi trưa hầu như không thể đỗ xe ở đây.",
+    "topic": "daily",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "virtually impossible",
       "virtually identical"
@@ -117,6 +157,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "hoàn toàn, tuyệt đối",
     "example": "You are absolutely right.",
+    "example_vi": "Bạn hoàn toàn đúng.",
+    "note": "Đi với tính từ đã mang nghĩa tuyệt đối: absolutely essential. Với tính từ thường dùng very.",
+    "topic": "argument",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "absolutely necessary",
       "absolutely certain"
@@ -133,6 +179,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "tình cờ, vô ý",
     "example": "I accidentally deleted the file.",
+    "example_vi": "Tôi lỡ tay xoá mất tệp.",
+    "note": "Trái nghĩa với deliberately (cố ý).",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "accidentally break",
       "accidentally discover"
@@ -150,6 +202,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "một cách tích cực, chủ động",
     "example": "She is actively looking for a new job.",
+    "example_vi": "Cô ấy đang tích cực tìm việc mới.",
+    "topic": "work",
+    "grammar": [
+      "g-present-continuous"
+    ],
     "collocations": [
       "actively involved in",
       "actively encourage"
@@ -167,6 +224,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "xấp xỉ, khoảng",
     "example": "The lesion is approximately two centimetres long.",
+    "example_vi": "Tổn thương dài khoảng hai xăng-ti-mét.",
+    "note": "approximately: dùng trong báo cáo, văn viết. roughly, about: dùng khi nói.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "approximately equal",
       "approximately half"
@@ -184,6 +247,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "vừa đủ, hầu như không",
     "example": "He could barely walk after the operation.",
+    "example_vi": "Sau ca mổ anh ấy hầu như không đi được.",
+    "note": "Đã mang nghĩa phủ định nên không thêm not. hardly dùng tương tự.",
+    "topic": "health",
+    "grammar": [
+      "g-basic-modals"
+    ],
     "collocations": [
       "barely visible",
       "barely enough"
@@ -200,6 +269,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "hoàn toàn",
     "example": "I completely forgot about the meeting.",
+    "example_vi": "Tôi quên hẳn cuộc họp.",
+    "note": "completely dùng rộng, đi được với cả động từ. entirely hay gặp trong \"not entirely\". absolutely để nhấn mạnh.",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "completely different",
       "completely recover"
@@ -217,6 +292,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhất quán, đều đặn",
     "example": "She has consistently good results.",
+    "example_vi": "Cô ấy luôn có kết quả tốt.",
+    "topic": "study",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "consistently high",
       "consistently show"
@@ -234,6 +314,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "cố ý",
     "example": "He deliberately ignored my question.",
+    "example_vi": "Anh ấy cố tình lờ câu hỏi của tôi.",
+    "topic": "mind",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "deliberately avoid",
       "deliberately slow"
@@ -250,6 +335,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "một cách hiệu quả; trên thực tế",
     "example": "You need to use your time more effectively.",
+    "example_vi": "Bạn cần dùng thời gian hiệu quả hơn.",
+    "note": "effectively: đạt mục đích. efficiently: ít tốn công sức.",
+    "topic": "work",
+    "grammar": [
+      "g-comparison",
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "communicate effectively",
       "work effectively"
@@ -267,6 +359,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "hoàn toàn",
     "example": "I'm not entirely sure about the answer.",
+    "example_vi": "Tôi không hoàn toàn chắc về câu trả lời.",
+    "note": "Hay dùng để nói giảm: not entirely sure. completely mạnh và thông dụng hơn.",
+    "topic": "argument",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "entirely different",
       "not entirely clear"
@@ -284,6 +382,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "như nhau, công bằng",
     "example": "Both methods are equally effective.",
+    "example_vi": "Cả hai phương pháp đều hiệu quả như nhau.",
+    "topic": "study",
+    "grammar": [
+      "g-quantifiers"
+    ],
     "collocations": [
       "equally important",
       "share equally"
@@ -301,6 +404,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "cuối cùng, rốt cuộc",
     "example": "After three hours, we eventually found the problem.",
+    "example_vi": "Sau ba tiếng, cuối cùng chúng tôi cũng tìm ra vấn đề.",
+    "note": "eventually: sau một thời gian dài. finally: sau cùng, hoặc mục cuối danh sách. Không phải \"có thể\" (possibly).",
+    "topic": "work",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "eventually become",
       "eventually lead to"
@@ -317,6 +426,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "cực kỳ",
     "example": "It is extremely important to wash your hands.",
+    "example_vi": "Rửa tay là việc cực kỳ quan trọng.",
+    "topic": "health",
+    "grammar": [
+      "g-gerund-infinitive"
+    ],
     "collocations": [
       "extremely difficult",
       "extremely rare"
@@ -333,6 +447,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "khá, tương đối",
     "example": "The test is fairly simple.",
+    "example_vi": "Xét nghiệm này khá đơn giản.",
+    "note": "Mức độ tăng dần: fairly, quite, very, extremely.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "fairly common",
       "fairly well"
@@ -350,6 +470,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "thường xuyên",
     "example": "This mistake is frequently made by students.",
+    "example_vi": "Sinh viên thường xuyên mắc lỗi này.",
+    "note": "Trang trọng hơn often.",
+    "topic": "study",
+    "grammar": [
+      "g-passive"
+    ],
     "collocations": [
       "frequently asked questions",
       "occur frequently"
@@ -367,6 +493,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "dần dần",
     "example": "Her health is gradually improving.",
+    "example_vi": "Sức khoẻ của bà ấy đang dần cải thiện.",
+    "topic": "health",
+    "grammar": [
+      "g-present-continuous"
+    ],
     "collocations": [
       "gradually increase",
       "gradually become"
@@ -383,6 +514,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "ngay lập tức",
     "example": "Call a doctor immediately if you feel worse.",
+    "example_vi": "Hãy gọi bác sĩ ngay nếu bạn thấy nặng hơn.",
+    "topic": "health",
+    "grammar": [
+      "g-conditionals",
+      "g-imperatives"
+    ],
     "collocations": [
       "immediately after",
       "respond immediately"
@@ -400,6 +537,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "nhất thiết",
     "example": "Expensive does not necessarily mean better.",
+    "example_vi": "Đắt tiền không nhất thiết là tốt hơn.",
+    "note": "Hầu như chỉ dùng trong câu phủ định: not necessarily.",
+    "topic": "argument",
+    "grammar": [
+      "g-comparison",
+      "g-present-simple"
+    ],
     "collocations": [
       "not necessarily true",
       "not necessarily the case"
@@ -417,6 +561,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "thỉnh thoảng",
     "example": "I occasionally work at weekends.",
+    "example_vi": "Thỉnh thoảng tôi làm việc cuối tuần.",
+    "topic": "work",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "occasionally happen",
       "only occasionally"
@@ -434,6 +583,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "đặc biệt là",
     "example": "The food was good, particularly the soup.",
+    "example_vi": "Đồ ăn ngon, nhất là món súp.",
+    "note": "particularly đứng ngay trước từ được nhấn. in particular thường đứng sau hoặc đầu câu.",
+    "topic": "daily",
+    "grammar": [
+      "g-past-simple"
+    ],
     "collocations": [
       "particularly important",
       "not particularly"
@@ -450,6 +605,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "có khả năng, có thể",
     "example": "This is a potentially dangerous situation.",
+    "example_vi": "Đây là tình huống có thể gây nguy hiểm.",
+    "topic": "health",
+    "grammar": [
+      "g-articles"
+    ],
     "collocations": [
       "potentially serious",
       "potentially harmful"
@@ -467,6 +627,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "trước đây",
     "example": "He had previously worked in a small clinic.",
+    "example_vi": "Trước đó anh ấy từng làm ở một phòng khám nhỏ.",
+    "topic": "work",
+    "grammar": [
+      "g-twelve-tenses"
+    ],
     "collocations": [
       "previously unknown",
       "previously reported"
@@ -483,6 +648,11 @@
     "ipa_source": "cmu",
     "meaning_vi": "chủ yếu",
     "example": "The disease primarily affects children.",
+    "example_vi": "Bệnh này chủ yếu gặp ở trẻ em.",
+    "topic": "health",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "primarily responsible for",
       "primarily because of"
@@ -499,6 +669,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "khoảng chừng, đại khái",
     "example": "The trip takes roughly two hours.",
+    "example_vi": "Chuyến đi mất khoảng hai tiếng.",
+    "note": "roughly: khoảng chừng, khi nói. approximately: trang trọng, có số đo.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
     "collocations": [
       "roughly equal",
       "roughly speaking"

@@ -1,49 +1,52 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
-import { getPronLesson, pronCards, pronLessons, pronPacks, pronTopics } from "@/content/pronunciation";
+import { PRON_FOCUS } from "@/content/links";
+import { getPronTopic, pronCards, pronLessons, pronPacks } from "@/content/pronunciation";
 import { isDue, toDay } from "@/lib/flashcards/srs";
-import { browserStore, statusOf, type PronunciationStore, type PronStatus } from "@/lib/pronunciation/storage";
-import { PRON_LEVELS, PRON_TIER_CONFIG, PRON_TIERS, type PronExample, type PronLevel, type PronTopic } from "@/lib/pronunciation/types";
+import { statusOf, type PronStatus } from "@/lib/pronunciation/storage";
+import { PRON_LEVELS, type PronLevel, type PronTopic } from "@/lib/pronunciation/types";
+import { pronItem, type StudyItem } from "@/lib/srs/queue";
 import { Chip } from "../Chip";
-import { useSpeech } from "../flashcards/useSpeech";
 import { LevelBadge } from "../grammar/badges";
-import { PronDeck } from "./PronDeck";
-import { PronStatusBadge, SaveWarning } from "./PronStatusBadge";
-import { usePronunciation } from "./usePronunciation";
+import { usePronunciation } from "../StoresProvider";
+import { StudyRun } from "../study/StudyRun";
+import { EmptyState, LessonCard, ProgressBar, SaveWarning, Skeleton } from "../ui";
+import { useSessionState } from "../useSessionState";
+import { PronStatusBadge } from "./PronStatusBadge";
+
+const STATUSES: { id: PronStatus; label: string }[] = [
+  { id: "new", label: "Chưa học" },
+  { id: "learning", label: "Đang ôn" },
+  { id: "mastered", label: "Đã nắm" },
+];
 
 function TopicCard({ topic, status }: { topic: PronTopic; status: PronStatus }) {
-  const ready = !!getPronLesson(topic.id);
   const pack = topic.domain && pronPacks.find((p) => p.topics.includes(topic));
-  const body = (
-    <>
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-bold">{topic.title_vi} <LevelBadge level={topic.level} /></h3>
-        {ready ? <PronStatusBadge status={status} /> : <span className="chip whitespace-nowrap bg-slate-100 px-2 py-0.5 text-xs text-slate-700">Sắp có</span>}
-      </div>
-      <p className="text-sm font-semibold text-brand-700">{topic.title}</p>
-      <p className="mt-1 text-sm text-slate-700">{topic.outcome}</p>
-      {pack && <p className="mt-2"><span className="chip bg-rosy px-2 py-0.5 text-xs text-rose-900">🩻 {pack.label_vi}</span></p>}
-    </>
-  );
-  return ready ? (
-    <Link href={`/pronunciation/${topic.slug}`} className="block h-full rounded-2xl border-2 border-brand-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md">{body}</Link>
-  ) : (
-    <div className="h-full rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 p-4">{body}</div>
+  return (
+    <LessonCard href={`/pronunciation/${topic.slug}`} title={<>{topic.title_vi} <LevelBadge level={topic.level} /></>} subtitle={topic.title} badge={<PronStatusBadge status={status} />}>
+      <p>{topic.outcome}</p>
+      <p className="rounded-xl bg-rosy px-2.5 py-1.5 text-rose-900"><strong>Hay sai:</strong> {topic.priority_error}</p>
+      {pack && <p><span className="chip bg-rosy px-2 py-0.5 text-xs text-rose-900">🩻 {pack.label_vi}</span></p>}
+    </LessonCard>
   );
 }
 
-export function PronHub({ store = browserStore }: { store?: PronunciationStore }) {
-  const { state, saveFailed, putCard } = usePronunciation(store);
-  const [level, setLevel] = useState<PronLevel | null>(null);
-  const [deck, setDeck] = useState<PronExample[] | null>(null);
-  const { speak, stop, supported } = useSpeech(state?.settings.accent ?? "AmE", state?.settings.rate);
+/** The pronunciation lab: lessons grouped by the skill they train, from single sounds to intonation. */
+export function PronHub() {
+  const { state, saveFailed } = usePronunciation();
+  const [{ level, status }, set] = useSessionState<{ level: PronLevel | null; status: PronStatus | null }>("pronunciation", { level: null, status: null });
+  const [run, setRun] = useState<StudyItem[] | null>(null);
 
-  if (!state) return <p className="text-slate-600">Đang tải…</p>;
-  if (deck) return <PronDeck cards={deck} progress={state.cards} onGrade={putCard} onSpeak={(t) => speak(t)} canSpeak={supported} onExit={() => { stop(); setDeck(null); }} />;
+  if (!state) return <Skeleton cards={6} />;
+  if (run) return <StudyRun title="Ôn thẻ phát âm" items={run} onExit={() => setRun(null)} />;
 
-  const due = pronCards.filter((c) => isDue(state.cards[c.id], toDay(new Date())));
+  const today = toDay(new Date());
+  const due = pronCards.filter((c) => isDue(state.cards[c.id], today));
   const mastered = pronLessons.filter((l) => statusOf(state.lessons[l.id]) === "mastered").length;
+  const groups = PRON_FOCUS.map((g) => ({
+    ...g,
+    list: g.topics.map((id) => getPronTopic(id)!).filter((t) => (!level || t.level === level) && (!status || statusOf(state.lessons[t.id]) === status)),
+  })).filter((g) => g.list.length);
   return (
     <div className="space-y-6">
       <section className="card space-y-4">
@@ -52,30 +55,36 @@ export function PronHub({ store = browserStore }: { store?: PronunciationStore }
           <p className="text-slate-700">Mục tiêu là nói rõ, dễ hiểu, không phải bắt chước giọng bản xứ. Chuẩn chính: giọng Mỹ, có ghi chú giọng Anh khi dễ nhầm.</p>
         </div>
         <SaveWarning show={saveFailed} />
-        <div>
-          <div className="flex justify-between text-sm"><span>Đã nắm</span><span>{mastered}/{pronLessons.length} bài</span></div>
-          <div className="h-2.5 rounded-full bg-brand-100"><div className="h-2.5 rounded-full bg-brand-500 transition-all duration-700" style={{ width: `${(mastered / pronLessons.length) * 100}%` }} /></div>
-        </div>
+        <ProgressBar label="Đã nắm" value={mastered / pronLessons.length} text={`${mastered}/${pronLessons.length} bài`} />
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" className="btn-primary" disabled={!due.length} onClick={() => setDeck(due)}>🃏 Ôn thẻ đến hạn ({due.length})</button>
+          <button type="button" className="btn-primary" disabled={!due.length} onClick={() => setRun(due.map(pronItem))}>🃏 Ôn thẻ đến hạn ({due.length})</button>
           {!due.length && <span className="text-sm text-slate-600">Thẻ xuất hiện ở đây sau khi bạn ôn thẻ lật trong một bài.</span>}
         </div>
-        <div role="group" aria-label="Lọc theo trình độ" className="flex flex-wrap gap-2">
-          <Chip on={!level} onClick={() => setLevel(null)}>Mọi trình độ</Chip>
-          {PRON_LEVELS.map((l) => <Chip key={l} on={level === l} onClick={() => setLevel(l)}>{l}</Chip>)}
+        <div className="space-y-2">
+          <div role="group" aria-label="Lọc theo trình độ" className="flex flex-wrap gap-2">
+            <Chip on={!level} onClick={() => set({ level: null })}>Mọi trình độ</Chip>
+            {PRON_LEVELS.map((l) => <Chip key={l} on={level === l} onClick={() => set({ level: l })}>{l}</Chip>)}
+          </div>
+          <div role="group" aria-label="Lọc theo trạng thái" className="flex flex-wrap gap-2">
+            <Chip on={!status} onClick={() => set({ status: null })}>Mọi trạng thái</Chip>
+            {STATUSES.map((s) => <Chip key={s.id} on={status === s.id} onClick={() => set({ status: s.id })}>{s.label}</Chip>)}
+          </div>
         </div>
       </section>
-      {PRON_TIERS.map((t) => {
-        const tier = PRON_TIER_CONFIG[t];
-        const topics = pronTopics.filter((x) => x.tier === t && (!level || x.level === level));
-        if (!topics.length) return null;
-        return (
-          <section key={t} className={`card space-y-3 ${tier.bg}`}>
-            <h2 className="text-xl font-bold">Tầng {tier.n} · {tier.label_vi}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{topics.map((x) => <li key={x.id}><TopicCard topic={x} status={statusOf(state.lessons[x.id])} /></li>)}</ul>
-          </section>
-        );
-      })}
+      {!groups.length && (
+        <EmptyState icon="🔎" title="Không có bài nào khớp với bộ lọc.">
+          <button type="button" className="btn-ghost" onClick={() => set({ level: null, status: null })}>Xoá bộ lọc</button>
+        </EmptyState>
+      )}
+      {groups.map((g) => (
+        <section key={g.id} className={`card space-y-3 ${g.bg}`}>
+          <div>
+            <h2 className="text-xl font-bold"><span aria-hidden>{g.icon}</span> {g.title}</h2>
+            <p className="text-sm text-slate-700">{g.hint}</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{g.list.map((t) => <li key={t.id}><TopicCard topic={t} status={statusOf(state.lessons[t.id])} /></li>)}</ul>
+        </section>
+      ))}
     </div>
   );
 }

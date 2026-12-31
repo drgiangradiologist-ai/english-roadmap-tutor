@@ -43,3 +43,6 @@ export const grammarTopics: GrammarTopic[] = [
   { id: "g-compound-adjectives", slug: "tinh-tu-ghep", level: "C1", tier: "C1", theme: "nouns", title: "Compound adjectives", title_vi: "Tính từ ghép", summary: "contrast-enhanced, well-defined, a five-year-old boy.", keywords: ["hyphen", "contrast-enhanced", "well-defined", "gạch nối"], relatedIds: ["g-nominalisation"] },
   { id: "g-nominalisation", slug: "danh-tu-hoa", level: "C1", tier: "C1", theme: "nouns", title: "Nominalisation", title_vi: "Danh từ hóa", summary: "Biến động từ, tính từ thành cụm danh từ để câu văn cô đọng và học thuật hơn.", keywords: ["nominalization", "reduce reduction", "noun phrase", "học thuật"], relatedIds: ["g-passive", "g-compound-adjectives", "g-parts-of-speech"] },
 ];
+
+const topicById = new Map(grammarTopics.map((t) => [t.id, t]));
+export const getGrammarTopic = (id: string): GrammarTopic | undefined => topicById.get(id);

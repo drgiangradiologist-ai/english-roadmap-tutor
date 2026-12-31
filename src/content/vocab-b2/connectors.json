@@ -7,6 +7,16 @@
     "ipa_source": "oxford",
     "meaning_vi": "tuy nhiên, dù vậy",
     "example": "The task was difficult. Nevertheless, we finished on time.",
+    "example_vi": "Nhiệm vụ rất khó. Tuy vậy, chúng tôi vẫn hoàn thành đúng hạn.",
+    "note": "Nối hai câu, có dấu phẩy sau. although thì nối hai vế trong một câu.",
+    "topic": "argument",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "but nevertheless",
+      "nevertheless, it is worth"
+    ],
     "emoji": "🌦️"
   },
   {
@@ -17,6 +27,16 @@
     "ipa_source": "oxford",
     "meaning_vi": "trong khi (chỉ sự tương phản)",
     "example": "I like tea, whereas my sister prefers coffee.",
+    "example_vi": "Tôi thích trà, còn chị tôi thích cà phê hơn.",
+    "note": "whereas chỉ dùng để đối chiếu hai vế. while còn có nghĩa \"trong lúc\".",
+    "topic": "argument",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "whereas in the past",
+      "whereas others"
+    ],
     "emoji": "↔️"
   },
   {
@@ -27,6 +47,17 @@
     "ipa_source": "oxford",
     "meaning_vi": "do đó, vì vậy",
     "example": "The scanner broke down. Consequently, several appointments were cancelled.",
+    "example_vi": "Máy chụp bị hỏng. Do đó, một số lịch hẹn đã bị huỷ.",
+    "note": "Trang trọng hơn so. Đứng đầu câu và có dấu phẩy.",
+    "topic": "work",
+    "grammar": [
+      "g-linkers",
+      "g-passive"
+    ],
+    "collocations": [
+      "and consequently",
+      "consequently lead to"
+    ],
     "family": [
       "n. consequence",
       "adj. consequent"
@@ -41,6 +72,16 @@
     "ipa_source": "oxford",
     "meaning_vi": "hơn nữa, ngoài ra",
     "example": "The drug is cheap. Furthermore, it has few side effects.",
+    "example_vi": "Thuốc này rẻ. Hơn nữa, nó ít tác dụng phụ.",
+    "note": "furthermore và moreover: thêm một ý cùng chiều, văn viết. Khi nói dùng also, besides.",
+    "topic": "health",
+    "grammar": [
+      "g-linkers",
+      "g-quantifiers"
+    ],
+    "collocations": [
+      "and furthermore"
+    ],
     "emoji": "📚"
   },
   {
@@ -51,6 +92,17 @@
     "ipa_source": "unverified",
     "meaning_vi": "miễn là, với điều kiện là",
     "example": "You can go home, provided that you rest.",
+    "example_vi": "Bạn có thể về nhà, miễn là bạn nghỉ ngơi.",
+    "note": "Sau provided that không dùng will. as long as thân mật hơn.",
+    "topic": "health",
+    "grammar": [
+      "g-conditionals",
+      "g-basic-modals"
+    ],
+    "collocations": [
+      "provided that you have",
+      "only provided that"
+    ],
     "emoji": "🔑"
   },
   {
@@ -61,6 +113,12 @@
     "ipa_source": "unverified",
     "meaning_vi": "ngược lại, trái lại",
     "example": "The north is cold. In contrast, the south is warm all year.",
+    "example_vi": "Miền Bắc lạnh. Ngược lại, miền Nam ấm quanh năm.",
+    "note": "in contrast: đối chiếu hai đối tượng. on the contrary: bác bỏ điều vừa nói.",
+    "topic": "society",
+    "grammar": [
+      "g-linkers"
+    ],
     "collocations": [
       "in stark contrast"
     ],
@@ -74,6 +132,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "mặt khác",
     "example": "City life is exciting. On the other hand, it can be stressful.",
+    "example_vi": "Sống ở thành phố thú vị. Mặt khác, nó có thể gây căng thẳng.",
+    "note": "Nêu mặt thứ hai của cùng một vấn đề. Không nói \"on the other side\".",
+    "topic": "argument",
+    "grammar": [
+      "g-linkers",
+      "g-basic-modals"
+    ],
+    "collocations": [
+      "on the one hand … on the other hand"
+    ],
     "emoji": "👐"
   },
   {
@@ -84,6 +152,16 @@
     "ipa_source": "cmu",
     "meaning_vi": "hơn nữa, vả lại",
     "example": "The method is safe. Moreover, it is easy to learn.",
+    "example_vi": "Phương pháp này an toàn. Hơn nữa, nó dễ học.",
+    "note": "Cùng nghĩa với furthermore, dùng trong văn viết.",
+    "topic": "argument",
+    "grammar": [
+      "g-linkers",
+      "g-gerund-infinitive"
+    ],
+    "collocations": [
+      "and moreover"
+    ],
     "emoji": "🧱"
   },
   {
@@ -94,6 +172,16 @@
     "ipa_source": "cmu",
     "meaning_vi": "vì vậy, do đó",
     "example": "The image was not clear. Therefore, we repeated the scan.",
+    "example_vi": "Hình không rõ. Vì vậy, chúng tôi chụp lại.",
+    "note": "Trang trọng hơn so. Giữa câu cần dấu chấm phẩy hoặc \"and\" phía trước.",
+    "topic": "health",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "and therefore",
+      "it is therefore important to"
+    ],
     "emoji": "👉"
   },
   {
@@ -104,6 +192,13 @@
     "ipa_source": "cmu",
     "meaning_vi": "nếu không thì",
     "example": "Take a map. Otherwise, you might get lost.",
+    "example_vi": "Hãy mang theo bản đồ. Nếu không, bạn có thể bị lạc.",
+    "note": "unless you/we do otherwise; or otherwise",
+    "topic": "daily",
+    "grammar": [
+      "g-imperatives",
+      "g-basic-modals"
+    ],
     "emoji": "🗺️"
   },
   {
@@ -114,6 +209,17 @@
     "ipa_source": "cmu",
     "meaning_vi": "trong khi đó",
     "example": "The doctor called the family. Meanwhile, the nurse prepared the room.",
+    "example_vi": "Bác sĩ gọi cho gia đình. Trong lúc đó, y tá chuẩn bị phòng.",
+    "note": "meanwhile là trạng từ, đứng đầu câu. while là liên từ, nối hai vế.",
+    "topic": "health",
+    "grammar": [
+      "g-linkers",
+      "g-past-simple"
+    ],
+    "collocations": [
+      "in the meanwhile",
+      "meanwhile, back at home"
+    ],
     "emoji": "⏱️"
   },
   {
@@ -124,6 +230,17 @@
     "ipa_source": "cmu",
     "meaning_vi": "dù vậy, tuy thế",
     "example": "The exam was hard. Nonetheless, most students passed.",
+    "example_vi": "Bài thi khó. Dù vậy, hầu hết sinh viên vẫn đỗ.",
+    "note": "Cùng nghĩa và cách dùng với nevertheless.",
+    "topic": "study",
+    "grammar": [
+      "g-linkers",
+      "g-quantifiers"
+    ],
+    "collocations": [
+      "but nonetheless",
+      "nonetheless important"
+    ],
     "emoji": "💪"
   },
   {
@@ -134,6 +251,12 @@
     "ipa_source": "cmu",
     "meaning_vi": "tương tự như vậy",
     "example": "Adults need sleep. Likewise, children need a regular bedtime.",
+    "example_vi": "Người lớn cần ngủ. Tương tự, trẻ em cần giờ đi ngủ cố định.",
+    "note": "and likewise; do likewise",
+    "topic": "health",
+    "grammar": [
+      "g-linkers"
+    ],
     "emoji": "👯"
   },
   {
@@ -144,6 +267,17 @@
     "ipa_source": "cmu",
     "meaning_vi": "mặc dù",
     "example": "Although it was raining, we went for a walk.",
+    "example_vi": "Dù trời mưa, chúng tôi vẫn đi dạo.",
+    "note": "Có although thì không thêm but.",
+    "topic": "daily",
+    "grammar": [
+      "g-linkers",
+      "g-twelve-tenses"
+    ],
+    "collocations": [
+      "although it is true that",
+      "although not always"
+    ],
     "emoji": "🌧️"
   },
   {
@@ -154,6 +288,18 @@
     "ipa_source": "cmu",
     "meaning_vi": "trừ khi",
     "example": "You won't get better unless you rest.",
+    "example_vi": "Bạn sẽ không khoẻ hơn nếu không nghỉ ngơi.",
+    "note": "unless = if … not, nên vế sau unless ở thể khẳng định.",
+    "topic": "health",
+    "grammar": [
+      "g-conditionals",
+      "g-will",
+      "g-comparison"
+    ],
+    "collocations": [
+      "unless otherwise stated",
+      "not unless"
+    ],
     "emoji": "🛌"
   },
   {
@@ -164,6 +310,17 @@
     "ipa_source": "unverified",
     "meaning_vi": "miễn là",
     "example": "You can stay here as long as you are quiet.",
+    "example_vi": "Bạn có thể ở lại đây miễn là giữ yên lặng.",
+    "note": "Nghĩa \"miễn là\" hoặc \"trong suốt thời gian\". Không dùng will ở vế này.",
+    "topic": "daily",
+    "grammar": [
+      "g-conditionals",
+      "g-basic-modals"
+    ],
+    "collocations": [
+      "as long as possible",
+      "for as long as"
+    ],
     "emoji": "🤫"
   },
   {
@@ -174,6 +331,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "mặc dù (nhấn mạnh)",
     "example": "Even though she was ill, she finished the report.",
+    "example_vi": "Mặc dù bị ốm, cô ấy vẫn làm xong báo cáo.",
+    "note": "even though: điều có thật. even if: điều giả định.",
+    "topic": "work",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "even though it is",
+      "even though I knew"
+    ],
     "emoji": "🤧"
   },
   {
@@ -184,6 +351,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "phòng khi",
     "example": "Take an umbrella in case it rains.",
+    "example_vi": "Mang ô theo phòng khi trời mưa.",
+    "note": "in case: chuẩn bị trước, dù chuyện có xảy ra hay không. if: chỉ làm khi chuyện xảy ra.",
+    "topic": "daily",
+    "grammar": [
+      "g-imperatives"
+    ],
+    "collocations": [
+      "just in case",
+      "in case of emergency"
+    ],
     "emoji": "☂️"
   },
   {
@@ -194,6 +371,17 @@
     "ipa_source": "unverified",
     "meaning_vi": "để, để mà",
     "example": "Speak slowly so that everyone can understand you.",
+    "example_vi": "Hãy nói chậm để mọi người hiểu bạn.",
+    "note": "so that + mệnh đề (thường có can, could). to + V khi cùng chủ ngữ.",
+    "topic": "study",
+    "grammar": [
+      "g-imperatives",
+      "g-basic-modals"
+    ],
+    "collocations": [
+      "so that we can",
+      "so that nobody"
+    ],
     "emoji": "🎯"
   },
   {
@@ -204,6 +392,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "kết quả là",
     "example": "He missed the bus. As a result, he was late.",
+    "example_vi": "Anh ấy lỡ xe buýt. Kết quả là anh ấy bị muộn.",
+    "note": "as a result đứng một mình đầu câu. as a result of + danh từ.",
+    "topic": "daily",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "as a result of",
+      "as a direct result"
+    ],
     "emoji": "🚌"
   },
   {
@@ -214,6 +412,17 @@
     "ipa_source": "unverified",
     "meaning_vi": "ví dụ như",
     "example": "Some foods are high in salt. For instance, instant noodles contain a lot.",
+    "example_vi": "Một số thực phẩm nhiều muối. Ví dụ, mì ăn liền chứa rất nhiều.",
+    "note": "Như for example. such as thì nối thẳng vào danh từ, không có dấu phẩy sau.",
+    "topic": "health",
+    "grammar": [
+      "g-quantifiers",
+      "g-linkers"
+    ],
+    "collocations": [
+      "take, for instance",
+      "for instance, when"
+    ],
     "emoji": "🍜"
   },
   {
@@ -224,6 +433,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "nói cách khác",
     "example": "The scan was normal. In other words, nothing is wrong.",
+    "example_vi": "Kết quả chụp bình thường. Nói cách khác, không có vấn đề gì.",
+    "note": "Nói lại cùng một ý cho dễ hiểu. Muốn kết luận thì dùng therefore.",
+    "topic": "health",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "or, in other words",
+      "in other words, it means"
+    ],
     "emoji": "💬"
   },
   {
@@ -234,6 +453,17 @@
     "ipa_source": "unverified",
     "meaning_vi": "tóm lại, kết luận là",
     "example": "In conclusion, the new treatment is safe and effective.",
+    "example_vi": "Tóm lại, phương pháp điều trị mới an toàn và hiệu quả.",
+    "note": "Chỉ dùng mở đoạn kết của bài viết, bài nói. \"At last\" không có nghĩa này.",
+    "topic": "argument",
+    "grammar": [
+      "g-linkers",
+      "g-parallelism"
+    ],
+    "collocations": [
+      "in conclusion, I believe",
+      "in conclusion, it is clear that"
+    ],
     "emoji": "🏁"
   },
   {
@@ -244,6 +474,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "đặc biệt là",
     "example": "I love fruit. In particular, I like mangoes.",
+    "example_vi": "Tôi mê trái cây. Đặc biệt là tôi thích xoài.",
+    "note": "Đứng đầu câu hoặc sau danh từ: mangoes in particular. particularly đứng trước từ được nhấn.",
+    "topic": "daily",
+    "grammar": [
+      "g-present-simple"
+    ],
+    "collocations": [
+      "nothing in particular",
+      "in particular, we need"
+    ],
     "emoji": "🥭"
   },
   {
@@ -254,6 +494,16 @@
     "ipa_source": "unverified",
     "meaning_vi": "trái lại, ngược lại",
     "example": "I'm not angry. On the contrary, I'm very pleased.",
+    "example_vi": "Tôi không giận. Trái lại, tôi rất vui.",
+    "note": "Bác bỏ điều vừa nói. So sánh hai thứ khác nhau thì dùng in contrast.",
+    "topic": "mind",
+    "grammar": [
+      "g-linkers"
+    ],
+    "collocations": [
+      "quite the contrary",
+      "evidence to the contrary"
+    ],
     "emoji": "😊"
   },
   {
@@ -264,6 +514,17 @@
     "ipa_source": "unverified",
     "meaning_vi": "không những … mà còn",
     "example": "She is not only a good doctor but also a great teacher.",
+    "example_vi": "Cô ấy không chỉ là bác sĩ giỏi mà còn là một giáo viên tuyệt vời.",
+    "target": "not only … but also",
+    "note": "Hai vế phải cùng loại từ. \"Not only\" đứng đầu câu thì đảo ngữ.",
+    "topic": "work",
+    "grammar": [
+      "g-parallelism"
+    ],
+    "collocations": [
+      "not only for … but also for",
+      "not only because"
+    ],
     "emoji": "👩‍🏫"
   }
 ]

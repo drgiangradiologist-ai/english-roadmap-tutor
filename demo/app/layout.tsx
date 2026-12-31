@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-full flex-col text-slate-900">
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <LocalApiProvider>
-          <div className="bg-lemon px-4 py-2 text-center text-sm font-medium text-amber-950">
+          <div data-chrome className="bg-lemon px-4 py-2 text-center text-sm font-medium text-amber-950">
             Bản demo: tutor chấm theo quy tắc (chưa có AI thật), tiến độ chỉ lưu trong trình duyệt này.
           </div>
           <AppNav />

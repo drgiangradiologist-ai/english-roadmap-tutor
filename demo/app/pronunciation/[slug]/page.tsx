@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { DemoPronLesson } from "./lesson-view";
+import { PronLessonView } from "@/components/pronunciation/PronLessonView";
 import { getPronLesson, getPronTopicBySlug, pronTopics } from "@/content/pronunciation";
 
 export function generateStaticParams() {
@@ -9,5 +9,5 @@ export function generateStaticParams() {
 export default async function PronunciationLessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const topic = getPronTopicBySlug((await params).slug);
   if (!topic || !getPronLesson(topic.id)) notFound();
-  return <DemoPronLesson lessonId={topic.id} />;
+  return <PronLessonView key={topic.id} lessonId={topic.id} />;
 }

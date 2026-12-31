@@ -4,18 +4,23 @@ import { usePathname } from "next/navigation";
 import { AppNav } from "@/components/AppNav";
 import { CHEAT_SHEET_TABS, CheatSheetView } from "@/components/grammar/CheatSheetView";
 import { GrammarLessonView } from "@/components/grammar/GrammarLessonView";
+import { NotFoundScreen } from "@/components/NotFoundScreen";
+import { PronLessonView } from "@/components/pronunciation/PronLessonView";
 import { getGrammarLessonBySlug } from "@/content/grammar";
 import { getPronLesson, getPronTopicBySlug } from "@/content/pronunciation";
+import { ErrorCatcher } from "@demo/lib/DemoError";
 import { LocalApiProvider } from "@demo/lib/LocalApiProvider";
 import Home from "@demo/app/page";
 import GrammarPage from "@demo/app/grammar/page";
-import { LessonView } from "@demo/app/lesson/[lessonId]/lesson-view";
+import { DemoLesson } from "@demo/app/lesson/[lessonId]/lesson-view";
 import OnboardingPage from "@demo/app/onboarding/page";
 import PronunciationPage from "@demo/app/pronunciation/page";
-import { DemoPronLesson } from "@demo/app/pronunciation/[slug]/lesson-view";
+import PracticePage from "@demo/app/practice/page";
 import ReviewPage from "@demo/app/review/page";
 import RoadmapPage from "@demo/app/roadmap/page";
+import SearchPage from "@demo/app/search/page";
 import SpeakingPage from "@demo/app/speaking/page";
+import TodayPage from "@demo/app/today/page";
 import VocabularyPage from "@demo/app/vocabulary/page";
 import WritingPage from "@demo/app/writing/page";
 
@@ -24,10 +29,13 @@ const PAGES: Record<string, React.ComponentType> = {
   "/": Home,
   "/grammar": GrammarPage,
   "/onboarding": OnboardingPage,
+  "/practice": PracticePage,
   "/pronunciation": PronunciationPage,
   "/review": ReviewPage,
   "/roadmap": RoadmapPage,
+  "/search": SearchPage,
   "/speaking": SpeakingPage,
+  "/today": TodayPage,
   "/vocabulary": VocabularyPage,
   "/writing": WritingPage,
 };
@@ -36,7 +44,7 @@ function Page({ path }: { path: string }) {
   const Static = PAGES[path];
   if (Static) return <Static />;
   const [, section, a, b] = path.split("/");
-  if (section === "lesson" && a) return <LessonView lessonId={a} />;
+  if (section === "lesson" && a) return <DemoLesson lessonId={a} />;
   if (section === "grammar" && a === "cheat-sheets" && CHEAT_SHEET_TABS.some((t) => t.slug === b)) return <CheatSheetView slug={b} />;
   if (section === "grammar" && a) {
     const lesson = getGrammarLessonBySlug(a);
@@ -44,9 +52,9 @@ function Page({ path }: { path: string }) {
   }
   if (section === "pronunciation" && a) {
     const topic = getPronTopicBySlug(a);
-    if (topic && getPronLesson(topic.id)) return <DemoPronLesson lessonId={topic.id} />;
+    if (topic && getPronLesson(topic.id)) return <PronLessonView lessonId={topic.id} />;
   }
-  return <p>Không tìm thấy trang. <a href="#/" className="underline">Về trang chủ</a></p>;
+  return <NotFoundScreen />;
 }
 
 function App() {
@@ -54,11 +62,11 @@ function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [path]);
   return (
     <LocalApiProvider>
-      <div className="bg-lemon px-4 py-2 text-center text-sm font-medium text-amber-950">
+      <div data-chrome className="bg-lemon px-4 py-2 text-center text-sm font-medium text-amber-950">
         Bản demo: tutor chấm theo quy tắc (chưa có AI thật), tiến độ chỉ lưu trong trình duyệt này.
       </div>
       <AppNav />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 md:pb-10"><Page key={path} path={path} /></main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 md:pb-10"><ErrorCatcher key={path}><Page path={path} /></ErrorCatcher></main>
     </LocalApiProvider>
   );
 }

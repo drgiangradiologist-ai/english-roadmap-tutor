@@ -1,46 +1,39 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { getGrammarLesson, grammarLessons, grammarTopics } from "@/content/grammar";
-import { filterTopics } from "@/lib/grammar/search";
-import { GRAMMAR_STATUSES, STATUS_LABEL, THEMES, THEME_LABEL, TIERS, TIER_CONFIG, type GrammarStatus, type GrammarTopic, type Tier } from "@/lib/grammar/types";
+import { PURPOSES } from "@/content/links";
+import { filterTopics, type GrammarFilter } from "@/lib/grammar/search";
+import { GRAMMAR_STATUSES, STATUS_LABEL, THEMES, THEME_LABEL, TIERS, TIER_CONFIG, type GrammarStatus, type GrammarTopic } from "@/lib/grammar/types";
 import { Chip } from "../Chip";
+import { EmptyState, LessonCard, ProgressBar } from "../ui";
+import { useSessionState } from "../useSessionState";
 import { LevelBadge, StatusBadge } from "./badges";
 import { useGrammarProgress } from "./useGrammarProgress";
 
 function TopicCard({ topic, status, score }: { topic: GrammarTopic; status: GrammarStatus; score: number | null }) {
-  const ready = !!getGrammarLesson(topic.id);
-  const body = (
-    <>
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-bold">{topic.title_vi} <LevelBadge level={topic.level} /></h3>
-        {ready ? <StatusBadge status={status} /> : <span className="chip whitespace-nowrap bg-slate-100 px-2 py-0.5 text-xs text-slate-700">Sắp có</span>}
-      </div>
-      <p className="text-sm font-semibold text-brand-700">{topic.title}</p>
-      <p className="mt-1 text-sm text-slate-700">{topic.summary}</p>
-      {score !== null && <p className="mt-1 text-sm text-slate-600">Quick Check cao nhất: {Math.round(score * 100)}%</p>}
-    </>
+  return (
+    <LessonCard href={`/grammar/${topic.slug}`} title={<>{topic.title_vi} <LevelBadge level={topic.level} /></>} subtitle={topic.title} badge={<StatusBadge status={status} />}>
+      <p>{topic.summary}</p>
+      {score !== null && <p className="text-slate-600">Quick Check cao nhất: {Math.round(score * 100)}%</p>}
+    </LessonCard>
   );
-  return ready ? (
-    <Link href={`/grammar/${topic.slug}`} className="block h-full rounded-2xl border-2 border-brand-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md">{body}</Link>
-  ) : (
-    <div className="h-full rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 p-4">{body}</div>
-  );
+}
+
+interface View extends GrammarFilter {
+  by: "level" | "purpose" | "theme";
 }
 
 export function GrammarHub() {
   const { rows, state, statusOf } = useGrammarProgress();
-  const [tier, setTier] = useState<Tier | null>(null);
-  const [status, setStatus] = useState<GrammarStatus | null>(null);
-  const [query, setQuery] = useState("");
-  const [view, setView] = useState<"level" | "theme">("level");
-
-  // Topics that already have a lesson come first; study order is kept otherwise.
-  const found = useMemo(() => filterTopics(grammarTopics, getGrammarLesson, statusOf, { tier, status, query }).sort((a, b) => Number(!!getGrammarLesson(b.id)) - Number(!!getGrammarLesson(a.id))), [tier, status, query, statusOf]);
+  const [{ tier, status, query, by }, set] = useSessionState<View>("grammar", { tier: null, status: null, query: "", by: "level" });
+  const found = useMemo(() => filterTopics(grammarTopics, getGrammarLesson, statusOf, { tier, status, query }), [tier, status, query, statusOf]);
   const groups =
-    view === "level"
+    by === "level"
       ? TIERS.map((t) => ({ key: t, title: `${TIER_CONFIG[t].label} · ${TIER_CONFIG[t].label_vi}`, bg: TIER_CONFIG[t].bg, sheet: TIER_CONFIG[t].slug as string | null, topics: found.filter((x) => x.tier === t) }))
-      : THEMES.map((t) => ({ key: t, title: THEME_LABEL[t], bg: "bg-white", sheet: null, topics: found.filter((x) => x.theme === t) }));
+      : by === "purpose"
+        ? PURPOSES.map((x) => ({ key: x.id, title: `${x.icon} ${x.title}`, bg: "bg-white", sheet: null, topics: found.filter((t) => (x.topics as readonly string[]).includes(t.id)) }))
+        : THEMES.map((t) => ({ key: t, title: THEME_LABEL[t], bg: "bg-white", sheet: null, topics: found.filter((x) => x.theme === t) }));
   const mastered = grammarLessons.filter((l) => statusOf(l.id) === "mastered").length;
 
   return (
@@ -49,38 +42,41 @@ export function GrammarHub() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-3xl font-extrabold">Ngữ pháp A1–C1</h1>
-            <p className="text-slate-700">Học theo cấp độ hoặc tra cứu theo chủ điểm. {grammarLessons.length}/{grammarTopics.length} chủ điểm đã có bài học.</p>
+            <p className="text-slate-700">{grammarTopics.length} chủ điểm. Học lần lượt theo cấp độ, hoặc chọn theo điều bạn muốn nói.</p>
           </div>
           <Link href={`/grammar/cheat-sheets/${TIER_CONFIG.A1_A2.slug}`} className="btn-ghost">📋 Cheat sheet</Link>
         </div>
-        <div>
-          <div className="flex justify-between text-sm"><span>Đã nắm</span><span>{mastered}/{grammarLessons.length} bài</span></div>
-          <div className="h-2.5 rounded-full bg-brand-100"><div className="h-2.5 rounded-full bg-brand-500 transition-all duration-700" style={{ width: `${(mastered / grammarLessons.length) * 100}%` }} /></div>
-        </div>
+        <ProgressBar label="Đã nắm" value={mastered / grammarLessons.length} text={`${mastered}/${grammarLessons.length} bài`} />
         {state === "error" && <p role="alert" className="text-sm text-rose-700">Chưa tải được tiến độ ngữ pháp. Bạn vẫn đọc bài được, hãy tải lại trang để thử lại.</p>}
-        <input type="search" className="input" aria-label="Tìm chủ điểm ngữ pháp" placeholder="Tìm: if, bị động, have + V3, đảo ngữ…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" className="input" aria-label="Tìm chủ điểm ngữ pháp" placeholder="Tìm: if, bị động, have + V3, đảo ngữ…" value={query} onChange={(e) => set({ query: e.target.value })} />
         <div className="space-y-2">
-          <div role="group" aria-label="Lọc theo tầng" className="flex flex-wrap gap-2">
-            <Chip on={!tier} onClick={() => setTier(null)}>Mọi tầng</Chip>
-            {TIERS.map((t) => <Chip key={t} on={tier === t} onClick={() => setTier(t)}>{TIER_CONFIG[t].label}</Chip>)}
-          </div>
-          <div role="group" aria-label="Lọc theo trạng thái" className="flex flex-wrap gap-2">
-            <Chip on={!status} onClick={() => setStatus(null)}>Mọi trạng thái</Chip>
-            {GRAMMAR_STATUSES.map((s) => <Chip key={s} on={status === s} onClick={() => setStatus(s)}>{STATUS_LABEL[s]}</Chip>)}
-          </div>
           <div role="group" aria-label="Cách sắp xếp" className="flex flex-wrap gap-2">
-            <Chip on={view === "level"} onClick={() => setView("level")}>Theo cấp độ</Chip>
-            <Chip on={view === "theme"} onClick={() => setView("theme")}>Theo chủ điểm</Chip>
+            <Chip on={by === "level"} onClick={() => set({ by: "level" })}>Theo cấp độ</Chip>
+            <Chip on={by === "purpose"} onClick={() => set({ by: "purpose" })}>Theo mục đích nói</Chip>
+            <Chip on={by === "theme"} onClick={() => set({ by: "theme" })}>Theo chủ điểm</Chip>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <label className="flex items-center gap-2 text-sm font-semibold">Tầng
+              <select className="input w-auto px-3 py-2 font-normal" value={tier ?? ""} onChange={(e) => set({ tier: TIERS.find((t) => t === e.target.value) ?? null })}>
+                <option value="">Mọi tầng</option>
+                {TIERS.map((t) => <option key={t} value={t}>{TIER_CONFIG[t].label}</option>)}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 text-sm font-semibold">Trạng thái
+              <select className="input w-auto px-3 py-2 font-normal" value={status ?? ""} onChange={(e) => set({ status: GRAMMAR_STATUSES.find((x) => x === e.target.value) ?? null })}>
+                <option value="">Mọi trạng thái</option>
+                {GRAMMAR_STATUSES.map((x) => <option key={x} value={x}>{STATUS_LABEL[x]}</option>)}
+              </select>
+            </label>
           </div>
         </div>
       </section>
 
       <p role="status" className="sr-only">{found.length} chủ điểm</p>
       {found.length === 0 && (
-        <div className="card space-y-3 text-center">
-          <p>Không có chủ điểm nào khớp với bộ lọc.</p>
-          <button className="btn-ghost" onClick={() => { setTier(null); setStatus(null); setQuery(""); }}>Xoá bộ lọc</button>
-        </div>
+        <EmptyState icon="🔎" title="Không có chủ điểm nào khớp với bộ lọc.">
+          <button type="button" className="btn-ghost" onClick={() => set({ tier: null, status: null, query: "" })}>Xoá bộ lọc</button>
+        </EmptyState>
       )}
       {groups.filter((g) => g.topics.length > 0).map((g) => (
         <section key={g.key} className={`card space-y-3 ${g.bg}`}>

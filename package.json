@@ -15,6 +15,7 @@
     "demo:single": "npm run demo:build && node scripts/build-single-file.mjs",
     "demo:dev": "next dev demo",
     "check": "npm test && npm run typecheck && npm run lint && DEMO_BASE_PATH=/english-roadmap-tutor npm run demo:build",
+    "data:audit": "tsx scripts/audit-data.ts",
     "ipa:check": "tsx scripts/check-ipa-cmu.ts",
     "pron:docs": "tsx scripts/generate-pronunciation-docs.ts"
   },

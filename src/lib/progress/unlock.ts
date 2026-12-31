@@ -1,8 +1,8 @@
+import { PASS_MARK } from "../curriculum/lesson-parts";
 import { STAGE_CONFIG, STAGE_ORDER, stageIndex } from "../curriculum/levels";
-import type { LessonRow, ProgressRow, Skill, Stage, UnitRow } from "../curriculum/types";
+import type { LearnerProfileRow, LessonRow, ProgressRow, Skill, Stage, UnitRow } from "../curriculum/types";
 import { SKILLS } from "../curriculum/types";
 
-export const PASS_SCORE = 0.7;
 /** Share of a stage's lessons that must be passed to unlock the next stage. */
 export const STAGE_UNLOCK_RATIO = 0.8;
 
@@ -25,7 +25,7 @@ export interface RoadmapStage {
 }
 
 function passed(p: ProgressRow | undefined): boolean {
-  return !!p && p.status === "completed" && (p.score ?? 0) >= PASS_SCORE;
+  return !!p && p.status === "completed" && (p.score ?? 0) >= PASS_MARK;
 }
 
 /**
@@ -79,6 +79,18 @@ export function buildRoadmap(
     previousStagePassedRatio = ratio;
   }
   return result;
+}
+
+/** Lock state of every lesson the learner can see, by lesson id. */
+export function lessonStates(profile: LearnerProfileRow, units: UnitRow[], lessons: LessonRow[], progress: ProgressRow[]): Map<string, LessonState> {
+  const roadmap = buildRoadmap(profile.stage!, units, lessons, progress, profile.domains);
+  return new Map(roadmap.flatMap((s) => s.units.flatMap((u) => u.lessons.map((l) => [l.id, l.state] as const))));
+}
+
+/** Lessons the learner may open. */
+export function openLessons(profile: LearnerProfileRow, units: UnitRow[], lessons: LessonRow[], progress: ProgressRow[]): LessonRow[] {
+  const states = lessonStates(profile, units, lessons, progress);
+  return lessons.filter((l) => (states.get(l.id) ?? "locked") !== "locked");
 }
 
 /** Continue from the earliest available lesson at or above the learner's start stage. */

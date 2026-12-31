@@ -2,19 +2,15 @@
 import { useState } from "react";
 import { FILTERS, dailyDeck, filterCards, isDue, newLeftToday, stats, toDay, type CardProgress, type Day, type Filter } from "@/lib/flashcards/srs";
 import { PACES, type FlashcardState } from "@/lib/flashcards/storage";
-import { GROUPS, GROUP_CONFIG, type GroupId, type Tone, type VocabCard } from "@/lib/flashcards/types";
+import { GROUPS, GROUP_CONFIG, TOPIC_LABEL, TOPICS, type Tone, type VocabCard } from "@/lib/flashcards/types";
 import { Chip } from "../Chip";
 import { Picture } from "./Picture";
 import { Scenery } from "./Scenery";
+import type { DeckView } from "./VocabFlashcards";
 
-const FILTER_LABEL: Record<Filter, string> = { all: "Tất cả", due: "Cần ôn hôm nay", known: "Đã thuộc", new: "Chưa học" };
+const FILTER_LABEL: Record<Filter, string> = { all: "Tất cả", due: "Cần ôn hôm nay", known: "Đã thuộc", hard: "Từ khó", new: "Chưa học" };
+const EMPTY: Record<Filter, string> = { all: "Không có từ nào khớp với bộ lọc này.", due: "Không có thẻ nào đến hạn ôn hôm nay.", known: "Chưa có thẻ nào đã thuộc.", hard: "Chưa có từ nào bạn quên sau khi đã thuộc, hoặc thường chấm “Khó”.", new: "Bạn đã học hết các thẻ ở đây." };
 const LIST_STEP = 60;
-
-export interface DeckView {
-  group: GroupId | null;
-  filter: Filter;
-  shuffled: boolean;
-}
 
 function GroupTab({ on, title, subtitle, icon, tone, s, onClick }: { on: boolean; title: string; subtitle: string; icon: string; tone: Tone; s: ReturnType<typeof stats>; onClick: () => void }) {
   return (
@@ -41,7 +37,7 @@ export interface DeckDashboardProps {
   cards: VocabCard[];
   state: FlashcardState;
   view: DeckView;
-  onView: (v: DeckView) => void;
+  onView: (patch: Partial<DeckView>) => void;
   onNewPerDay: (n: number) => void;
   onStart: (deck: VocabCard[], title: string) => void;
 }
@@ -50,18 +46,19 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
   const [limit, setLimit] = useState(LIST_STEP);
   const today = toDay(new Date());
   const { progress, settings } = state;
-  const { group, filter } = view;
+  const { group, topic, filter } = view;
   const all = stats(cards, progress, today);
   const daily = dailyDeck(cards, progress, settings.newPerDay, today);
   const dailyDue = daily.filter((c) => progress[c.id]).length;
-  const scope = group ? cards.filter((c) => c.group === group) : cards;
+  const inGroup = group ? cards.filter((c) => c.group === group) : cards;
+  const scope = topic ? inGroup.filter((c) => c.topic === topic) : inGroup;
   const found = filterCards(scope, progress, filter, today);
   const tone = group ? GROUP_CONFIG[group].tone : "lilac";
-  const scopeTitle = group ? GROUP_CONFIG[group].label_vi : "Cả 7 nhóm";
+  const scopeTitle = [group ? GROUP_CONFIG[group].label_vi : "Cả 7 nhóm", topic && TOPIC_LABEL[topic]].filter(Boolean).join(" · ");
   const pace = PACES.find((p) => (p.options as readonly number[]).includes(settings.newPerDay)) ?? PACES[0];
   const change = (patch: Partial<DeckView>) => {
     setLimit(LIST_STEP);
-    onView({ ...view, ...patch });
+    onView(patch);
   };
 
   return (
@@ -72,7 +69,7 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
           <Picture emoji="📚" className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
           <div>
             <h1 className="text-3xl font-extrabold sm:text-4xl">Từ vựng B2</h1>
-            <p className="text-slate-700">Flashcard theo 7 nhóm từ loại, tự nhắc ôn sau 1, 3, 7, 14 rồi 30 ngày.</p>
+            <p className="text-slate-700">Flashcard theo 7 nhóm từ loại. Bạn chấm mức nhớ, ứng dụng tự giãn lịch ôn theo từng từ.</p>
           </div>
         </div>
         <dl className="grid grid-cols-3 gap-2 text-center sm:gap-3">
@@ -123,8 +120,15 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
       <section className="toy-card space-y-4 p-5">
         <div>
           <h2 className="text-2xl font-extrabold">{scopeTitle}</h2>
-          {group && <p className="text-sm text-slate-600">Hiện có {scope.length} mục, mục tiêu {GROUP_CONFIG[group].target}.</p>}
+          {group && <p className="text-sm text-slate-600">Hiện có {inGroup.length} mục, mục tiêu {GROUP_CONFIG[group].target}.</p>}
         </div>
+        <label className="flex flex-wrap items-center gap-2">
+          <span className="font-semibold">Chủ đề</span>
+          <select className="input w-auto px-3 py-2" value={topic ?? ""} onChange={(e) => change({ topic: TOPICS.find((t) => t === e.target.value) ?? null })}>
+            <option value="">Mọi chủ đề</option>
+            {TOPICS.map((t) => <option key={t} value={t}>{TOPIC_LABEL[t]} ({inGroup.filter((c) => c.topic === t).length})</option>)}
+          </select>
+        </label>
         <div role="group" aria-label="Lọc thẻ" className="flex flex-wrap gap-2">
           {FILTERS.map((f) => <Chip key={f} on={filter === f} onClick={() => change({ filter: f })}>{FILTER_LABEL[f]} ({filterCards(scope, progress, f, today).length})</Chip>)}
         </div>
@@ -132,7 +136,7 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
           <>
             <div className="flex flex-wrap gap-3">
               <button className="toy-btn tone-fill" onClick={() => onStart(found, scopeTitle)}>Học {found.length} thẻ này</button>
-              <button className="toy-btn tone-panel text-slate-900" aria-pressed={view.shuffled} onClick={() => onView({ ...view, shuffled: !view.shuffled })}>🔀 Xáo trộn thẻ: {view.shuffled ? "Bật" : "Tắt"}</button>
+              <button className="toy-btn tone-panel text-slate-900" aria-pressed={view.shuffled} onClick={() => onView({ shuffled: !view.shuffled })}>🔀 Xáo trộn thẻ: {view.shuffled ? "Bật" : "Tắt"}</button>
             </div>
             <ul className="grid gap-x-6 sm:grid-cols-2">
               {found.slice(0, limit).map((c) => (
@@ -149,7 +153,7 @@ export function DeckDashboard({ cards, state, view, onView, onNewPerDay, onStart
             {found.length > limit && <button className="btn-ghost" onClick={() => setLimit((n) => n + LIST_STEP)}>Hiện thêm ({found.length - limit})</button>}
           </>
         ) : (
-          <p className="text-slate-600">{filter === "due" ? "Không có thẻ nào đến hạn ôn hôm nay." : filter === "known" ? "Chưa có thẻ nào được đánh dấu đã thuộc." : filter === "new" ? "Bạn đã học hết các thẻ trong nhóm này." : "Nhóm này chưa có từ nào."}</p>
+          <p className="text-slate-600">{EMPTY[filter]}</p>
         )}
       </section>
     </div>

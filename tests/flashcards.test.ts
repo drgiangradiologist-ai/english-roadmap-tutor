@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { vocabB2, vocabB2Raw } from "@/content/vocab-b2";
-import { applyGrade, addDays, dailyDeck, filterCards, newLeftToday, shuffle, stats, toDay, type ProgressMap } from "@/lib/flashcards/srs";
+import { applyGrade, addDays, dailyDeck, daysBetween, filterCards, isHard, newLeftToday, shuffle, stats, toDay, type CardProgress, type ProgressMap } from "@/lib/flashcards/srs";
 import { gradeCurrent, isFinished, isLocked, move, shuffleRest, startSession } from "@/lib/flashcards/session";
 import { pickVoice } from "@/lib/flashcards/speech";
 import { emptyFlashcards, FlashcardStateSchema } from "@/lib/flashcards/storage";
 import { GROUPS, VocabEntrySchema } from "@/lib/flashcards/types";
+import type { ReviewGrade } from "@/lib/srs/sm2";
 import { migrate, parseImport, type DemoState } from "../demo/lib/store";
 
 const T = "2026-12-24";
@@ -24,24 +25,48 @@ describe("B2 word files", () => {
 });
 
 describe("review schedule", () => {
-  it("goes 1, 3, 7, 14, 30 days and then stays at 30", () => {
-    let p = applyGrade(null, "x", "known", T);
-    const gaps = [1, 3, 7, 14, 30, 30];
+  const gaps = (...grades: ReviewGrade[]) => {
+    let p: CardProgress | null = null;
     let day = T;
-    for (const [i, gap] of gaps.entries()) {
-      expect(p.nextReviewDate, `step ${i}`).toBe(addDays(day, gap));
+    return grades.map((g) => {
+      p = applyGrade(p, "x", g, day);
+      const gap = daysBetween(day, p.nextReviewDate);
       day = p.nextReviewDate;
-      p = applyGrade(p, "x", "known", day);
+      return gap;
+    });
+  };
+  it("spaces a card further apart each time, faster for easy cards", () => {
+    expect(gaps("good", "good", "good", "good")).toEqual([1, 3, 8, 20]);
+    const [hard, good, easy] = (["hard", "good", "easy"] as const).map((g) => gaps(g, g, g, g));
+    for (const i of [1, 2, 3]) {
+      expect(hard[i], `lần ${i + 1}`).toBeLessThan(good[i]);
+      expect(good[i], `lần ${i + 1}`).toBeLessThan(easy[i]);
     }
+  });
+  it("continues a card saved by the previous version from its old interval", () => {
+    // Stage 3 of the old 1-3-7-14-30 schedule: last interval 7 days, no ease saved.
+    const old: CardProgress = { id: "x", stage: 3, last: "known", nextReviewDate: T, introducedOn: "2026-11-01", reviewedOn: "2026-12-17" };
+    expect(applyGrade(old, "x", "good", T)).toMatchObject({ stage: 4, last: "known", interval: 18, introducedOn: "2026-11-01", lapses: 0 });
+    expect(applyGrade({ ...old, stage: 9 }, "x", "good", T).interval).toBe(75);
+  });
+  it("counts a lapse only when a known card is forgotten", () => {
+    const again = applyGrade(null, "x", "again", T);
+    expect(again).toMatchObject({ lapses: 0, ease: 2.5 });
+    const forgotten = applyGrade(applyGrade(again, "x", "good", T), "x", "again", T);
+    expect(forgotten.lapses).toBe(1);
+    expect(applyGrade(forgotten, "x", "again", T).lapses).toBe(1);
+    expect(isHard(again)).toBe(false);
+    expect(isHard(forgotten)).toBe(true);
+    expect(isHard({ ...forgotten, interval: 45 })).toBe(false);
   });
   it("goes back to the start and stays due today after 'again'", () => {
     const p = applyGrade({ id: "x", stage: 4, last: "known", nextReviewDate: T, introducedOn: "2026-11-01", reviewedOn: "2026-12-10" }, "x", "again", T);
     expect(p).toMatchObject({ stage: 0, nextReviewDate: T, introducedOn: "2026-11-01" });
-    expect(applyGrade(p, "x", "known", T).nextReviewDate).toBe("2026-12-25");
+    expect(applyGrade(p, "x", "good", T).nextReviewDate).toBe("2026-12-25");
   });
   it("does not advance a known card that is not due yet", () => {
-    const p = applyGrade(null, "x", "known", T);
-    expect(applyGrade(p, "x", "known", T)).toEqual(p);
+    const p = applyGrade(null, "x", "good", T);
+    expect(applyGrade(p, "x", "good", T)).toEqual(p);
   });
   it("uses local calendar days across month and year ends", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
@@ -52,9 +77,9 @@ describe("review schedule", () => {
 describe("decks", () => {
   const [a, b, c] = vocabB2;
   const progress: ProgressMap = {
-    [a.id]: applyGrade(null, a.id, "known", "2026-12-20"),
+    [a.id]: applyGrade(null, a.id, "good", "2026-12-20"),
     [b.id]: applyGrade(null, b.id, "again", T),
-    [c.id]: applyGrade(null, c.id, "known", T),
+    [c.id]: applyGrade(null, c.id, "good", T),
   };
   it("filters and counts", () => {
     expect(filterCards(vocabB2, progress, "due", T).map((x) => x.id)).toEqual([b.id, a.id]);
@@ -81,24 +106,24 @@ describe("study session", () => {
   });
   it("comes back to skipped cards before finishing", () => {
     let s = move(startSession(["a", "b"]), 1);
-    s = gradeCurrent(s, {}, "known", T).session;
+    s = gradeCurrent(s, {}, "good", T).session;
     expect(s.index).toBe(0);
-    expect(isFinished(gradeCurrent(s, {}, "known", T).session)).toBe(true);
+    expect(isFinished(gradeCurrent(s, {}, "good", T).session)).toBe(true);
   });
   it("replaces a mistaken grade instead of adding to it", () => {
     const first = gradeCurrent(startSession(["a", "b"]), {}, "again", T);
-    const fixed = gradeCurrent(move(first.session, -1), { a: first.card! }, "known", T);
+    const fixed = gradeCurrent(move(first.session, -1), { a: first.card! }, "good", T);
     expect(fixed.session.entries.map((e) => e.id)).toEqual(["a", "b"]);
-    expect(fixed.card).toEqual(applyGrade(null, "a", "known", T));
+    expect(fixed.card).toEqual(applyGrade(null, "a", "good", T));
   });
   it("locks an entry whose card was graded again later", () => {
     let s = gradeCurrent(startSession(["a"]), {}, "again", T).session;
-    s = { ...gradeCurrent(s, {}, "known", T).session, index: 0 };
+    s = { ...gradeCurrent(s, {}, "good", T).session, index: 0 };
     expect(isLocked(s)).toBe(true);
-    expect(gradeCurrent(s, {}, "known", T).card).toBeNull();
+    expect(gradeCurrent(s, {}, "good", T).card).toBeNull();
   });
   it("shuffles only what is left", () => {
-    const s = gradeCurrent(startSession(["a", "b", "c", "d"]), {}, "known", T).session;
+    const s = gradeCurrent(startSession(["a", "b", "c", "d"]), {}, "good", T).session;
     const m = shuffleRest(s, () => 0);
     expect(m.entries.slice(0, 2)).toEqual(s.entries.slice(0, 2));
     expect(m.entries.map((e) => e.id)).toEqual(["a", "b", "d", "c"]);
@@ -120,7 +145,7 @@ describe("demo storage", () => {
   const file = (state: unknown) => JSON.stringify({ app: "english-roadmap-tutor-demo", state });
   it("keeps data saved before flashcards existed and keeps flashcards through backup", () => {
     expect(migrate(old).flashcards).toBeUndefined();
-    const flashcards = { ...emptyFlashcards(), progress: { x: applyGrade(null, "x", "known", T) } };
+    const flashcards = { ...emptyFlashcards(), progress: { x: applyGrade(null, "x", "good", T) } };
     expect(FlashcardStateSchema.safeParse(flashcards).success).toBe(true);
     expect(parseImport(file({ ...old, flashcards })).flashcards).toEqual(flashcards);
   });
