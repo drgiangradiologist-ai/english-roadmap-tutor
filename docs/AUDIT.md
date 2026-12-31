@@ -76,7 +76,7 @@ Câu sai ─► Sổ lỗi + thẻ ôn ─► Hôm nay
 ```
 src/
   content/     links.ts (mục đích giao tiếp, nhóm phát âm, bài ↔ chủ điểm) · integrity.ts
-  lib/         storage.ts · srs/{sm2,queue}.ts · today/plan.ts · practice/exercises.ts · search/
+  lib/         storage.ts · srs/{sm2,queue}.ts · today/{plan,overview}.ts · practice/questions.ts · search.ts
   components/  ui.tsx · study/ (phiên học, thẻ 3D) · today/ · review/ · practice/ · search/ · roadmap/
 ```
 
@@ -89,3 +89,23 @@ Thanh chính còn 6 mục: Hôm nay, Lộ trình, Ngữ pháp, Từ vựng, Phá
 - `last` vẫn chỉ là `again` hoặc `known`, nên một tab cũ còn mở vẫn đọc được dữ liệu mới.
 - Đọc từng bản ghi một: bản ghi hỏng bị bỏ qua, các bản ghi khác giữ nguyên. Dữ liệu gốc không đọc được chép sang khoá `…-broken` trước khi ghi.
 - Tệp sao lưu cũ vẫn nhập được. Bản đầy đủ không cần migration SQL mới.
+
+## 6. Kết quả sau khi sửa
+
+Chạy lại cùng các tình huống trên bản build mới (bản demo, Chromium; điện thoại giả lập từ 320 px, máy tính 1280 px):
+
+| # | Trước | Sau |
+|---|---|---|
+| 1 | 0 thẻ, mất bản gốc | bản gốc nằm nguyên ở khoá `ert-demo-v1-broken` |
+| 2 | 3 bản ghi còn 0 | chỉ bỏ bản ghi hỏng, các bản ghi khác còn nguyên |
+| 3 | kẹt sau 20 thẻ | ôn hết 45 thẻ đến hạn, chia thành nhiều lượt |
+| 4, 5 | nút bị khoá, hoặc sang thẻ sau mà không báo | báo lỗi, đứng yên ở thẻ đó, chấm lại được |
+| 6 | chỉ có `start` | `start` rồi `abort` khi rời trang |
+| 7, 8 | `NO VOICE`, đọc tiếp khi đã rời trang | chọn được giọng `en_US`, dừng khi rời trang |
+| 9 | nút chấm che 185 px | mọi nút trên hai mặt thẻ bấm trúng ở 320×568, 360×640, 390×844, 1280×900 |
+| 10 | bộ lọc mất | giữ nguyên khi quay lại |
+| 11 | trang trắng, không có trang lỗi | skeleton, trang lỗi có nút thử lại, trang 404 |
+
+Trùng nghĩa tiếng Việt: `npm run data:audit` còn liệt kê các cụm như `conduct` / `carry out`. Đây là từ đồng nghĩa thật; mỗi thẻ đã có ghi chú phân biệt nên giữ cả hai.
+
+Chưa sửa: bản đầy đủ ghi cảnh báo `unstable value Date.now()` trong log máy chủ. Cảnh báo có sẵn từ bản gốc, phát ra từ thư viện Supabase khi đọc phiên đăng nhập; các trang vẫn mở bình thường.

@@ -24,8 +24,10 @@ npm run dev                          # http://localhost:3000
 | Lệnh | Việc |
 |---|---|
 | `npm run dev` / `build` / `start` | Phát triển / build / chạy production |
-| `npm test` | Unit test: SRS, xếp lớp, mở khoá lộ trình, guardrail AI, seed, TTS hash, ngữ pháp |
+| `npm test` | Unit test: SRS, hàng chờ ôn, việc hôm nay, luyện tập, tìm kiếm, lưu trữ, xếp lớp, mở khoá lộ trình, guardrail AI, seed, TTS hash, ngữ pháp |
 | `npm run typecheck` · `npm run lint` | Kiểm tra kiểu · ESLint |
+| `npm run data:audit` | Kiểm tra dữ liệu học: thiếu trường, trùng ID, trùng ví dụ, trùng nghĩa, liên kết hỏng |
+| `npm run check` | Test, kiểu, lint và build bản demo |
 | `npm run seed:generate` | Validate `src/content/seed-data.ts` bằng Zod rồi sinh `supabase/seed.sql` |
 
 ## 2. Cấu trúc thư mục
@@ -51,7 +53,12 @@ src/
       text-diff.ts           # căn chỉnh từ (dictation, phát âm) — tất định, không dùng AI
     placement/{questions,scoring}.ts   # ngân hàng câu hỏi (đáp án chỉ ở server) + chấm xếp lớp
     progress/unlock.ts       # cây lộ trình, luật mở khoá, mức làm chủ kỹ năng
-    srs/sm2.ts               # thuật toán SM-2
+    storage.ts               # đọc/ghi localStorage an toàn: bỏ bản ghi hỏng, giữ bản gốc ở khoá "…-broken"
+    srs/sm2.ts               # thuật toán SM-2, dùng cho mọi loại thẻ
+    srs/queue.ts             # một hàng chờ ôn từ ba nguồn thẻ (B2, phát âm, bài Lộ trình và Sổ lỗi)
+    today/{plan,overview}.ts # chọn 4 việc hôm nay
+    practice/questions.ts    # tạo câu hỏi: điền từ, sửa câu sai, nhận diện cấu trúc, nghe
+    search.ts                # tìm chung từ vựng, ngữ pháp, phát âm (không dấu, IPA)
     guardrails/rate-limit.ts # giới hạn theo user/phút/ngày dựa trên session_logs
     tts/hash.ts              # khoá cache sha256(text|voice|speed)
     ai/
@@ -64,14 +71,22 @@ src/
   app/
     page.tsx · login/ · auth/callback/
     (app)/onboarding         # mục tiêu, thời lượng, giọng, chuyên ngành + bài xếp lớp 4 phần
-    (app)/roadmap            # cây 4 chặng, trạng thái khoá, mức làm chủ, "Học tiếp", "Ôn tập nhanh"
+    (app)/today              # trang chính: việc hôm nay, nút "Học tiếp ngay", tiến độ từng kỹ năng
+    (app)/roadmap            # cây 4 chặng, trạng thái khoá, mức làm chủ
     (app)/lesson/[lessonId]  # 2 pane: học liệu (IPA, audio, đọc, dictation, nói, viết) + AI Tutor
     (app)/speaking           # STT trình duyệt, so khớp từ, shadowing 0.6–1.0×, đóng vai
     (app)/writing            # Writing Coach: điểm tiêu chí, 2 bản viết lại, lưu lỗi
-    (app)/review             # deck SRS đến hạn + Error Vault lọc theo loại lỗi
-    api/{tutor,writing,pronunciation,placement,progress,tts,srs/review}/route.ts
-  components/                # TutorPane, LessonMaterial, PronunciationDrill, WritingCoach, AudioButton…
-tests/engine.test.ts
+    (app)/review             # mọi thẻ đến hạn trong một phiên + Sổ lỗi lọc theo loại lỗi
+    (app)/practice           # luyện tổng hợp 4 dạng, lối vào Luyện nói, Luyện viết, Ôn tập
+    (app)/search             # tìm chung (phím /)
+    api/{tutor,writing,pronunciation,placement,progress,overview,grammar,tts,srs/review}/route.ts
+  components/
+    ui.tsx · ErrorScreen.tsx # thanh tiến độ, skeleton, trạng thái rỗng, báo lỗi
+    StoresProvider.tsx       # tiến độ thẻ và phát âm, giữ nguyên khi đổi trang
+    study/                   # phiên học dùng chung: thẻ lật 3D, nút chấm, phím tắt, chế độ tập trung
+    today/ · review/ · practice/ · search/ · roadmap/ · lesson/   # trang dùng chung cho bản đầy đủ và bản demo
+    flashcards/ · grammar/ · pronunciation/
+tests/
 ```
 
 ## 3. Kiến trúc: 3 lớp tách bạch
@@ -114,6 +129,7 @@ Thêm unit/bài/từ vào `src/content/seed-data.ts` → `npm run seed:generate`
 - **Nội dung** ở `src/content/grammar/`: `topics.ts` (danh mục đủ chủ điểm), `lessons-foundation*.ts` (A1–A2), `lessons-intermediate*.ts` (B1–B2), `lessons-advanced*.ts` (C1) (bài soạn đủ 8 phần), `cheat-sheets.ts`. Chủ điểm chưa có bài tự hiện nhãn "Sắp có".
 - **Thêm bài:** thêm một mục có `id` trùng với `topics.ts` vào file bài của tầng tương ứng rồi chạy `npm test`. Schema ở `src/lib/grammar/types.ts` bắt buộc đủ 8 phần và 3–5 câu Quick Check; bài về thì phải có trục thời gian. Không cần chạy `seed:generate`.
 - **Nguồn đối chiếu:** `sources.ts` ghi trang tham khảo của từng bài và từng cheat sheet, trạng thái (`checked` / `partial`) và các điểm chưa tìm thấy trong nguồn; giao diện hiện ở cuối bài và dưới mỗi bảng. Sửa quy tắc trong bài thì đối chiếu lại và cập nhật file này.
+- **Trang bài** chia 4 bước: Nhận ra, Hiểu, Nhớ lại, Dùng; lỗi hay gặp chỉ hiện câu đúng khi bấm mở. Bài ngữ pháp nối với thẻ từ vựng qua trường `grammar` của thẻ.
 - **Tiến độ:** Quick Check đúng từ 70% thì chuyển sang "Đã nắm", thấp hơn thì "Đang ôn"; người học cũng tự đổi được. Câu sai vào Sổ lỗi và thẻ SRS. Bản demo lưu ở trường `grammar` trong khóa `ert-demo-v1`; bản đầy đủ dùng bảng `grammar_progress` (chạy `supabase/migrations/0003_grammar_progress.sql`).
 - **Hỏi trợ lý:** `TutorPane` gửi `grammarId`, server tự tra nội dung bài để đưa vào ngữ cảnh. Khi không có AI, trợ lý chỉ trích nội dung bài và nói rõ giới hạn đó.
 - **Giao diện tối:** nút ở thanh trên cùng, lưu ở khóa riêng `ert-theme`; mặc định là sáng. Bảng màu tối định nghĩa trong `src/app/globals.css`.
@@ -156,7 +172,9 @@ Bảy tệp JSON trong `src/content/vocab-b2/`, mỗi nhóm từ loại một t�
 
 - **Nội dung hiện có:** 378 mục (84 động từ, 103 danh từ, 67 tính từ, 31 phó từ, 26 từ nối, 41 cụm động từ, 26 giới từ cố định). Trình độ B2 do người soạn đánh giá, chưa đối chiếu danh sách CEFR chính thức.
 - **Màu từng nhóm:** trường `tone` trong `GROUP_CONFIG` (`src/lib/flashcards/types.ts`), bảng màu ở `[data-tone]` trong `src/app/globals.css`.
-- **Nhịp ôn** (`src/lib/flashcards/srs.ts`): "Đã thuộc" tăng mốc 1, 3, 7, 14, 30 ngày; "Cần ôn lại" đưa về đầu và xếp thẻ vào cuối phiên. Thẻ chưa đến hạn mà bấm "Đã thuộc" thì giữ nguyên lịch.
+- **Nhịp ôn** (`src/lib/flashcards/srs.ts`, tính bằng SM-2 trong `src/lib/srs/sm2.ts`): lật thẻ rồi mới chấm được. "Quên" xếp thẻ vào cuối phiên và hẹn lại trong ngày; "Khó", "Nhớ", "Dễ" giãn ngày ôn theo mức nhớ, số ngày ghi ngay trên nút. Thẻ chưa đến hạn mà chấm nhớ thì giữ nguyên lịch. Thẻ lưu từ trước 31/12/2026 tiếp tục từ mốc cũ (1, 3, 7, 14, 30 ngày).
+- **Phím tắt khi học:** Space lật, 1–4 chấm, ← → đổi thẻ, A nghe, Esc thoát.
+- **Từ mới mỗi ngày** tính chung cho thẻ B2 và từ của bài Lộ trình. Từ có ở cả hai nơi với cùng nghĩa (`B2_LESSON_OVERLAP` trong `src/content/links.ts`) chỉ ôn một thẻ.
 - **Lưu tiến độ:** bản demo lưu ở trường `flashcards` trong khóa `ert-demo-v1` (xuất/nhập JSON có kèm); bản đầy đủ hiện lưu trong trình duyệt ở khóa `ert-flashcards-v1`, chưa đồng bộ Supabase.
 - Ảnh 3D: Microsoft Fluent Emoji (giấy phép MIT).
 
