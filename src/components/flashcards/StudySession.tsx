@@ -28,7 +28,8 @@ export function StudySession({ title, deck, progress, accent, onAccent, onGrade,
   const stage = useRef<HTMLDivElement>(null);
 
   // Start with the card right under the header, so it fits a small phone together with the answer buttons.
-  useEffect(() => root.current?.scrollIntoView(), []);
+  // Braces matter: newer Chrome returns a Promise here, and React would call it as a cleanup function.
+  useEffect(() => { root.current?.scrollIntoView(); }, []);
 
   const finished = isFinished(session);
   const entry = session.entries[session.index];

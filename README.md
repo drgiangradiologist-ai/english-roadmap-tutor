@@ -178,3 +178,7 @@ DEMO_BASE_PATH=/english-roadmap-tutor npm run demo:build # xuất ra demo/out
 ```
 
 Mỗi lần push lên `main`, workflow `.github/workflows/pages.yml` sẽ chạy test, build và deploy lên GitHub Pages.
+
+## Bản một file (mở không cần máy chủ)
+
+`npm run demo:single` tạo `demo/out-single/index.html`: toàn bộ bản demo trong một file, bấm đúp là mở. Mã nằm ở `demo/single/` (định tuyến bằng `#/...`) và `scripts/build-single-file.mjs`. Tiến độ lưu riêng với bản trên GitHub Pages; dùng Xuất/Nhập tiến độ ở trang chủ để chuyển.
