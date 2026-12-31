@@ -8,6 +8,7 @@ export type Level = (typeof LEVELS)[number];
 
 export const SKILLS = ["listening", "speaking", "reading", "writing"] as const;
 export type Skill = (typeof SKILLS)[number];
+export const SKILL_LABEL: Record<Skill, string> = { listening: "Nghe", speaking: "Nói", reading: "Đọc", writing: "Viết" };
 
 export const ERROR_TYPES = ["pronunciation", "grammar", "collocation", "spelling"] as const;
 export type ErrorType = (typeof ERROR_TYPES)[number];
