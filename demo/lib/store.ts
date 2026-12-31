@@ -92,6 +92,15 @@ export function load(): DemoState {
 /** Saved data that could not be read, for the learner to download. */
 export const loadBroken = () => brokenCopy(KEY);
 
+/** The saved text as it is, whether or not it can be read. */
+export function rawState(): string | null {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
 export function save(state: DemoState) {
   localStorage.setItem(KEY, JSON.stringify(state));
 }

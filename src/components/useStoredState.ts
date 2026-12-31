@@ -10,11 +10,13 @@ export function useStoredState<T>(store: Store<T>) {
   const unsaved = useRef<T | null>(null);
 
   useEffect(() => {
-    const read = () => {
+    const read = (e?: StorageEvent) => {
+      // No key: everything was replaced (a restored backup, or deleted data), so nothing is left to protect.
+      if (e && e.key === null) unsaved.current = null;
       if (!unsaved.current) setState(store.load());
     };
     read();
-    // Another tab saved something.
+    // Another tab saved something, or notifyStorage was called in this one.
     window.addEventListener("storage", read);
     return () => window.removeEventListener("storage", read);
   }, [store]);
@@ -37,3 +39,6 @@ export function useStoredState<T>(store: Store<T>) {
   );
   return { state, saveFailed, update };
 }
+
+/** Tells every component of this tab that the browser storage was replaced. Browsers only tell the other tabs. */
+export const notifyStorage = () => window.dispatchEvent(new StorageEvent("storage", { key: null }));

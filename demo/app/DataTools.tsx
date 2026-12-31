@@ -1,5 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
+import { notifyStorage } from "@/components/useStoredState";
+import { downloadJson } from "@demo/lib/download";
 import { exportState, importState, loadBroken, parseImport, reset, type DemoState } from "@demo/lib/store";
 
 /** Backup, restore and delete the demo's saved progress. Destructive actions ask first. */
@@ -13,14 +15,13 @@ export function DataTools({ hasData, onChange }: { hasData: boolean; onChange: (
   const [broken] = useState(loadBroken);
 
   function download(content: string, name: string, done: string) {
-    const blob = new Blob([content], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${name}-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadJson(content, name);
     setMessage({ ok: true, text: done });
+  }
+  /** The stores in the layout keep a copy of the progress, which is out of date now. */
+  function changed() {
+    notifyStorage();
+    onChange();
   }
   const backup = () => download(exportState(), "ert-tien-do", "Đã tải tệp tiến độ về máy.");
 
@@ -43,7 +44,7 @@ export function DataTools({ hasData, onChange }: { hasData: boolean; onChange: (
     } catch {
       return setMessage({ ok: false, text: "Trình duyệt không cho lưu dữ liệu, nên tệp chưa được nhập. Tiến độ cũ vẫn còn nguyên." });
     }
-    onChange();
+    changed();
     setMessage({ ok: true, text: `Đã nhập: ${state.progress.length} bài, ${state.grammar?.length ?? 0} chủ điểm ngữ pháp, ${Object.keys(state.flashcards?.progress ?? {}).length} từ B2, ${Object.keys(state.pronunciation?.lessons ?? {}).length} bài phát âm, ${state.cards.length} thẻ ôn, ${state.errors.length} lỗi.` });
   }
 
@@ -80,7 +81,7 @@ export function DataTools({ hasData, onChange }: { hasData: boolean; onChange: (
           <p>Xoá toàn bộ hồ sơ, tiến độ, thẻ ôn và sổ lỗi trong trình duyệt này? <strong>Không thể hoàn tác</strong> nếu bạn chưa xuất tệp sao lưu.</p>
           <div className="flex flex-wrap gap-2">
             <button className="btn-ghost" onClick={backup}>Xuất sao lưu trước</button>
-            <button className="btn-primary bg-rose-600 hover:bg-rose-700" onClick={() => { reset(); setConfirmDelete(false); onChange(); setMessage({ ok: true, text: "Đã xoá dữ liệu demo." }); }}>Xoá hẳn</button>
+            <button className="btn-primary bg-rose-600 hover:bg-rose-700" onClick={() => { reset(); setConfirmDelete(false); changed(); setMessage({ ok: true, text: "Đã xoá dữ liệu demo." }); }}>Xoá hẳn</button>
             <button className="btn-ghost" onClick={() => setConfirmDelete(false)}>Huỷ</button>
           </div>
         </div>

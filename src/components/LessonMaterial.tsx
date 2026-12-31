@@ -8,6 +8,7 @@ import { postApi } from "@/lib/client-api";
 import { AudioButton } from "./audio/AudioButton";
 import { useTts } from "./audio/useTts";
 import { DiffView } from "./DiffView";
+import { GoDeeper } from "./GoDeeper";
 import { IpaStatus } from "./IpaStatus";
 import { PronunciationDrill } from "./PronunciationDrill";
 import { WritingCoach } from "./WritingCoach";
@@ -291,13 +292,15 @@ export function LessonMaterial({ lesson, vocab, accent, alreadyCompleted, nextLe
 
       {c.writing_task && <WritingCoach lessonId={lesson.id} task={c.writing_task} onScore={setWritingScore} />}
 
+      <GoDeeper lessonId={lesson.id} />
+
       <section className="card space-y-3">
         {completion ? (
           completion.passed ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p>🎉 Hoàn thành!{completion.score !== null ? <> Điểm bài: <strong>{Math.round(completion.score * 100)}%</strong></> : " (không có phần nào được chấm điểm)"}{completion.skipped.length > 0 && <> · Đã bỏ qua: {completion.skipped.map((p) => PART_LABEL[p]).join(", ")}</>}</p>
               <div className="flex gap-2">
-                <Link href="/review?quick=1" className="btn-ghost">Ôn tập nhanh</Link>
+                <Link href="/review" className="btn-ghost">Ôn tập</Link>
                 {nextLessonId ? <Link href={`/lesson/${nextLessonId}`} className="btn-primary">Bài tiếp theo</Link> : <Link href="/roadmap" className="btn-primary">Về lộ trình</Link>}
               </div>
             </div>

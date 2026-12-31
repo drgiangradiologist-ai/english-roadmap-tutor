@@ -1,5 +1,5 @@
 import { lessons } from "@/content/seed-data";
-import { LessonView } from "./lesson-view";
+import { DemoLesson } from "./lesson-view";
 
 export function generateStaticParams() {
   return lessons.map((l) => ({ lessonId: l.id }));
@@ -7,5 +7,5 @@ export function generateStaticParams() {
 
 export default async function LessonPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params;
-  return <LessonView lessonId={lessonId} />;
+  return <DemoLesson lessonId={lessonId} />;
 }

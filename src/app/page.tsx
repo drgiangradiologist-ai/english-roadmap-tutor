@@ -9,7 +9,7 @@ async function SignedInRedirect() {
   const { supabase, user } = await requireUser();
   if (user) {
     const { data: profile } = await supabase.from("learner_profiles").select("placement_completed_at").eq("user_id", user.id).maybeSingle();
-    redirect(profile?.placement_completed_at ? "/roadmap" : "/onboarding");
+    redirect(profile?.placement_completed_at ? "/today" : "/onboarding");
   }
   return null;
 }

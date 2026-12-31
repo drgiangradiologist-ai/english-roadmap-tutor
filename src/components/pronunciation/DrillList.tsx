@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { PASS_MARK } from "@/lib/curriculum/lesson-parts";
 import type { PronDrill } from "@/lib/pronunciation/types";
+import { Feedback, optionClass } from "../ui";
 
 export function DrillList({ drills, onSpeak, canSpeak, onScore }: { drills: PronDrill[]; onSpeak: (t: string) => void; canSpeak: boolean; onScore: (score: number) => void }) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => drills.map(() => null));
@@ -25,16 +26,9 @@ export function DrillList({ drills, onSpeak, canSpeak, onScore }: { drills: Pron
               <p className="font-semibold">{i + 1}. {d.prompt_vi}</p>
               {d.audio_text && (canSpeak ? <button type="button" className="btn-ghost" onClick={() => onSpeak(d.audio_text!)}>🔊 Nghe</button> : <p className="text-sm text-amber-800">Trình duyệt này không đọc được âm thanh. Từ cần nghe: <span lang="en">{d.audio_text}</span></p>)}
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                {d.options.map((o, j) => {
-                  const style = chosen === null ? "border-slate-200 bg-white hover:border-brand-400" : j === d.answer_index ? "border-emerald-500 bg-emerald-50" : j === chosen ? "border-rose-400 bg-rose-50" : "border-slate-200 bg-white opacity-60";
-                  return <button key={j} type="button" disabled={chosen !== null} onClick={() => choose(i, j)} className={`min-h-11 rounded-2xl border-2 px-4 py-2 text-left font-medium transition ${style}`}>{o}</button>;
-                })}
+                {d.options.map((o, j) => <button key={j} type="button" disabled={chosen !== null} onClick={() => choose(i, j)} className={optionClass(chosen !== null, j === d.answer_index, j === chosen)}>{o}</button>)}
               </div>
-              {chosen !== null && (
-                <p role="status" className={`animate-rise rounded-2xl p-3 text-sm ${chosen === d.answer_index ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
-                  <strong>{chosen === d.answer_index ? "✅ Đúng." : `❌ Chưa đúng. Đáp án: ${d.options[d.answer_index]}.`}</strong> {d.explain_vi}
-                </p>
-              )}
+              {chosen !== null && <Feedback right={chosen === d.answer_index} answer={`${d.options[d.answer_index]}.`}>{d.explain_vi}</Feedback>}
             </li>
           );
         })}

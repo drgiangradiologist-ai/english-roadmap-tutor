@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { isAnswered, isCorrect, rightAnswer, type QuickAnswer } from "@/lib/grammar/progress";
 import type { GrammarLesson, GrammarProgressRow } from "@/lib/grammar/types";
+import { Feedback, optionClass } from "../ui";
 import { postGrammar } from "./useGrammarProgress";
 
 interface Result {
@@ -58,10 +59,7 @@ export function QuickCheck({ lesson, onSaved }: { lesson: GrammarLesson; onSaved
               <p className="font-semibold">{i + 1}. {q.prompt}</p>
               {q.type === "choice" ? (
                 <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                  {q.options.map((o, j) => {
-                    const style = !checked[i] ? "border-slate-200 bg-white hover:border-brand-400" : j === q.answerIndex ? "border-emerald-500 bg-emerald-50" : value === j ? "border-rose-400 bg-rose-50" : "border-slate-200 bg-white opacity-60";
-                    return <button key={j} type="button" disabled={checked[i]} onClick={() => check(i, j)} className={`min-h-11 rounded-2xl border-2 px-4 py-2 text-left font-medium transition ${style}`}>{o}</button>;
-                  })}
+                  {q.options.map((o, j) => <button key={j} type="button" disabled={checked[i]} onClick={() => check(i, j)} className={optionClass(checked[i], j === q.answerIndex, value === j)}>{o}</button>)}
                 </div>
               ) : (
                 <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); check(i, value); }}>
@@ -69,11 +67,7 @@ export function QuickCheck({ lesson, onSaved }: { lesson: GrammarLesson; onSaved
                   <button className="btn-ghost whitespace-nowrap" disabled={checked[i] || !isAnswered(value)}>Kiểm tra</button>
                 </form>
               )}
-              {checked[i] && (
-                <p role="status" className={`animate-rise rounded-2xl p-3 text-sm ${right ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
-                  <strong>{right ? "✅ Đúng." : `❌ Chưa đúng. Đáp án: ${rightAnswer(q)}.`}</strong> {q.explanation}
-                </p>
-              )}
+              {checked[i] && <Feedback right={right} answer={`${rightAnswer(q)}.`}>{q.explanation}</Feedback>}
             </li>
           );
         })}

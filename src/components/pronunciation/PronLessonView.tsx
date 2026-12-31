@@ -1,21 +1,25 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { PRON_FOCUS } from "@/content/links";
 import { getPronLesson, getPronTopic, pronLessons, sounds } from "@/content/pronunciation";
-import { browserStore, EMPTY_RECORD, statusOf, type PronunciationState, type PronunciationStore } from "@/lib/pronunciation/storage";
-import { PRON_TIER_CONFIG, type PronLesson, type PronTopic } from "@/lib/pronunciation/types";
+import { toDay } from "@/lib/flashcards/srs";
+import { EMPTY_RECORD, statusOf, type PronunciationState } from "@/lib/pronunciation/storage";
+import type { PronLesson, PronTopic } from "@/lib/pronunciation/types";
+import { pronItem, type StudyItem } from "@/lib/srs/queue";
 import { useSpeech } from "../audio/useSpeech";
 import { LevelBadge } from "../grammar/badges";
+import { usePronunciation } from "../StoresProvider";
+import { StudyRun } from "../study/StudyRun";
+import { SaveWarning, Skeleton } from "../ui";
 import { DrillList } from "./DrillList";
 import { ExampleCard } from "./ExampleCard";
 import { MinimalPairBox } from "./MinimalPairBox";
-import { PronDeck } from "./PronDeck";
-import { PronStatusBadge, SaveWarning } from "./PronStatusBadge";
+import { PronStatusBadge } from "./PronStatusBadge";
 import { PronToolbar } from "./PronToolbar";
 import { SelfCheck } from "./SelfCheck";
 import { ShadowingPanel } from "./ShadowingPanel";
 import { SoundChart, SoundDetail } from "./SoundChart";
-import { usePronunciation } from "./usePronunciation";
 
 function Part({ id, icon, title, children }: { id: string; icon: string; title: string; children: React.ReactNode }) {
   return (
@@ -26,30 +30,32 @@ function Part({ id, icon, title, children }: { id: string; icon: string; title: 
   );
 }
 
-export function PronLessonView({ lessonId, store = browserStore }: { lessonId: string; store?: PronunciationStore }) {
+export function PronLessonView({ lessonId }: { lessonId: string }) {
   const lesson = getPronLesson(lessonId);
   const topic = getPronTopic(lessonId);
-  const progress = usePronunciation(store);
+  const progress = usePronunciation();
   if (!lesson || !topic) return <p>Không tìm thấy bài phát âm.</p>;
-  if (!progress.state) return <p className="text-slate-600">Đang tải…</p>;
+  if (!progress.state) return <Skeleton />;
   return <LessonBody lesson={lesson} topic={topic} {...progress} state={progress.state} />;
 }
 
 type BodyProps = { lesson: PronLesson; topic: PronTopic; state: PronunciationState } & Omit<ReturnType<typeof usePronunciation>, "state">;
 
-function LessonBody({ lesson, topic, state, saveFailed, setSettings, patchLesson, putCard }: BodyProps) {
-  const [deck, setDeck] = useState(false);
+function LessonBody({ lesson, topic, state, saveFailed, setSettings, patchLesson }: BodyProps) {
+  const [deck, setDeck] = useState<StudyItem[] | null>(null);
+  // The lesson is drawn after the saved progress is read, too late for the browser to find the #part in the address.
+  useEffect(() => { document.getElementById(window.location.hash.slice(1))?.scrollIntoView(); }, []);
   const { settings } = state;
   const { layers } = settings;
   const { speak, stop, supported, missingVoice } = useSpeech(settings.accent, settings.rate);
   const say = (text: string) => speak(text);
   const record = state.lessons[lesson.id] ?? EMPTY_RECORD;
-  const tier = PRON_TIER_CONFIG[topic.tier];
+  const focus = PRON_FOCUS.find((g) => (g.topics as readonly string[]).includes(topic.id));
   const lessonSounds = lesson.sounds === "all" ? [] : lesson.sounds.map((x) => sounds.find((s) => s.symbol === x)!);
   const next = pronLessons[pronLessons.indexOf(lesson) + 1];
   const nextTopic = next && getPronTopic(next.id);
 
-  if (deck) return <PronDeck cards={lesson.examples} progress={state.cards} onGrade={putCard} onSpeak={say} canSpeak={supported} onExit={() => { stop(); setDeck(false); }} />;
+  if (deck) return <StudyRun title={topic.title_vi} items={deck} onExit={() => setDeck(null)} />;
 
   const parts = [
     { id: "quy-tac", label: "Quy tắc" },
@@ -63,11 +69,12 @@ function LessonBody({ lesson, topic, state, saveFailed, setSettings, patchLesson
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <Link href="/pronunciation" className="text-sm text-slate-600 hover:underline">← Phát âm · Tầng {tier.n}: {tier.label_vi}</Link>
+        <Link href="/pronunciation" className="text-sm text-slate-600 hover:underline">← Phát âm · {focus?.title}</Link>
         <h1 className="text-3xl font-extrabold">{topic.title_vi} <LevelBadge level={topic.level} /></h1>
         <p className="font-semibold text-brand-700">{topic.title} <PronStatusBadge status={statusOf(state.lessons[lesson.id])} /></p>
         <p className="text-lg">{lesson.intro_vi}</p>
         <p className="text-slate-700"><strong>Mục tiêu:</strong> {topic.outcome}</p>
+        <p className="rounded-2xl bg-rosy px-3 py-2 text-rose-900"><strong>Người Việt hay sai:</strong> {topic.priority_error}</p>
       </div>
       <SaveWarning show={saveFailed} />
       <PronToolbar settings={settings} onChange={setSettings} />
@@ -94,7 +101,7 @@ function LessonBody({ lesson, topic, state, saveFailed, setSettings, patchLesson
 
       <Part id="vi-du" icon="📝" title="Ví dụ">
         <ul className="grid gap-3 md:grid-cols-2">{lesson.examples.map((e) => <li key={e.id}><ExampleCard example={e} layers={layers} onSpeak={say} canSpeak={supported} /></li>)}</ul>
-        <button type="button" className="btn-ghost" onClick={() => { stop(); setDeck(true); }}>🃏 Ôn {lesson.examples.length} ví dụ bằng thẻ lật</button>
+        <button type="button" className="btn-ghost" onClick={() => { stop(); setDeck(lesson.examples.map(pronItem)); }}>🃏 Ôn {lesson.examples.length} ví dụ bằng thẻ lật</button>
       </Part>
 
       {lesson.minimal_pairs.length > 0 && (
@@ -108,7 +115,7 @@ function LessonBody({ lesson, topic, state, saveFailed, setSettings, patchLesson
       </Part>
 
       <Part id="bai-tap" icon="🎯" title="Bài tập">
-        <DrillList drills={lesson.drills} onSpeak={say} canSpeak={supported} onScore={(score) => patchLesson(lesson.id, (r) => ({ ...r, best_score: Math.max(score, r.best_score ?? 0) }))} />
+        <DrillList drills={lesson.drills} onSpeak={say} canSpeak={supported} onScore={(score) => patchLesson(lesson.id, (r) => ({ ...r, best_score: Math.max(score, r.best_score ?? 0), practiced_on: toDay(new Date()) }))} />
         {record.best_score !== null && <p className="text-sm text-slate-600">Cao nhất: {Math.round(record.best_score * 100)}%</p>}
       </Part>
 
